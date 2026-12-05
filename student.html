@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#972b52">
 <link rel="manifest" href="student.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png?v=5">
+<link rel="apple-touch-icon" href="icon-192.png?v=6">
 <title>ركن الطالب — تِبيان</title>
 <style>
 /* === v79: خطوط محلية داخل الحزمة (تعمل بدون إنترنت ومن غير وميض) === */
@@ -1875,6 +1875,18 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
 .mq-set{margin-bottom:12px}
 .mq-set summary{cursor:pointer;padding:9px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;font-weight:700}
 .mq-set .mushaf-toolbar{margin:8px 0 0}
+.gm-opt.pic{font-size:2.3em;line-height:1.3;padding:8px 4px}
+.gm-opts.pic3 .gm-opt:last-child:nth-child(odd){grid-column:1/-1}
+.gm-mem.pic4{grid-template-columns:repeat(4,1fr)}
+.gm-card.pic{font-size:2em;aspect-ratio:1/1}
+.gr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gr-plot{display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(#f4faea,#e3f1d3);color:#33691e;border:1px solid #c5e1a5;border-radius:14px;padding:6px 2px 8px;box-shadow:none;min-height:0;font-weight:normal;width:100%}
+.gr-plot:active{transform:scale(.97)}
+.gr-svg{width:100%;height:auto;display:block}
+.gr-name{font-size:13px;font-weight:800;color:#33691e}
+.gr-st{font-size:11px;font-weight:600;color:#558b2f}
+.gr-st.w{color:#8d6e63}
+.st-card{cursor:pointer}.st-wrap{display:flex;align-items:center;gap:10px}.st-svg{width:84px;flex:none;overflow:visible}.st-bub{flex:1;line-height:1.9;font-weight:600}.st-body{transform-origin:60px 62px;animation:stT 3s ease-in-out infinite}.st-sp{animation:stS 2.2s ease-in-out infinite}@keyframes stT{50%{transform:scale(1.05)}}@keyframes stS{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.st-body,.st-sp{animation:none}}
 </style>
 </head>
 <body>
@@ -1939,7 +1951,7 @@ function safeStorageSet(k,v){try{localStorage.setItem('tbs:'+k,v);return true;}c
 let toastTimer;
 function showToast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200);}
 function sndMode(){return 'auto';}
-const STU={name:'يا صديقي',key:'me',hw:'',at:'',p:null,w:'',u:'',s:'',i:''};
+const STU={g:[],name:'يا صديقي',key:'me',hw:'',at:'',p:null,w:'',u:'',s:'',i:''};
 function readHiddenRosterNames(){return [];}
 function allStudentNames(){return [STU.name];}
 function pxCompute(){return new Map([[STU.key,{key:STU.key,name:STU.name}]]);}
@@ -2776,6 +2788,89 @@ function gmMakeMatn(src) {
 
 
 
+/* ===== v147: ألعاب بالصور للصغار (صور جاهزة من رموز الجهاز + رسم بسيط، تعمل بدون إنترنت) ===== */
+(function () {
+  const ANI = [['🐱', 'قطة'], ['🐶', 'كلب'], ['🐴', 'حصان'], ['🐄', 'بقرة'], ['🐑', 'خروف'], ['🐘', 'فيل'], ['🦁', 'أسد'], ['🐒', 'قرد'], ['🐔', 'دجاجة'], ['🐟', 'سمكة'], ['🐪', 'جمل'], ['🐇', 'أرنب'], ['🐢', 'سلحفاة'], ['🐝', 'نحلة'], ['🐻', 'دب'], ['🐸', 'ضفدع']];
+  const FRU = [['🍎', 'تفاحة'], ['🍌', 'موزة'], ['🍇', 'عنب'], ['🍉', 'بطيخ'], ['🍊', 'برتقالة'], ['🍓', 'فراولة'], ['🍋', 'ليمونة'], ['🍅', 'طماطم'], ['🥕', 'جزرة'], ['🌽', 'ذرة'], ['🍐', 'كمثرى'], ['🍒', 'كرز']];
+  const VEH = [['🚗', 'سيارة'], ['🚌', 'حافلة'], ['✈️', 'طائرة'], ['🚲', 'دراجة'], ['🚂', 'قطار'], ['🚢', 'سفينة'], ['🚁', 'مروحية']];
+  const COL = [['أحمر', '#e53935'], ['أزرق', '#1e88e5'], ['أخضر', '#43a047'], ['أصفر', '#fdd835'], ['برتقالي', '#fb8c00'], ['بنفسجي', '#8e24aa'], ['وردي', '#ec407a'], ['بني', '#6d4c41'], ['أسود', '#212121'], ['أبيض', '#ffffff']];
+  const WHY = { pn: 'ما اسم الصورة؟', pc: 'ما اللون؟', pk: 'كم عددها؟', po: 'أيهما مختلف؟', memp: 'ذاكرة الصور' };
+  const big = (s, em) => '<span style="font-size:' + (em || 3.4) + 'em;line-height:1.3">' + s + '</span>';
+  const pick = (a, n) => gmShuffle(a).slice(0, n);
+  const gmTop = () => { const b = document.getElementById('pxBody'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start' }); };
+  const ICO = {
+    pn: '<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    pc: '<svg viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14a6 6 0 0 0 12 0c0-4-6-10.5-6-10.5z"/></svg>',
+    pk: '<svg viewBox="0 0 24 24"><path d="M7 7v11M7 7 4.5 9.5M14 9.5a2.6 2.6 0 1 1 4.6 1.7L14 17.5h5"/></svg>',
+    po: '<svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.6"/><circle cx="17" cy="8" r="2.6"/><rect x="9.4" y="13.5" width="5.2" height="5.2" rx="1"/></svg>',
+    memp: gmIcons.mem
+  };
+
+  function mkName() {
+    const all = ANI.concat(FRU, VEH), names = all.map(x => x[1]);
+    return pick(all, 5).map(it => ({ q: 'ما اسم هذه الصورة؟', verse: big(it[0]), a: it[1], o: gmPickDistinct(names, it[1], 3) }));
+  }
+  function mkColor() {
+    const names = COL.map(x => x[0]);
+    return pick(COL, 5).map(c => ({ q: 'ما لون هذه الدائرة؟', verse: '<span style="display:inline-block;width:78px;height:78px;border-radius:50%;background:' + c[1] + ';border:3px solid rgba(0,0,0,.3)"></span>', a: c[0], o: gmPickDistinct(names, c[0], 3) }));
+  }
+  const rows = (s, n) => { const r = []; for (let i = 0; i < n; i += 4) r.push(s.repeat(Math.min(4, n - i))); return r.join('<br>'); };
+  function mkCount() {
+    const things = ['🍎', '⭐', '🎈', '🐟', '🌸', '🚗'], nums = [1, 2, 3, 4, 5, 6, 7, 8].map(toArNum);
+    return pick([1, 2, 3, 4, 5, 6, 7, 8], 5).map(n => ({ q: 'كم عدد الصور؟', verse: big(rows(things[Math.floor(Math.random() * things.length)], n), 2.3), a: toArNum(n), o: gmPickDistinct(nums, toArNum(n), 3) }));
+  }
+  function mkOdd() {
+    const cats = [ANI, FRU, VEH], qs = [];
+    for (let i = 0; i < 5; i++) {
+      const c = gmShuffle(cats), three = pick(c[0], 3).map(x => x[0]), odd = pick(c[1], 1)[0][0];
+      qs.push({ q: 'أيّ صورة تختلف عن الباقي؟', a: odd, o: gmShuffle(three.concat(odd)) });
+    }
+    return qs;
+  }
+
+  const _gs = gmStart;
+  gmStart = function (m) {
+    if (!WHY[m]) return _gs.apply(this, arguments);
+    if (m === 'memp') {
+      const cards = []; pick(ANI.concat(FRU, VEH), 4).forEach((x, i) => { cards.push({ k: i, t: x[0] }); cards.push({ k: i, t: x[0] }); });
+      pxG.mem = { cards: gmShuffle(cards).map(c => Object.assign(c, { up: false, done: false })), moves: 0, first: -1, lock: false, pic: true };
+      pxG.mode = 'mem'; renderPoints(); gmTop(); return;
+    }
+    const mk = { pn: mkName, pc: mkColor, pk: mkCount, po: mkOdd }[m];
+    pxG.quiz = { qs: mk(), i: 0, score: 0, pick: null, again: m, why: WHY[m], pic: true, big: m === 'po' || m === 'pk' };
+    pxG.mode = 'quiz'; renderPoints(); gmTop();
+  };
+
+  /* بدون عدّاد وقت في ألعاب الصور: الصغار لا يُستعجلون */
+  const _gt = gmTick;
+  gmTick = function () {
+    if (pxG.mode === 'quiz' && pxG.quiz && pxG.quiz.pic) { gmClearTimer(); return; }
+    return _gt.apply(this, arguments);
+  };
+
+  const _pv = pxGamesView;
+  pxGamesView = function () {
+    let h = _pv.apply(this, arguments);
+    if (pxG.mode === 'hub') {
+      const tile = (k, t, s, w) => '<button type="button" class="gm-tile' + (w ? ' wide' : '') + '" data-gm="' + k + '">' + ICO[k] + '<b>' + t + '</b><span>' + s + '</span></button>';
+      h = h.replace('<div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div>',
+        '<div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب بالصور</div>' +
+        tile('pn', 'ما اسم الصورة؟', 'حيوانات وفواكه ومركبات') + tile('pc', 'ما اللون؟', 'اختر اسم اللون') +
+        tile('pk', 'كم عددها؟', 'عُدّ الصور واختر الرقم') + tile('po', 'أيهما مختلف؟', 'اختر الصورة التي لا تشبه الباقي') +
+        tile('memp', 'ذاكرة الصور', 'اقلب البطاقتين وابحث عن الزوج المتطابق', true) +
+        '<div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div>');
+    } else if (pxG.mode === 'quiz' && pxG.quiz && pxG.quiz.pic) {
+      h = h.replace(/gm-opt ar/g, 'gm-opt').replace('class="gm-opts"', 'class="gm-opts pic3"');
+      if (pxG.quiz.big) h = h.replace(/class="gm-opt(?!s)/g, 'class="gm-opt pic');
+    } else if (pxG.mode === 'mem' && pxG.mem && pxG.mem.pic) {
+      h = h.replace('class="gm-mem"', 'class="gm-mem pic4"').replace(/class="gm-card/g, 'class="gm-card pic')
+        .replace('data-gm="mem"', 'data-gm="memp"').replace('data-why="لعبة الذاكرة"', 'data-why="ذاكرة الصور"')
+        .replace('اقلب ورقتين: اسم سورة ورقمها لازم يتطابقوا.', 'اقلب بطاقتين: لازم تتطابق الصورتان.');
+    }
+    return h;
+  };
+})();
+
 /* ===== تحدي العجلة بين طالبين ===== */
 function gmDuelHtml(back, stu) {
   const d = pxG.duel, nm = k => (stu.get(k) || {}).name || '', E = escapeHTML;
@@ -2913,11 +3008,73 @@ function loadStudent(){
   if(!d){try{d=JSON.parse(localStorage.getItem('tbs:last')||'null');}catch(e){}}
   if(d&&typeof d==='object'){
     STU.name=String(d.n||'').slice(0,40)||STU.name; STU.hw=String(d.h||'').slice(0,400);
-    STU.at=String(d.a||''); STU.p=(d.p==null?null:Number(d.p)); STU.w=String(d.w||'').replace(/\D/g,'').slice(0,20); STU.u=String(d.u||''); STU.s=String(d.s||'').slice(0,10); STU.i=String(d.i||'').slice(0,12);
-    STU.key=STU.name;
+    STU.at=String(d.a||''); STU.p=(d.p==null?null:Number(d.p)); STU.w=String(d.w||'').replace(/\D/g,'').slice(0,20); STU.u=String(d.u||''); STU.m=String(d.m||'').slice(0,140); STU.k=Math.min(63,Math.max(0,d.k|0)); STU.t=Array.isArray(d.t)?d.t.slice(0,5).map(x=>String(x).slice(0,40)).filter(Boolean):[]; STU.s=String(d.s||'').slice(0,10); STU.i=String(d.i||'').slice(0,12);
+    STU.g=Array.isArray(d.g)?d.g.slice(0,60).filter(x=>Array.isArray(x)&&x[0]>=1&&x[0]<=114).map(x=>[x[0]|0,Math.min(3,Math.max(0,x[1]|0)),Number(x[2])||0]):[]; STU.key=STU.name;
   }
   return !!d;
 }
+/* ===== v148: حديقة الحفظ — وردة لكل سورة سمّعها الطالب، تنمو بالتسميع وتذبل بعد ١٤ يومًا بلا مراجعة ===== */
+const GR_WILT_DAYS = 14;
+const GR_PAL = [
+  { from: 78, a: '#ff8a80', b: '#e53935', c: '#b71c1c', d: '#7f0000' },
+  { from: 67, a: '#f8bbd0', b: '#ec407a', c: '#c2185b', d: '#880e4f' },
+  { from: 58, a: '#ffccbc', b: '#ff7043', c: '#d84315', d: '#8d2a0c' },
+  { from: 1, a: '#fff59d', b: '#fbc02d', c: '#f57f17', d: '#a85500' }
+];
+const GR_WILT_PAL = { a: '#d7ccc8', b: '#bcaaa4', c: '#8d7b76', d: '#5d4037' };
+const GR_STAGE_NAMES = ['بذرة جديدة', 'نبتة صغيرة', 'برعم', 'وردة متفتحة', 'تحتاج إلى مراجعة'];
+let grUid = 0;
+function grLeaf(x, y, rot, s, fill) {
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')"><path d="M0 0C7-10 22-10 30 0C22 10 7 10 0 0Z" fill="' + fill + '"/><path d="M2 0L27 0" stroke="#1b5e20" stroke-width=".9" opacity=".5"/><path d="M10 0l6-4M10 0l6 4M18 0l5-3M18 0l5 3" stroke="#1b5e20" stroke-width=".6" opacity=".4" fill="none"/></g>';
+}
+function grBloom(cx, cy, sc, P, gid, rot) {
+  let s = '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + (rot || 0) + ') scale(' + sc + ')">';
+  for (let i = 0; i < 7; i++) s += '<ellipse cx="0" cy="-15" rx="12" ry="15" transform="rotate(' + (i * 51.4) + ')" fill="url(#' + gid + ')" stroke="' + P.d + '" stroke-opacity=".35" stroke-width=".8"/>';
+  for (let i = 0; i < 5; i++) s += '<ellipse cx="0" cy="-10" rx="10" ry="12" transform="rotate(' + (i * 72 + 20) + ')" fill="' + P.b + '" stroke="' + P.d + '" stroke-opacity=".4" stroke-width=".7"/>';
+  for (let i = 0; i < 4; i++) s += '<path d="M0 -3C-8 -4 -9 -13 0 -14C9 -13 8 -4 0 -3Z" transform="rotate(' + (i * 90 + 45) + ')" fill="' + P.c + '" stroke="' + P.d + '" stroke-opacity=".5" stroke-width=".6"/>';
+  s += '<circle r="5" fill="' + P.c + '"/><path d="M-3 0A3.2 3.2 0 1 1 1 3.2A5.4 5.4 0 1 1 -5 -1" stroke="' + P.d + '" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
+  s += '<ellipse cx="-8" cy="-14" rx="5" ry="2.4" fill="#fff" opacity=".35" transform="rotate(-35 -8 -14)"/><circle cx="12" cy="-12" r="2.1" fill="#fff" opacity=".85"/><circle cx="11.4" cy="-12.6" r=".7" fill="#fff"/></g>';
+  return s;
+}
+function grRose(stage, n) {
+  const P = GR_PAL.find(p => n >= p.from), id = 'gr' + (++grUid);
+  const grad = (k, c) => '<radialGradient id="' + id + k + '" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="' + c.a + '"/><stop offset=".55" stop-color="' + c.b + '"/><stop offset="1" stop-color="' + c.c + '"/></radialGradient>';
+  let g = '<defs>' + grad('p', P) + grad('w', GR_WILT_PAL) + '<linearGradient id="' + id + 'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66bb6a"/><stop offset="1" stop-color="#2e7d32"/></linearGradient></defs>';
+  g += '<ellipse cx="60" cy="130" rx="40" ry="9" fill="#6d4c41"/><ellipse cx="60" cy="127" rx="34" ry="7" fill="#8d6e63"/><circle cx="40" cy="128" r="2" fill="#a1887f"/><circle cx="78" cy="129" r="2.4" fill="#5d4037"/><circle cx="50" cy="131" r="1.6" fill="#a1887f"/><path d="M28 128q2-9 5-1M88 128q-1-8 4-2M92 130q2-6 4 0" stroke="#7cb342" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  const L = 'url(#' + id + 'l)', thorns = '<path d="M59 110l-5-2 5-2zM61 96l5-2-5-2z" fill="#2e7d32"/>';
+  if (stage === 0) g += '<g transform="rotate(-18 60 121)"><ellipse cx="60" cy="121" rx="7" ry="4.6" fill="#6d4c41"/><path d="M54 120Q60 117 66 120" stroke="#a1887f" stroke-width="1" fill="none"/><ellipse cx="58" cy="119.5" rx="2.4" ry="1.2" fill="#a1887f" opacity=".7"/></g><path d="M60 126v5" stroke="#d7ccc8" stroke-width="1" stroke-linecap="round"/><path d="M84 92c5 7 5 12 0 12s-5-5 0-12z" fill="#81d4fa"/><ellipse cx="82.6" cy="100" rx="1" ry="1.8" fill="#fff" opacity=".7"/>';
+  else if (stage === 1) g += '<path d="M60 128C60 118 60 108 60 100" stroke="#66bb6a" stroke-width="3.2" fill="none" stroke-linecap="round"/>' + grLeaf(60, 103, -35, .75, L) + grLeaf(60, 103, 215, .75, L) + grLeaf(60, 99, -80, .45, L) + grLeaf(60, 99, 260, .45, L);
+  else if (stage === 2) g += '<path d="M60 128C57 110 63 92 60 74" stroke="#2e7d32" stroke-width="3.6" fill="none" stroke-linecap="round"/>' + thorns + grLeaf(60, 110, -28, .85, L) + grLeaf(60, 96, 208, .85, L) +
+    '<g transform="translate(60 52)"><path d="M0 -22C13 -12 14 8 0 20C-14 8 -13 -12 0 -22Z" fill="url(#' + id + 'p)" stroke="' + P.d + '" stroke-opacity=".5" stroke-width=".8"/><path d="M0 -22C-4 -8 -3 6 0 20" stroke="' + P.d + '" stroke-opacity=".4" fill="none"/><path d="M-9 -6C-3 -12 3 -12 9 -6" stroke="' + P.d + '" stroke-opacity=".35" fill="none"/><ellipse cx="-4" cy="-10" rx="2.4" ry="5" fill="#fff" opacity=".3"/><path d="M-12 14L-18 27L-4 19ZM12 14L18 27L4 19ZM0 18L-3 31L3 31Z" fill="#388e3c"/></g>';
+  else if (stage === 3) g += '<path d="M60 128C57 108 63 88 60 66" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>' + thorns + grLeaf(60, 112, -25, 1, L) + grLeaf(60, 112, 205, .95, L) + grLeaf(60, 92, -35, .8, L) + grLeaf(60, 92, 215, .8, L) +
+    '<path d="M52 68L45 82L58 73ZM68 68L75 82L62 73Z" fill="#388e3c"/>' + grBloom(60, 46, 1, P, id + 'p');
+  else g += '<path d="M60 128C60 106 62 88 76 74" stroke="#8d9e5a" stroke-width="3.6" fill="none" stroke-linecap="round"/>' + grLeaf(60, 112, -20, .9, '#a1887f') + grLeaf(60, 100, 200, .85, '#8d6e63') +
+    '<ellipse cx="34" cy="125" rx="6" ry="2.6" fill="#bcaaa4" transform="rotate(-15 34 125)"/><ellipse cx="90" cy="128" rx="5" ry="2.2" fill="#9c8b85" transform="rotate(10 90 128)"/>' + grBloom(82, 76, .78, GR_WILT_PAL, id + 'w', 68);
+  return '<svg class="gr-svg" viewBox="0 0 120 140" aria-hidden="true">' + g + '</svg>';
+}
+function grToday() { const t = new Date(); return Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 86400000; }
+function grItems() {
+  const today = grToday();
+  const out = (STU.g || []).map(x => { const base = x[1], days = Math.max(0, today - x[2]), wilt = base >= 2 && days >= GR_WILT_DAYS; return { n: x[0], base, stage: wilt ? 4 : base, days, name: (ALL_114_SURAHS[x[0] - 1] || [])[1] || '' }; }).filter(x => x.name);
+  return out.sort((a, b) => (b.stage === 4) - (a.stage === 4) || a.days - b.days);
+}
+function grAgo(d) { return d === 0 ? 'اليوم' : d === 1 ? 'أمس' : 'قبل ' + toArNum(d) + ' يومًا'; }
+function renderGarden() {
+  const it = grItems();
+  if (!it.length) return '<div class="px-card px-center"><b>حديقتي</b><div class="px-sub" style="margin-top:6px;line-height:1.9">ستنمو هنا وردة لكل سورة تسمّعها لمعلمك. يُرجى طلب رابط جديد بعد أول تسميع.</div></div>';
+  const bl = it.filter(x => x.stage === 3).length;
+  return '<div class="px-card"><b>حديقتي</b><div class="px-sub" style="margin:4px 0 10px;line-height:1.8">لكل سورة وردة. تنمو بالتسميع، وتذبل إن مضى ' + toArNum(GR_WILT_DAYS) + ' يومًا بلا مراجعة. ورودك المتفتحة: ' + toArNum(bl) + ' من ' + toArNum(it.length) + '</div><div class="gr-grid">' +
+    it.map((x, i) => '<button type="button" class="gr-plot" data-gr="' + i + '">' + grRose(x.stage, x.n) + '<span class="gr-name">' + escapeHTML(x.name) + '</span><span class="gr-st' + (x.stage === 4 ? ' w' : '') + '">' + GR_STAGE_NAMES[x.stage] + '</span></button>').join('') +
+    '</div><div id="grMsg" class="px-sub" style="margin-top:10px;text-align:center;min-height:24px;line-height:1.8"></div></div>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-gr]'); if (!b) return;
+  const x = grItems()[Number(b.dataset.gr)], m = document.getElementById('grMsg'); if (!x || !m) return;
+  m.textContent = x.stage === 4 ? 'سورة ' + x.name + ' تحتاج إلى مراجعة، فآخر تسميع لها ' + grAgo(x.days) + '. اطلب من معلمك تسميعها لتعود متفتحة.'
+    : x.stage === 3 ? 'سورة ' + x.name + ': وردة متفتحة. آخر تسميع ' + grAgo(x.days) + '.'
+    : 'سورة ' + x.name + ': ' + GR_STAGE_NAMES[x.stage] + '. آخر تسميع ' + grAgo(x.days) + '.';
+});
+
 function renderTop(has){
   const el=document.getElementById('stuTop');
   const now=new Date(), at=STU.at?new Date(STU.at):null, hasAt=!!at&&!isNaN(at);
@@ -2940,8 +3097,86 @@ function renderTop(has){
     h+='<div class="px-card"><b>تسميعي القادم</b><p style="margin:6px 0 0;line-height:1.9">'+r+'</p></div>';
     if(STU.p!=null&&!isNaN(STU.p))h+='<div class="px-card px-center"><b>نقاطي</b><div class="big" style="font-size:2em">'+toArNum(STU.p)+'</div>'+(STU.u?'<div class="px-sub">آخر تحديث: '+escapeHTML(STU.u)+'</div>':'')+'</div>';
   }
-  el.innerHTML=h+'<div class="px-card px-center"><button type="button" id="stuMqOpen" style="width:100%">📖 المصحف والورد اليومي</button><div class="px-sub" style="margin-top:6px">اقرأ بالصفحات، واسمع القرّاء، وسجّل وردك</div></div>'+'<h3 style="margin:16px 4px 6px">الألعاب</h3>';
+  el.innerHTML=renderStar()+renderNight()+h+renderGarden()+'<div class="px-card px-center"><button type="button" id="stuMqOpen" style="width:100%">📖 المصحف والورد اليومي</button><div class="px-sub" style="margin-top:6px">اقرأ بالصفحات، واسمع القرّاء، وسجّل وردك</div></div>'+'<h3 style="margin:16px 4px 6px">الألعاب</h3>';
+  starBind(); nightBind();
 }
+/* ===== v149: نجمة تِبيان — رفيق الطالب. رسائل مكتوبة مسبقًا بلا تكرار قبل نفاد النوع، وتنمو مع النقاط والورود ===== */
+const STAR_STAGES = ['خافتة', 'متلألئة', 'بهالة', 'بقمر صغير'], STAR_AT = [0, 30, 80, 160];
+const STAR_MSG = {
+  W: ['سورة {s} وحشتني، وردتها بتستنى نظرة منك 🌹', 'من {d} يومًا مفتحناش {s} سوا. نرجع لها النهارده؟', 'يا {n}، {s} محتاجة سقية صغيرة. دقيقتين مراجعة وتفتح من تاني.', 'وردة {s} مالت شوية، بس بمراجعة واحدة هترجع تضحك.', 'أنا هنا ومعايا {s}. نبدأ بآية واحدة بس؟', 'يا {n}، {s} بتناديك. نبدأ بصفحة واحدة بس؟', 'وردة {s} مستنياك من {d} يومًا. راجعها وهي هتبتسم.', 'مفيش لوم يا {n}. {s} بس محتاجة تفتكرك.'],
+  S: ['تسميعك {t}. تحب نراجع سوا دلوقتي؟', 'التسميع قرّب يا {n}! نام بدري ونجومك هتفضل صاحية تستناك.', 'قبل التسميع: خد نفس عميق وقل بسم الله، وإنت جاهز.', 'أنا واثقة فيك يا {n}. التسميع {t} وهتنوّره.', 'التسميع {t}. أنا هسهر معاك لحد ما تتأكد من حفظك.', 'اللي حفظته هيطلع لك {t} بإذن الله. ثق في نفسك.', '{t} تسميعك! راجع آخر آيتين وإنت هتبقى تمام.'],
+  V: ['برافو يا {n}! ✨ نجمة جديدة نوّرت جنبي.', 'إجابات صح ورا بعض! أنا بلمع من الفرحة.', 'حتى لو غلطت، إنت جرّبت. والتجربة بتنوّر الطريق.', 'لعبتك النهارده خلّت سمايا أزهى.', 'يا سلام يا {n}! كده الحلقة كلها هتسمع عنك.', 'نقطة جديدة في رصيدك يا {n}! سمايا بتتزيّن.', 'لعبت وتعلمت. ده أحلى لعب.', 'كل فوز بيزرع في قلبك نجمة صغيرة.', 'الله يفتح عليك يا {n}!'],
+  E: ['صباح الخير يا {n}، يوم جديد وسما جديدة.', 'مساء النور يا {n}. النجوم بتطلع بعد ما اليوم يخلص بخير.', 'كل آية بتحفظها بتزرع نور جواك.', 'النهارده بدأت بخطوة صغيرة، والخطوات الصغيرة بتوصّل بعيد.', 'أنا بكبر كل ما إنت تكبر. يلا نكبر سوا!', 'مش لازم تكون الأول، المهم تكمل. وإنت بتكمل يا {n}.', 'لما بتعمل حاجة لله، قلبك بيلمع زي النجمة.', 'مش مهم تحفظ كتير في يوم، المهم تحفظ كل يوم.', 'القرآن صاحب كويس. وإنت صاحبه يا {n}.', 'تعالى نبدأ يومنا بابتسامة ونية حلوة.', 'أنا فخورة بيك يا {n}، حتى لو مقلتش.'],
+  H: ['هل تعلم؟ «تبارك» معناها تعاظم وكثر خيره، ولهذا بدأت بها سورة الملك.', 'هل تعلم؟ سورة الفاتحة سبع آيات، وبنقراها في كل ركعة.', 'هل تعلم؟ البقرة أطول سورة في القرآن، والكوثر أقصرها.', 'هل تعلم؟ سورة الملك ثلاثون آية بالظبط، وهي من الأجزاء اللي بتحفظها.', 'هل تعلم؟ اسم «تِبيان» معناه البيان والوضوح، وإنت بتتعلم تبيّن القرآن.', 'هل تعلم؟ القرآن فيه ١١٤ سورة.', 'هل تعلم؟ سورة الإخلاص أربع آيات، وسورة الكوثر ثلاث.', 'هل تعلم؟ أول ما نزل من القرآن آيات من سورة العلق: «اقرأ».', 'هل تعلم؟ القرآن مقسّم إلى ٣٠ جزءًا يسهّل ختمه في شهر.', 'هل تعلم؟ نزل القرآن في شهر رمضان.', 'هل تعلم؟ في سورة النمل ذُكر النمل والهدهد معًا.'],
+  L: [['أنا طائر ذكرني الله في سورة النمل، وجبت لسيدنا سليمان خبر مهم. مين أنا؟', 'الهدهد'], ['أطول سورة في القرآن، واسمها اسم حيوان. مين هي؟', 'البقرة'], ['سورة فيها قصة فتية لجأوا إلى مكان وناموا سنين. اسمها إيه؟', 'الكهف'], ['سورتان اسمهما اسم حشرتين صغيرتين. إيه هما؟', 'النمل والنحل'], ['أصغر سورة في القرآن، ثلاث آيات، واسمها نهر في الجنة. مين هي؟', 'الكوثر'], ['نبي ابتلعه الحوت ثم نجّاه الله. مين هو؟', 'يونس عليه السلام'], ['أول سورة في المصحف، بنقراها في كل ركعة. اسمها إيه؟', 'الفاتحة'], ['سورة فيها قصة نبي ألقاه إخوته في البئر. مين هو؟', 'يوسف عليه السلام'], ['سورة اسمها اسم نجم أقسم الله بيه. اسمها إيه؟', 'النجم']],
+  A: ['النهارده جرّب تقول «بسم الله» قبل أي حاجة تعملها، وشوف نجمك هيعمل إيه.', 'لو زميلك غلط في التسميع، شجّعه بكلمة حلوة. الكلمة الطيبة بتنوّر قلب اللي سمعها.', 'ابتسامتك لزميلك صدقة. جرّب توزّع كام ابتسامة النهارده.', 'قول «شكرًا» لحد النهارده، حتى لو الموضوع صغير.', 'اسمع لمعلمك وهو بيتكلم، فالإنصات أول طريق الحفظ.', 'لما تدخل بيتك، سلّم على أهلك بنفس الابتسامة.', 'رتّب سريرك النهارده، فالنظام بداية الكبار.', 'لو حد ساعدك، قل له «جزاك الله خيرًا».', 'خليك صادق حتى لو الصدق صعب. النجمة بتحب الصادقين.'],
+  Q: ['إيه أحلى آية حفظتها الأسبوع ده؟ فكّر فيها وقولها بصوت واطي.', 'لو هتحفظ سورة جديدة، تختار أنهي؟ ولغاية؟', 'إيه أكتر حاجة بتساعدك على الحفظ: الصبح ولا قبل النوم؟', 'مين أكتر شخص نفسك تسمّعله حفظك؟', 'لو هتحكي لصاحبك عن سورة، هتحكي عن مين؟', 'إيه الدرس اللي اتعلمته من الحلقة المرة اللي فاتت؟', 'إيه السورة اللي نفسك تعرف قصتها أكتر؟'],
+  R: ['سر النهارده: نجمة جديدة اتولدت في سماء الحلقة، وإنت أول من يعرف. 🌟', 'سر صغير: كل مرة تراجع بتصحى نجمة نايمة. 💫', 'سر نادر: أنا بلمع أقوى لما تراجع بصوت واطي ومنتبه. ✨', 'سر جميل: كل آية بتحفظها بتفضل معاك مدى الحياة. 💎', 'سر صغير: النجوم ما بتنطفيش، بس بتستنى حد يلاحظها. 🌠', 'سر النهارده: أنا مقلتش ده لحد قبلك. إنت من الأوائل! 🌟']
+};
+function starSvg(stage) {
+  let p = '';
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 19 : 44; p += (i ? 'L' : 'M') + (60 + r * Math.cos(a)).toFixed(1) + ' ' + (62 + r * Math.sin(a)).toFixed(1); }
+  const dim = stage === 0 ? ' opacity=".6"' : '';
+  let g = '<defs><radialGradient id="stG" cx="50%" cy="40%"><stop offset="0" stop-color="#fff8c4"/><stop offset="1" stop-color="#f9b72b"/></radialGradient></defs>';
+  if (stage >= 2) g += '<circle cx="60" cy="62" r="54" fill="none" stroke="#f9d56e" stroke-width="2" stroke-dasharray="3 5" opacity=".8"/>';
+  if (stage >= 3) g += '<path d="M104 14a16 16 0 1 0 6 28a13 13 0 1 1-6-28Z" fill="#fde9a0"/>';
+  g += '<g class="st-body"' + dim + '><path d="' + p + 'Z" fill="url(#stG)" stroke="#e59a0b" stroke-width="2" stroke-linejoin="round"/><circle cx="51" cy="60" r="3.4" fill="#4e342e"/><circle cx="69" cy="60" r="3.4" fill="#4e342e"/><path d="M52 71Q60 79 68 71" stroke="#4e342e" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="45" cy="68" r="3" fill="#ff8a80" opacity=".5"/><circle cx="75" cy="68" r="3" fill="#ff8a80" opacity=".5"/></g>';
+  if (stage >= 1) g += '<path class="st-sp" d="M14 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#ffe082"/><path class="st-sp" d="M100 96l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#ffe082"/>';
+  return '<svg class="st-svg" viewBox="0 0 120 124" aria-hidden="true">' + g + '</svg>';
+}
+function starPick() {
+  let seen = {}; try { seen = JSON.parse(safeStorageGet('star:seen') || '{}') || {}; } catch (e) {}
+  const it = grItems(), wil = it.filter(x => x.stage === 4).sort((a, b) => b.days - a.days)[0];
+  let sd = null; if (STU.at) { const at = new Date(STU.at), now = new Date(); if (!isNaN(at)) { const dd = Math.round((new Date(at.getFullYear(), at.getMonth(), at.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000); if (dd >= 0 && dd <= 2) sd = dd === 0 ? 'النهارده' : dd === 1 ? 'بكرة' : 'بعد يومين'; } }
+  const pool = [['E', 1], ['H', 1], ['L', 1], ['A', 1], ['Q', 1], ['R', .35]];
+  if (wil) pool.push(['W', 3]); if (sd) pool.push(['S', 3]); try { if (readWins().length) pool.push(['V', 1.5]); } catch (e) {}
+  if (STU.m && safeStorageGet('star:tm') !== STU.m) { safeStorageSet('star:tm', STU.m); return { m: 'معلمك بعتلك سلام: «' + STU.m + '»', ans: '' }; }
+  let t = pool.reduce((a, x) => a + x[1], 0) * Math.random(), cat = pool[0][0];
+  for (const x of pool) { t -= x[1]; if (t <= 0) { cat = x[0]; break; } }
+  const list = STAR_MSG[cat]; let used = seen[cat] || []; if (used.length >= list.length) used = [];
+  const free = list.map((_, i) => i).filter(i => !used.includes(i)), i = free[Math.floor(Math.random() * free.length)];
+  seen[cat] = used.concat(i); try { safeStorageSet('star:seen', JSON.stringify(seen)); } catch (e) {}
+  let m = list[i], ans = '';
+  if (cat === 'L') { ans = m[1]; m = m[0]; }
+  m = m.replace(/\{n\}/g, (STU.name || 'يا بطل').split(' ')[0]).replace(/\{s\}/g, wil ? 'سورة ' + wil.name : '').replace(/\{d\}/g, wil ? toArNum(wil.days) : '').replace(/\{t\}/g, sd || '');
+  return { m, ans };
+}
+let STAR_CUR = null;
+function starName() { return (safeStorageGet('star:name') || '').slice(0, 14); }
+function starNameHtml() { const n = starName(); return (n ? 'النجمة ' + escapeHTML(n) : 'نجمتك') + ' <button type="button" id="stRen" style="padding:2px 8px;font-size:.8em">✏️ ' + (n ? 'غيّري الاسم' : 'سمّيها') + '</button>'; }
+function renderStar() {
+  const sc = (STU.p || 0) + grItems().filter(x => x.stage >= 3).length * 10; let st = 0; STAR_AT.forEach((v, i) => { if (sc >= v) st = i; });
+  STAR_CUR = starPick();
+  return '<div class="px-card st-card" id="stCard"><div class="st-wrap">' + starSvg(st) + '<div class="st-bub"><div class="px-sub" id="stNm">' + starNameHtml() + '</div><div id="stMsg">' + escapeHTML(STAR_CUR.m) + '</div><div class="px-sub" id="stHint">' + (STAR_CUR.ans ? 'اضغط على النجمة لتعرف الجواب' : 'اضغط على النجمة لرسالة جديدة') + ' · نجمتك ' + STAR_STAGES[st] + '</div></div></div></div>';
+}
+function starBind() {
+  const c = document.getElementById('stCard'); if (!c) return;
+  c.addEventListener('click', e => {
+    if (e.target.closest('#stRen')) { const nm = document.getElementById('stNm'); nm.innerHTML = '<input id="stIn" maxlength="14" placeholder="اسم النجمة" style="width:9em"> <button type="button" id="stOk" style="padding:2px 8px">حفظ</button>'; document.getElementById('stOk').onclick = ev => { ev.stopPropagation(); safeStorageSet('star:name', document.getElementById('stIn').value.trim().slice(0, 14)); nm.innerHTML = starNameHtml(); }; return; }
+    if (e.target.closest('#stIn,#stOk')) return;
+    const m = document.getElementById('stMsg'), h = document.getElementById('stHint');
+    if (STAR_CUR && STAR_CUR.ans) { m.textContent = 'الجواب: ' + STAR_CUR.ans + ' ✨'; STAR_CUR.ans = ''; h.textContent = 'اضغط لرسالة جديدة'; return; }
+    STAR_CUR = starPick(); m.textContent = STAR_CUR.m; h.textContent = STAR_CUR.ans ? 'اضغط لتعرف الجواب' : 'اضغط لرسالة جديدة';
+  });
+}
+
+/* ===== v150: ليلة النجوم — نيّة يختارها الطفل ويؤكد المعلم تحقيقها فتُفتح نجمة ===== */
+const NIGHT_INT = ['هسمّع النهارده وأنا مركّز', 'هكون هادي في الحلقة', 'هراجع قبل ما أنام', 'هبدأ بالبسملة', 'هسمع كلام معلمي', 'هساعد زميلي', 'هجيب واجبي كامل', 'هحضر بدري', 'هقرأ وردي النهارده', 'هتكلم بأدب مع الكل'];
+const NIGHT_GRP = ['الهدهد', 'النخلة', 'الهلال'];
+function nightList() { return NIGHT_INT.concat(STU.t || []); }
+function nightToday() { const t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
+function renderNight() {
+  const k = Math.min(21, STU.k || 0); let cur = null; try { cur = JSON.parse(safeStorageGet('star:int') || 'null'); } catch (e) {}
+  if (cur && cur.d !== nightToday()) cur = null;
+  const P = [[22,60],[55,28],[90,52],[128,24],[160,58],[196,30],[232,56],[262,26],[285,62],[40,78],[110,76],[176,80],[246,78],[70,50],[150,40],[215,66],[100,30],[20,36],[270,44],[135,62],[190,48]];
+  let sv = '<svg viewBox="0 0 306 100" style="width:100%;border-radius:12px;background:linear-gradient(#1a1f4b,#3b3a73)" aria-hidden="true">';
+  P.forEach((p, i) => { sv += i < k ? '<path d="M' + p[0] + ' ' + (p[1] - 7) + 'L' + (p[0] + 2) + ' ' + (p[1] - 2) + 'L' + (p[0] + 7) + ' ' + p[1] + 'L' + (p[0] + 2) + ' ' + (p[1] + 2) + 'L' + p[0] + ' ' + (p[1] + 7) + 'L' + (p[0] - 2) + ' ' + (p[1] + 2) + 'L' + (p[0] - 7) + ' ' + p[1] + 'L' + (p[0] - 2) + ' ' + (p[1] - 2) + 'Z" fill="#ffd54f"/>' : '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.6" fill="#fff" opacity=".3"/>'; });
+  sv += '</svg>';
+  const grp = Math.floor((STU.k || 0) / 7), names = NIGHT_GRP.slice(0, Math.min(grp, 3)).join('، ');
+  const opts = nightList().map((x, i) => '<option value="' + i + '">' + x + '</option>').join('');
+  return '<div class="px-card" id="nightCard"><b>ليلة النجوم ⭐</b>' + sv + '<div class="px-sub" style="margin:6px 0">نجومك: ' + toArNum(STU.k || 0) + (names ? ' · مجموعات: ' + names : '') + '</div>' + (cur ? '<div style="line-height:1.9">نيّتي اليوم: <b>' + escapeHTML(cur.t || '') + '</b><div class="px-sub">لو حققتها، معلمك هيفتح لك نجمة.</div></div>' : '<select id="nightSel" style="width:100%">' + opts + '</select><button type="button" id="nightOk" style="width:100%;margin-top:6px">هذه نيّتي اليوم</button>') + '</div>';
+}
+function nightBind() { const b = document.getElementById('nightOk'); if (!b) return; b.onclick = () => { safeStorageSet('star:int', JSON.stringify({ d: nightToday(), t: nightList()[+document.getElementById('nightSel').value] })); const c = document.getElementById('nightCard'); c.outerHTML = renderNight(); }; }
 function applyTajweedHighlights(text) {
   const t = String(text || ''), MK = /[\u064B-\u065F\u0670\u06D6-\u06ED]/, cl = [];
   for (const ch of t) { if (MK.test(ch) && cl.length) cl[cl.length - 1].m += ch; else cl.push({ b: ch, m: '' }); }

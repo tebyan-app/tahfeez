@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v146
+  تِبيان (Tibyan) — الإصدار v151
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -27,7 +27,7 @@ document.documentElement.toggleAttribute('data-tbok',ok);},2500);});})();
 <link rel="preload" href="fonts/Cairo-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#972b52">
-<link rel="apple-touch-icon" href="icon-192.png?v=5">
+<link rel="apple-touch-icon" href="icon-192.png?v=6">
 <meta name="application-name" content="تِبيان">
 <meta name="apple-mobile-web-app-title" content="تِبيان">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -152,6 +152,10 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 .hisn-bar .hisn-ch-title{flex:1 1 auto;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.hisn-card,.hisn-chapter{transition:none}}
 @media (max-width:640px){.hisn-text{font-size:19px}.hisn-chapters{grid-template-columns:1fr}}
+.gm-opt.pic{font-size:2.3em;line-height:1.3;padding:8px 4px}
+.gm-opts.pic3 .gm-opt:last-child:nth-child(odd){grid-column:1/-1}
+.gm-mem.pic4{grid-template-columns:repeat(4,1fr)}
+.gm-card.pic{font-size:2em;aspect-ratio:1/1}
 </style>
 <style>
 
@@ -5029,6 +5033,8 @@ function setStudentSubscriptionDetails(studentName, patch = {}, silentToast = fa
     lang: patch.lang !== undefined ? patch.lang : (cur.lang || ''),
     phone: patch.phone !== undefined ? patch.phone : (cur.phone || ''),
     hw: patch.hw !== undefined ? patch.hw : (cur.hw || ''),
+    nm: patch.nm !== undefined ? patch.nm : (cur.nm || ''),
+    ns: patch.ns !== undefined ? patch.ns : (cur.ns || 0),
     next: patch.next !== undefined ? patch.next : (cur.next || '')
   };
 
@@ -5783,7 +5789,7 @@ function tbWallToInstant(dateISO, hhmm, tz) {
 }
 function getStudentProfile(name) {
   const it = readRosterStudents().find(i => studentKey(i.name) === studentKey(name)) || {};
-  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '', hw: it.hw || '', next: it.next || '' };
+  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '', hw: it.hw || '', nm: it.nm || '', ns: Number(it.ns) || 0, next: it.next || '' };
 }
 /* موعد الحصة عند الطالب: null لو مفيش بلد أو التوقيت نفسه */
 function tbStudentTime(name, hhmm, dateISO) {
@@ -5838,6 +5844,8 @@ async function openStudentProfileDialog(name) {
   /* توضيح الخصوصية (v120): لا يخرج أي بيان عن الطالب من الجهاز */
   /* v128: ركن الطالب — الواجب وموعد التسميع القادم */
   const hwTa = mk('textarea', 'width:100%;min-height:70px'); hwTa.maxLength = 400; hwTa.placeholder = 'مثال: سورة النبأ من آية ١ إلى ١٦، ومراجعة الأعلى'; hwTa.value = pr.hw;
+  const nmTa = mk('textarea', 'width:100%;min-height:54px'); nmTa.maxLength = 140; nmTa.placeholder = 'مثال: برافو على صوتك الهادي في الحلقة'; nmTa.value = pr.nm;
+  const niTa = mk('textarea', 'width:100%;min-height:70px'); niTa.placeholder = 'سطر لكل نيّة، حتى ٥ نيّات'; niTa.value = safeStorageGet('tb_intents') || '';
   const nxIn = mk('input'); nxIn.type = 'datetime-local'; nxIn.value = pr.next;
   const twIn = mk('input'); twIn.type = 'tel'; twIn.dir = 'ltr'; twIn.placeholder = 'بالصيغة الدولية، مثل 201000000000'; twIn.value = safeStorageGet(TB_TEACHER_WA_KEY) || '';
   const twRead = () => { const raw = twIn.value.trim(); if (!raw) return ''; const d = tbPhoneDigits(raw); if (!tbPhoneValid(d)) { showToast('رقم واتساب المعلم غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 201000000000'); return undefined; } return d; };
@@ -5847,22 +5855,23 @@ async function openStudentProfileDialog(name) {
   privNote.textContent = 'يُحفظ بلد الطالب ولغته ورقم واتساب على جهازك فقط، ولا يُرسَل أيٌّ منها إلى أي جهة (ما عدا ما تضعه بنفسك في رابط الطالب). وتُرسَل رسالة التذكير من حسابك على واتساب بعد مراجعتك لها.';
   const res = await tbDialog({
     title: 'بيانات الطالب «' + name + '»', message: 'يُستخدم بلد الطالب لعرض موعد الحلقة بتوقيته، وتحدّد اللغةُ لغةَ رسالة التذكير.',
-    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote, lab('واجب الطالب'), hwTa, lab('موعد التسميع القادم'), nxIn, lab('رقم واتساب المعلم (اختياري، يصله ملخص الطالب)'), twIn, stuNote], cancel: null,
+    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote, lab('واجب الطالب'), hwTa, lab('رسالة تظهر للطفل على لسان النجمة (اختياري)'), nmTa, lab('نيّات إضافية لليلة النجوم (لكل طلابك)'), niTa, lab('موعد التسميع القادم'), nxIn, lab('رقم واتساب المعلم (اختياري، يصله ملخص الطالب)'), twIn, stuNote], cancel: null,
     buttons: [{ label: 'حفظ', value: () => {
       const phone = tbPhoneDigits(ph.value, tzSel.value);
       if (ph.value.trim() && !tbPhoneValid(phone)) { showToast('رقم واتساب غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 447700900123'); return undefined; }
       const tw = twRead(); if (tw === undefined) return undefined;
-      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), next: nxIn.value, tw };
+      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, next: nxIn.value, tw };
     } }, { label: 'رابط الطالب', cls: 'secondary', value: () => {
       const phone = tbPhoneDigits(ph.value, tzSel.value);
       if (ph.value.trim() && !tbPhoneValid(phone)) { showToast('رقم واتساب غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 447700900123'); return undefined; }
       const tw = twRead(); if (tw === undefined) return undefined;
-      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), next: nxIn.value, act: 'link', tw };
+      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, next: nxIn.value, act: 'link', tw };
     } }, { label: 'إلغاء', cls: 'secondary', value: null }]
   });
   if (!res) return;
   const act = res.act; delete res.act;
   safeStorageSet(TB_TEACHER_WA_KEY, res.tw || ''); delete res.tw;
+  safeStorageSet('tb_intents', String(res.ni || '').split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 5).join('\n')); delete res.ni;
   setStudentSubscriptionDetails(name, res, true);
   showToast('تم حفظ بيانات «' + name + '»');
   if (act === 'link') shareStudentLink(name);
@@ -5874,20 +5883,42 @@ function tbB64url(obj) {
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 const TB_TEACHER_WA_KEY = 'quran_platform_teacher_wa_v1';
+/* v148: حديقة الحفظ — نحسبها من صفوف «تسميع اليوم» (السورة + حالة «سمّع» + الإتقان) ونضعها في رابط الطالب */
+function tbArNorm(s) { return String(s || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
+function tbGardenFor(name) {
+  const key = studentKey(name), AR = '\\u0621-\\u064A', map = new Map();
+  const pats = ALL_114_SURAHS.map(x => {
+    const nm = tbArNorm(x[1]);
+    return [x[0], nm.length < 2 ? new RegExp('سوره\\s+' + nm + '(?![' + AR + '])') : new RegExp('(?:^|[^' + AR + '])و?(?:' + nm + '|سوره\\s+' + nm.replace(/^ال/, '') + ')(?![' + AR + '])')];
+  });
+  readRows('plan').forEach(r => {
+    if (studentKey(r[0]) !== key || r[4] !== RECITE_STATES[0] || String(r[2] || '').includes('متن')) return;
+    const m = String(r[1] || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return;
+    const day = Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000, txt = tbArNorm(r[3]);
+    const review = r[2] === MATERIAL_KINDS[1] || r[2] === MATERIAL_KINDS[2], good = r[5] === MASTERY_LEVELS[0] || Number(r[6]) >= 4;
+    pats.forEach(p => {
+      if (!p[1].test(txt)) return;
+      const o = map.get(p[0]) || { n: p[0], c: 0, ok: false, rev: false, last: 0 };
+      o.c++; o.ok = o.ok || good; o.rev = o.rev || review; o.last = Math.max(o.last, day); map.set(p[0], o);
+    });
+  });
+  return [...map.values()].sort((a, b) => b.last - a.last).slice(0, 40).map(o => [o.n, o.ok ? ((o.rev || o.c >= 3) ? 3 : 2) : (o.c >= 2 ? 1 : 0), o.last]);
+}
 function buildStudentLink(name) {
   const pr = getStudentProfile(name);
   let bal = null; try { const s = pxCompute().get(studentKey(name)); if (s) bal = s.balance; } catch (e) {}
-  const d = { n: normalizeStudentName(name).split(' ')[0], i: tbStuId(name), h: pr.hw || '', u: new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) };
+  const d = { n: normalizeStudentName(name).split(' ')[0], i: tbStuId(name), h: pr.hw || '', m: (pr.nm || '').slice(0, 140), k: pr.ns > 0 ? Math.min(63, pr.ns) : undefined, t: (safeStorageGet('tb_intents') || '').split('\n').filter(Boolean).slice(0, 5), u: new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) };
   if (pr.next) { const t = new Date(pr.next); if (!isNaN(t)) d.a = t.toISOString(); }
   if (bal != null) d.p = bal;
   d.s = getTodayISO();
+  try { d.g = tbGardenFor(name); } catch (e) {}
   const tw = safeStorageGet(TB_TEACHER_WA_KEY) || ''; if (tw) d.w = tw;
   return location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, '') + 'student.html#d=' + tbB64url(d);
 }
 async function shareStudentLink(name) {
   const pr = getStudentProfile(name), link = buildStudentLink(name);
   const first = normalizeStudentName(name).split(' ')[0];
-  const text = 'السلام عليكم ورحمة الله وبركاته يا ' + first + '، هذا رابط ركنك في تِبيان، وفيه واجبك وموعد تسميعك القادم وألعاب مفيدة:\n' + link;
+  const text = 'السلام عليكم ورحمة الله وبركاته يا ' + first + '، هذا رابط ركنك في تِبيان، وفيه واجبك وموعد تسميعك القادم وحديقة حفظك وألعاب مفيدة:\n' + link;
   try { await navigator.clipboard.writeText(link); } catch (e) {}
   const num = tbPhoneDigits(pr.phone, pr.tz);
   if (!tbPhoneValid(num)) showToast('لا يوجد رقم واتساب صالح لهذا الطالب. اختر جهة الاتصال من واتساب.');
@@ -8793,8 +8824,12 @@ initPinLock();
 /* ===== v105: إشعار التحديث + جولة المستخدم الجديد ===== */
 /* بطاقات «الجديد»: تعريف بالخدمات اللي بيقدمها التطبيق فقط (الميزة + مكانها + إيه اللي بتديه للمستخدم).
    مفيش فيها إصلاحات أو مشاكل. غيّر TB_NEWS_ID مع كل خدمة جديدة بس، وإصدارات الإصلاح من غير تغيير الرقم ما بتظهرش بطاقات. */
-const TB_NEWS_ID = 'n118';
+const TB_NEWS_ID = 'n151';
 const TB_NEWS = [
+  { t: 'حديقة الحفظ', d: 'كل سورة يسمّعها الطالب تصبح وردة في حديقته: بذرة ثم نبتة ثم برعم ثم وردة متفتحة، وتذبل لو مرّت ١٤ يومًا بلا مراجعة. تُبنى من تسميعك المسجّل تلقائيًا، وتراها في بطاقة الطالب، وتصل للطفل داخل «رابط الطالب».' },
+  { t: 'نجمة تِبيان رفيقة الطفل', d: 'في صفحة الطالب نجمة تشجّعه برسائل متجددة تناسب حاله، وتكبر مع نقاطه ووروده. تقدر تكتب لها رسالة تظهر للطفل على لسانها من «بيانات الطالب» ← «رسالة تظهر للطفل على لسان النجمة».' },
+  { t: 'ليلة النجوم', d: 'الطفل يختار نيّة يومه، وإن حققها تفتح له نجمة في سماء صفحته بضغطة منك على «+ حقّق نيّته» في بطاقة الطالب. وتقدر تضيف نيّات خاصة بحلقتك من «بيانات الطالب». أرسل للطفل رابطًا جديدًا ليرى كل ما سبق.' },
+  { t: 'ألعاب بالصور للصغار', d: 'في صفحة الطالب ألعاب جديدة للأصغر سنًا: ما اسم الصورة؟ وما اللون؟ وكم عددها؟ وأيهما مختلف؟ وذاكرة الصور، وتحسب نقاطها مثل باقي الألعاب.' },
   { t: 'الطلاب من خارج مصر', d: 'حدّد بلد الطالب ولغته من «إضافة طالب» أو من زر «بلد الطالب ولغته» في بطاقة الطالب، فيظهر موعد الحلقة بتوقيته بجانب موعدك في «جدول اليوم». ويجهّز لك زر «تذكير» رسالةً بالعربية أو الإنجليزية لترسلها عبر واتساب.' },
   { t: 'مواقيت الصلاة والأذان', d: 'في تبويب «المواقيت»: مواقيت دقيقة لـ٢٧ محافظة مصرية وعدد من المدن العربية، تُحدَّث تلقائيًا عند توفر الإنترنت وتعمل أيضًا بدونه. يمكنك اختيار صوت الأذان من تسعة أصوات (منهم مشاري العفاسي وأحمد النفيس ومنصور الزهراني ومصطفى أوزجان) أو إضافة رابط من عندك، وتفعيل تنبيه قبل الصلاة.' },
   { t: 'المجموعات', d: 'من تبويب «الطلاب» ثم «المجموعات»: اجمع الطلاب الذين يحضرون في موعد واحد، وحدّد موعد المجموعة مرة واحدة. لكل طالب تسميعه وحضوره وغيابه، ويمكنك إضافة الأعضاء أو إزالتهم في أي وقت.' },
@@ -9852,11 +9887,28 @@ function pxStudentsView(stu) {
   return list.map(s => { const pr = pxProgress(s); return '<div class="px-card px-stu" data-stu="' + escapeHTML(s.key) + '"><div class="px-tree">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 64) + '</div><div class="px-stu-main"><div class="px-head"><b>' + escapeHTML(s.name) + '</b><span class="px-badge info">' + s.balance + ' نقطة</span></div><div class="px-sub">' + PX_STAGES[s.stage].name + (s.streak ? ' · سلسلة ' + s.streak + ' حصص' : '') + '</div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div></div></div>'; }).join('') +
     '<details class="px-card"><summary><b>إعدادات النقاط</b></summary><div class="px-set"><label>نقاط الحصة<input type="number" id="pxCs" min="0" value="' + cfg.session + '"></label><label>نقاط التسميع<input type="number" id="pxCr" min="0" value="' + cfg.recite + '"></label><label>خصم تسميع فائت<input type="number" id="pxCp" min="0" value="' + cfg.penalty + '"></label><label>تبدأ الحساب من<input type="date" id="pxCd" value="' + cfg.start + '"></label></div><button type="button" id="pxSaveCfg">حفظ الإعدادات</button><p class="px-note">الحصة «تم» تدي نقاطها، والتسميع المؤكد يدي نقاطه. الغياب مفيهوش نقاط، والتأجيل والغياب بعذر مفيهومش خصم. بعد 3 حصص متتالية النقاط ×1.5. الخصم بيمس النقاط والرصيد بس، والشجرة مبتدبلش.</p></details>';
 }
+
+/* v150: حديقة الطالب وليلة النجوم في كارت الطالب عند المعلم */
+function tbStudentExtraHtml(name) {
+  const t = new Date(), today = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 86400000, E = ['🌱', '🌿', '🌷', '🌹', '🥀'], L = ['بذرة', 'نبتة', 'برعم', 'متفتحة', 'ذابلة'];
+  let g = []; try { g = tbGardenFor(name) || []; } catch (e) {}
+  const it = g.map(x => { const days = Math.max(0, today - x[2]), st = (x[1] >= 2 && days >= 14) ? 4 : x[1]; return { st, days, nm: (ALL_114_SURAHS[x[0] - 1] || [])[1] || '' }; }).filter(x => x.nm).sort((a, b) => (b.st === 4) - (a.st === 4) || a.days - b.days);
+  const k = (getStudentProfile(name).ns || 0), n = String(name).replace(/"/g, '&quot;');
+  let h = '<div class="px-lbl">ليلة النجوم</div><div class="px-row"><span>⭐ نجوم تحقيق النيّة: <b>' + k.toLocaleString('ar-EG') + '</b></span><span><button type="button" data-n="' + n + '" onclick="tbStarAdd(this,1)">+ حقّق نيّته</button> <button type="button" data-n="' + n + '" onclick="tbStarAdd(this,-1)">−</button></span></div>';
+  h += '<div class="px-lbl">حديقة الحفظ</div>' + (it.length ? '<div class="px-chips">' + it.slice(0, 40).map(x => '<span class="px-badge ' + (x.st >= 3 && x.st < 4 ? 'ok' : '') + '">' + E[x.st] + ' ' + escapeHTML(x.nm) + ' · ' + L[x.st] + (x.st === 4 ? ' (' + x.days.toLocaleString('ar-EG') + ' يوم)' : '') + '</span>').join('') + '</div>' : '<p class="px-sub">لم تُسجَّل سور في التسميع بعد.</p>');
+  return h;
+}
+function tbStarAdd(b, d) {
+  const n = b.dataset.n, k = Math.max(0, Math.min(63, (getStudentProfile(n).ns || 0) + d));
+  setStudentSubscriptionDetails(n, { ns: k }, true);
+  const o = b.closest('.px-row').querySelector('b'); if (o) o.textContent = k.toLocaleString('ar-EG');
+  showToast(d > 0 ? 'اتحقّقت نيّة «' + n + '» ⭐ أرسل له رابطًا جديدًا ليرى نجمته' : 'تم التعديل');
+}
 function pxStudentDetail(key) {
   const s = pxCompute().get(key); if (!s) return;
   const cfg = pxCfg(), pr = pxProgress(s);
   const last = s.ev.slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 6).map(e => '<div class="px-row"><span>' + pxFmtDate(e.d) + ' — ' + (e.t === 'session' ? 'حصة' : e.t === 'recite' ? 'تسميع' : e.t === 'pen' ? 'تسميع فائت' : e.t === 'game' ? 'لعبة' : 'غياب') + '</span><b dir="ltr">' + (e.p > 0 ? '+' + e.p : e.p < 0 ? e.p : '—') + '</b></div>').join('');
-  pxDialog(s.name, '<div class="px-center">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 150) + '<div><b>' + PX_STAGES[s.stage].name + '</b> · إجمالي ما كسبه ' + s.earned + '</div></div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div><div class="px-lbl">الأوسمة</div><div class="px-chips">' + s.badges.map(b => '<span class="px-badge ' + (b.ok ? 'ok' : '') + '">' + (b.ok ? '✓ ' : '○ ') + b.t + '</span>').join('') + '</div><div class="px-lbl">آخر النقاط</div>' + (last || '<p class="px-sub">لا توجد نقاط بعد.</p>'));
+  pxDialog(s.name, '<div class="px-center">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 150) + '<div><b>' + PX_STAGES[s.stage].name + '</b> · إجمالي ما كسبه ' + s.earned + '</div></div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div>' + tbStudentExtraHtml(s.name) + '<div class="px-lbl">الأوسمة</div><div class="px-chips">' + s.badges.map(b => '<span class="px-badge ' + (b.ok ? 'ok' : '') + '">' + (b.ok ? '✓ ' : '○ ') + b.t + '</span>').join('') + '</div><div class="px-lbl">آخر النقاط</div>' + (last || '<p class="px-sub">لا توجد نقاط بعد.</p>'));
 }
 
 function pxLeadersView(stu) {
@@ -10746,6 +10798,89 @@ function gmMakeMatn(src) {
   });
 })();
 
+
+/* ===== v147: ألعاب بالصور للصغار (صور جاهزة من رموز الجهاز + رسم بسيط، تعمل بدون إنترنت) ===== */
+(function () {
+  const ANI = [['🐱', 'قطة'], ['🐶', 'كلب'], ['🐴', 'حصان'], ['🐄', 'بقرة'], ['🐑', 'خروف'], ['🐘', 'فيل'], ['🦁', 'أسد'], ['🐒', 'قرد'], ['🐔', 'دجاجة'], ['🐟', 'سمكة'], ['🐪', 'جمل'], ['🐇', 'أرنب'], ['🐢', 'سلحفاة'], ['🐝', 'نحلة'], ['🐻', 'دب'], ['🐸', 'ضفدع']];
+  const FRU = [['🍎', 'تفاحة'], ['🍌', 'موزة'], ['🍇', 'عنب'], ['🍉', 'بطيخ'], ['🍊', 'برتقالة'], ['🍓', 'فراولة'], ['🍋', 'ليمونة'], ['🍅', 'طماطم'], ['🥕', 'جزرة'], ['🌽', 'ذرة'], ['🍐', 'كمثرى'], ['🍒', 'كرز']];
+  const VEH = [['🚗', 'سيارة'], ['🚌', 'حافلة'], ['✈️', 'طائرة'], ['🚲', 'دراجة'], ['🚂', 'قطار'], ['🚢', 'سفينة'], ['🚁', 'مروحية']];
+  const COL = [['أحمر', '#e53935'], ['أزرق', '#1e88e5'], ['أخضر', '#43a047'], ['أصفر', '#fdd835'], ['برتقالي', '#fb8c00'], ['بنفسجي', '#8e24aa'], ['وردي', '#ec407a'], ['بني', '#6d4c41'], ['أسود', '#212121'], ['أبيض', '#ffffff']];
+  const WHY = { pn: 'ما اسم الصورة؟', pc: 'ما اللون؟', pk: 'كم عددها؟', po: 'أيهما مختلف؟', memp: 'ذاكرة الصور' };
+  const big = (s, em) => '<span style="font-size:' + (em || 3.4) + 'em;line-height:1.3">' + s + '</span>';
+  const pick = (a, n) => gmShuffle(a).slice(0, n);
+  const gmTop = () => { const b = document.getElementById('pxBody'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start' }); };
+  const ICO = {
+    pn: '<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    pc: '<svg viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14a6 6 0 0 0 12 0c0-4-6-10.5-6-10.5z"/></svg>',
+    pk: '<svg viewBox="0 0 24 24"><path d="M7 7v11M7 7 4.5 9.5M14 9.5a2.6 2.6 0 1 1 4.6 1.7L14 17.5h5"/></svg>',
+    po: '<svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.6"/><circle cx="17" cy="8" r="2.6"/><rect x="9.4" y="13.5" width="5.2" height="5.2" rx="1"/></svg>',
+    memp: gmIcons.mem
+  };
+
+  function mkName() {
+    const all = ANI.concat(FRU, VEH), names = all.map(x => x[1]);
+    return pick(all, 5).map(it => ({ q: 'ما اسم هذه الصورة؟', verse: big(it[0]), a: it[1], o: gmPickDistinct(names, it[1], 3) }));
+  }
+  function mkColor() {
+    const names = COL.map(x => x[0]);
+    return pick(COL, 5).map(c => ({ q: 'ما لون هذه الدائرة؟', verse: '<span style="display:inline-block;width:78px;height:78px;border-radius:50%;background:' + c[1] + ';border:3px solid rgba(0,0,0,.3)"></span>', a: c[0], o: gmPickDistinct(names, c[0], 3) }));
+  }
+  const rows = (s, n) => { const r = []; for (let i = 0; i < n; i += 4) r.push(s.repeat(Math.min(4, n - i))); return r.join('<br>'); };
+  function mkCount() {
+    const things = ['🍎', '⭐', '🎈', '🐟', '🌸', '🚗'], nums = [1, 2, 3, 4, 5, 6, 7, 8].map(toArNum);
+    return pick([1, 2, 3, 4, 5, 6, 7, 8], 5).map(n => ({ q: 'كم عدد الصور؟', verse: big(rows(things[Math.floor(Math.random() * things.length)], n), 2.3), a: toArNum(n), o: gmPickDistinct(nums, toArNum(n), 3) }));
+  }
+  function mkOdd() {
+    const cats = [ANI, FRU, VEH], qs = [];
+    for (let i = 0; i < 5; i++) {
+      const c = gmShuffle(cats), three = pick(c[0], 3).map(x => x[0]), odd = pick(c[1], 1)[0][0];
+      qs.push({ q: 'أيّ صورة تختلف عن الباقي؟', a: odd, o: gmShuffle(three.concat(odd)) });
+    }
+    return qs;
+  }
+
+  const _gs = gmStart;
+  gmStart = function (m) {
+    if (!WHY[m]) return _gs.apply(this, arguments);
+    if (m === 'memp') {
+      const cards = []; pick(ANI.concat(FRU, VEH), 4).forEach((x, i) => { cards.push({ k: i, t: x[0] }); cards.push({ k: i, t: x[0] }); });
+      pxG.mem = { cards: gmShuffle(cards).map(c => Object.assign(c, { up: false, done: false })), moves: 0, first: -1, lock: false, pic: true };
+      pxG.mode = 'mem'; renderPoints(); gmTop(); return;
+    }
+    const mk = { pn: mkName, pc: mkColor, pk: mkCount, po: mkOdd }[m];
+    pxG.quiz = { qs: mk(), i: 0, score: 0, pick: null, again: m, why: WHY[m], pic: true, big: m === 'po' || m === 'pk' };
+    pxG.mode = 'quiz'; renderPoints(); gmTop();
+  };
+
+  /* بدون عدّاد وقت في ألعاب الصور: الصغار لا يُستعجلون */
+  const _gt = gmTick;
+  gmTick = function () {
+    if (pxG.mode === 'quiz' && pxG.quiz && pxG.quiz.pic) { gmClearTimer(); return; }
+    return _gt.apply(this, arguments);
+  };
+
+  const _pv = pxGamesView;
+  pxGamesView = function () {
+    let h = _pv.apply(this, arguments);
+    if (pxG.mode === 'hub') {
+      const tile = (k, t, s, w) => '<button type="button" class="gm-tile' + (w ? ' wide' : '') + '" data-gm="' + k + '">' + ICO[k] + '<b>' + t + '</b><span>' + s + '</span></button>';
+      h = h.replace('<div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div>',
+        '<div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب بالصور</div>' +
+        tile('pn', 'ما اسم الصورة؟', 'حيوانات وفواكه ومركبات') + tile('pc', 'ما اللون؟', 'اختر اسم اللون') +
+        tile('pk', 'كم عددها؟', 'عُدّ الصور واختر الرقم') + tile('po', 'أيهما مختلف؟', 'اختر الصورة التي لا تشبه الباقي') +
+        tile('memp', 'ذاكرة الصور', 'اقلب البطاقتين وابحث عن الزوج المتطابق', true) +
+        '<div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div>');
+    } else if (pxG.mode === 'quiz' && pxG.quiz && pxG.quiz.pic) {
+      h = h.replace(/gm-opt ar/g, 'gm-opt').replace('class="gm-opts"', 'class="gm-opts pic3"');
+      if (pxG.quiz.big) h = h.replace(/class="gm-opt(?!s)/g, 'class="gm-opt pic');
+    } else if (pxG.mode === 'mem' && pxG.mem && pxG.mem.pic) {
+      h = h.replace('class="gm-mem"', 'class="gm-mem pic4"').replace(/class="gm-card/g, 'class="gm-card pic')
+        .replace('data-gm="mem"', 'data-gm="memp"').replace('data-why="لعبة الذاكرة"', 'data-why="ذاكرة الصور"')
+        .replace('اقلب ورقتين: اسم سورة ورقمها لازم يتطابقوا.', 'اقلب بطاقتين: لازم تتطابق الصورتان.');
+    }
+    return h;
+  };
+})();
 
 /* ===== تحدي العجلة بين طالبين ===== */
 function gmDuelHtml(back, stu) {
