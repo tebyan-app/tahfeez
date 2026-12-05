@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v151
+  تِبيان (Tibyan) — الإصدار v152
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -5271,6 +5271,12 @@ function renderStudentsTotalTable() {
     repBtn.setAttribute('aria-label', `تقرير الطالب ${s.name}`);
     repBtn.addEventListener('click', () => openStudentReport(s.name));
     nameTd.appendChild(repBtn);
+    const certBtn = document.createElement('button');
+    certBtn.type = 'button'; certBtn.className = 'secondary';
+    certBtn.innerHTML = '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 6.8l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.9l2-.3zM8.5 13.5L7 20l5-2.5 5 2.5-1.5-6.5"/></svg> شهادة';
+    certBtn.setAttribute('aria-label', `شهادة تقدير للطالب ${s.name}`);
+    certBtn.addEventListener('click', () => window.tbCertificate(s.name));
+    nameTd.appendChild(certBtn);
     const prof = getStudentProfile(s.name);
     const info = document.createElement('div');
     info.style.cssText = 'font-size:12.5px;opacity:.85;margin-top:4px';
@@ -9427,6 +9433,7 @@ function tibyanEmptyCardHtml(title, hint){
     '💧':'<path d="M12 3.5c3 3.8 5.5 6.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.1 2.5-5.9 5.5-9.7z"/>',
     '🔊':'<path d="M4 10v4h3l5 4V6L7 10H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
     '📋':'<rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9 4.5h6v2H9zM9 11h6M9 15h4"/>',
+    '🏅':'<circle cx="12" cy="9" r="5.5"/><path d="M12 6.8l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.9l2-.3zM8.5 13.5L7 20l5-2.5 5 2.5-1.5-6.5"/>',
     '📥':'<path d="M12 4v10M8 10.5l4 4 4-4M5 19h14"/>',
     '📅':'<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/>',
     '📆':'<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16M9 14.5h6"/>',
@@ -9942,7 +9949,7 @@ function pxStoreView(stu) {
   const s = stu.get(pxStudent), gifts = pxGifts();
   const hist = s.spends.slice().reverse().slice(0, 5).map(x => '<div class="px-row"><span>' + pxFmtDate(x.date) + ' — ' + escapeHTML(x.title) + '</span><span><b dir="ltr">-' + x.cost + '</b> <button type="button" class="secondary" data-undo="' + x.id + '">تراجع</button></span></div>').join('');
   return '<div class="px-bar-top"><select id="pxStuSel">' + list.map(x => '<option value="' + escapeHTML(x.key) + '"' + (x.key === pxStudent ? ' selected' : '') + '>' + escapeHTML(x.name) + '</option>').join('') + '</select><span class="px-badge info">رصيده ' + s.balance + '</span></div>' +
-    '<div class="px-grid">' + gifts.map(g => { const ok = s.balance >= g.cost; return '<div class="px-card px-gift"><b>' + escapeHTML(g.title) + '</b><div class="px-sub">' + escapeHTML(g.desc || '') + '</div><div class="px-gfoot"><span>' + g.cost + ' نقطة</span><span class="px-badge ' + (ok ? 'ok' : '') + '">' + (ok ? 'تكفي' : 'باقي ' + (g.cost - s.balance)) + '</span></div><button type="button" class="secondary" data-buy="' + g.id + '"' + '>صرف</button><button type="button" class="px-x" data-gdel="' + g.id + '" aria-label="حذف الهدية">×</button></div>'; }).join('') + '</div>' +
+    '<div class="px-grid">' + gifts.map(g => { const ok = s.balance >= g.cost; return '<div class="px-card px-gift"><b>' + escapeHTML(g.title) + '</b><div class="px-sub">' + escapeHTML(g.desc || '') + '</div><div class="px-gfoot"><span>' + g.cost + ' نقطة</span><span class="px-badge ' + (ok ? 'ok' : '') + '">' + (ok ? 'تكفي' : 'باقي ' + (g.cost - s.balance)) + '</span></div><button type="button" class="secondary" data-buy="' + g.id + '"' + '>صرف</button>' + (g.id === 'g4' ? '<button type="button" class="secondary" data-certname="' + escapeHTML(s.name) + '">إصدار الشهادة</button>' : '') + '<button type="button" class="px-x" data-gdel="' + g.id + '" aria-label="حذف الهدية">×</button></div>'; }).join('') + '</div>' +
     '<button type="button" class="secondary" id="pxAddGift">+ إضافة هدية</button>' +
     (hist ? '<div class="px-card"><b>آخر المصروف</b>' + hist + '</div>' : '');
 }
@@ -10516,6 +10523,7 @@ function renderPoints() {
     if (t.id === 'gmTmReset') { pxG.team.forEach(x => x.p = 0); renderPoints(); return; }
     if (t.id === 'gmSpinBtn') { gmSpin(); return; }
     if (t.id === 'gmAward') { gmAward(t.dataset.why || 'لعبة'); return; }
+    if (t.dataset.certname) { window.tbCertificate(t.dataset.certname); return; }
     if (t.dataset.buy) pxBuy(t.dataset.buy);
     else if (t.dataset.gdel) { const g = pxGifts().filter(x => x.id !== t.dataset.gdel); pxWrite(PX.gifts, g); renderPoints(); }
     else if (t.dataset.undo) { pxWrite(PX.spend, pxRead(PX.spend, []).filter(x => x.id !== t.dataset.undo)); showToast('رجع الرصيد'); renderPoints(); }
@@ -11242,6 +11250,176 @@ function tbSnd(kind) {
   };
   const wd = document.getElementById('wirdDone');
   if (wd) wd.addEventListener('click', () => setTimeout(window.tbJasBloom, 80));
+})();
+</script>
+<script>
+/* ===== v152: شهادات التقدير — ٦ تصاميم، تُطبع أو تُحفظ PDF، وتُسجَّل في النسخة الاحتياطية ===== */
+(function () {
+  const LOG_KEY = 'quran_platform_certs_v1', PREF_KEY = 'quran_platform_cert_prefs_v1';
+  const DESIGNS = [['gold', 'ذهبي أصيل', '#9a6f1c'], ['garden', 'حديقة تبيان', '#1a9a85'], ['minimal', 'بسيط أنيق', '#972b52'], ['night', 'ليلة النجوم', '#10302b'], ['pattern', 'زخرفة إسلامية', '#0f4a43'], ['medal', 'ميدالية البطل', '#e0752b'], ['jasmine', 'ياسمينة', '#d9588a', 1], ['butterfly', 'فراشة', '#7b4fb3', 1], ['rosegold', 'وردة ذهبية', '#b76e79', 1]];
+  const designsFor = f => DESIGNS.filter(x => f || !x[3]);
+  const REASONS = [
+    ['لإتقانه الحفظ والتزامه بالمراجعة', 'لإتقانها الحفظ والتزامها بالمراجعة'],
+    ['لختمه جزءًا من القرآن الكريم', 'لختمها جزءًا من القرآن الكريم'],
+    ['لانتظامه في الحضور وعدم غيابه', 'لانتظامها في الحضور وعدم غيابها'],
+    ['لتفوّقه في أحكام التجويد', 'لتفوّقها في أحكام التجويد'],
+    ['لحسن أدبه وخلقه في الحلقة', 'لحسن أدبها وخلقها في الحلقة'],
+    ['لتميّزه وتقدّمه في الحلقة هذا الأسبوع', 'لتميّزها وتقدّمها في الحلقة هذا الأسبوع']
+  ];
+  const rd = (k, d) => { try { const r = safeStorageGet(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } };
+  const E = s => escapeHTML(s);
+  const ar = s => String(s).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
+  const fmtDate = iso => { const p = String(iso || '').split('-'); return p.length === 3 ? ar(Number(p[2]) + ' / ' + Number(p[1]) + ' / ' + p[0]) : ''; };
+  const fit = (txt, base) => { const n = String(txt).length; return Math.round(base * (n <= 10 ? 1 : n <= 16 ? 0.82 : n <= 24 ? 0.66 : 0.52)); };
+  const star = (s, c) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="' + c + '"/></svg>';
+
+  function gold(d) { return '<div style="width:900px;height:636px;box-sizing:border-box;padding:22px;background:#fbf7ea;font-family:Tajawal,sans-serif;color:#1c2a26"><div style="height:100%;box-sizing:border-box;border:6px double #0f4a43;padding:12px"><div style="height:100%;box-sizing:border-box;border:2px solid #b8892e;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 50px;text-align:center">' +
+    '<div style="font-family:Amiri,serif;font-weight:700;font-size:26px;color:#0f4a43">بسم الله الرحمن الرحيم</div>' +
+    '<div style="font-family:Amiri,serif;font-weight:700;font-size:72px;line-height:1.1;color:#9a6f1c">شهادة تقدير</div>' +
+    '<div style="font-size:20px;color:#3d4f48">' + (d.f ? 'تمنح هذه الشهادة للطالبة المتميزة' : 'تمنح هذه الشهادة للطالب المتميز') + '</div>' +
+    '<div style="font-family:Amiri,serif;font-weight:700;font-size:' + fit(d.name, 56) + 'px;color:#0f4a43;border-bottom:2px solid #b8892e;padding:0 40px 4px">' + E(d.name) + '</div>' +
+    '<div style="font-size:23px;line-height:1.8;max-width:680px">' + E(d.reason) + '<br>' + E(d.du) + '</div>' +
+    '<div style="width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:16px;color:#3d4f48"><div>التاريخ: ' + d.date + '</div><div style="font-family:Amiri,serif;font-weight:700;font-size:30px;color:#0f4a43">تِبيان</div><div style="text-align:center"><div style="width:170px;border-bottom:1.5px solid #0f4a43;height:28px"></div>' + (d.teacher ? E(d.teacher) : 'توقيع المعلم') + '</div></div></div></div></div>'; }
+
+  function garden(d) {
+    const tree = '<svg width="190" height="230" viewBox="0 0 190 230" aria-hidden="true"><rect x="86" y="120" width="18" height="100" rx="8" fill="#8a5a2b"/><circle cx="95" cy="82" r="62" fill="#1a9a85"/><circle cx="55" cy="105" r="38" fill="#12695e"/><circle cx="138" cy="102" r="40" fill="#2fb59c"/><circle cx="72" cy="62" r="7" fill="#f2a33a"/><circle cx="118" cy="78" r="7" fill="#f2a33a"/><circle cx="96" cy="108" r="7" fill="#f2a33a"/><circle cx="140" cy="112" r="7" fill="#f2a33a"/><circle cx="52" cy="108" r="7" fill="#f2a33a"/><ellipse cx="95" cy="222" rx="80" ry="8" fill="#0f4a43" opacity=".18"/></svg>';
+    return '<div style="width:900px;height:636px;box-sizing:border-box;padding:26px;background:#eaf6f2;font-family:Tajawal,sans-serif;color:#0f4a43"><div style="height:100%;box-sizing:border-box;background:#fff;border:5px solid #1a9a85;border-radius:34px;padding:34px 48px;position:relative;overflow:hidden">' +
+    '<div style="position:absolute;left:34px;bottom:20px">' + tree + '</div>' +
+    '<div style="display:flex;gap:10px;justify-content:center">' + star(22, '#f2a33a') + star(22, '#f2a33a') + star(22, '#f2a33a') + '</div>' +
+    '<div style="margin-top:10px;font-family:Cairo,sans-serif;font-weight:800;font-size:60px;text-align:center">شهادة تقدير</div>' +
+    '<div style="text-align:center;font-size:20px;font-weight:700;color:#12695e;margin-top:6px">' + (d.f ? 'نبتة حفظك كبرت يا بطلة' : 'نبتة حفظك كبرت يا بطل') + '</div>' +
+    '<div style="text-align:center;margin-top:30px;font-size:19px;color:#3d4f48">' + (d.f ? 'أحسنتِ يا' : 'أحسنت يا') + '</div>' +
+    '<div style="text-align:center;font-family:Cairo,sans-serif;font-weight:800;font-size:' + fit(d.first, 54) + 'px;color:#1a9a85;margin-top:2px">' + E(d.first) + '</div>' +
+    '<div style="width:540px;margin:16px auto 0;font-size:21px;line-height:1.9;text-align:center;background:#eaf6f2;border-radius:20px;padding:12px 20px">' + E(d.reason) + '</div>' +
+    '<div style="position:absolute;right:48px;bottom:30px;font-size:16px;line-height:1.8;color:#3d4f48">' + (d.teacher ? 'المعلم: ' + E(d.teacher) + '<br>' : '') + d.date + '</div></div></div>'; }
+
+  function minimal(d) { return '<div style="width:900px;height:636px;box-sizing:border-box;background:#f6f3ec;font-family:Tajawal,sans-serif;color:#1c2a26;display:flex;flex-direction:column"><div style="height:14px;background:#972b52"></div><div style="flex:1;padding:44px 70px 40px;display:flex;flex-direction:column;justify-content:space-between">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:Cairo,sans-serif;font-weight:800;font-size:26px;color:#972b52">تِبيان</div><div style="font-size:15px;color:#6a7a73">' + d.date + '</div></div>' +
+    '<div><div style="font-size:18px;font-weight:700;color:#6a7a73">شهادة تقدير</div>' +
+    '<div style="margin-top:6px;font-family:Cairo,sans-serif;font-weight:800;font-size:' + fit(d.name, 78) + 'px;line-height:1.25">' + E(d.name) + '</div>' +
+    '<div style="width:90px;height:5px;background:#972b52;margin:18px 0"></div>' +
+    '<div style="font-size:24px;line-height:1.8;max-width:680px;color:#3d4f48">' + E(d.reason) + '. ' + E(d.du) + '.</div></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:15px;color:#6a7a73"><div><div style="width:180px;border-bottom:1.5px solid #1c2a26;height:26px"></div>' + (d.teacher ? E(d.teacher) : 'المعلم') + '</div><div>' + star(22, '#972b52') + '</div></div></div></div>'; }
+
+  function night(d) { return '<div style="width:900px;height:636px;box-sizing:border-box;padding:24px;background:#0c1c1a;font-family:Tajawal,sans-serif;color:#f3ead0"><div style="height:100%;box-sizing:border-box;border:2px solid #e8c46a;border-radius:18px;background:#10302b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 50px;text-align:center;position:relative">' +
+    '<div style="position:absolute;left:44px;top:34px"><svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><path d="M48 8a28 28 0 1 0 14 40A23 23 0 0 1 48 8z" fill="#e8c46a"/></svg></div>' +
+    '<div style="position:absolute;right:60px;top:40px">' + star(18, '#e8c46a') + '</div><div style="position:absolute;right:130px;top:90px">' + star(12, '#f3ead0') + '</div><div style="position:absolute;left:150px;top:110px">' + star(12, '#f3ead0') + '</div>' +
+    '<div style="font-size:18px;color:#bfe3d9;margin-top:6px">ليلة النجوم في حلقة تِبيان</div>' +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:66px;color:#e8c46a">شهادة تقدير</div>' +
+    '<div style="font-size:19px;color:#bfe3d9">' + (d.f ? 'نجمة جديدة تلمع في سماء الحلقة' : 'نجم جديد يلمع في سماء الحلقة') + '</div>' +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:' + fit(d.name, 58) + 'px;color:#fff">' + E(d.name) + '</div>' +
+    '<div style="font-size:22px;line-height:1.8;max-width:680px">' + E(d.reason) + '، ' + E(d.du) + '</div>' +
+    '<div style="width:100%;display:flex;justify-content:space-between;font-size:16px;color:#bfe3d9"><div>' + d.date + '</div><div>' + (d.teacher ? 'المعلم: ' + E(d.teacher) : '') + '</div></div></div></div>'; }
+
+  function pattern(d) {
+    const pat = '<svg width="852" height="588" viewBox="0 0 852 588" style="position:absolute;left:0;top:0" aria-hidden="true"><defs><pattern id="gp" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M24 4l7 13 13 7-13 7-7 13-7-13-13-7 13-7z" fill="none" stroke="#b8892e" stroke-width="1.6"/></pattern></defs><rect width="852" height="588" fill="url(#gp)" opacity=".55"/></svg>';
+    return '<div style="width:900px;height:636px;box-sizing:border-box;padding:24px;background:#0f4a43;font-family:Amiri,serif;font-weight:700;color:#1c2a26"><div style="height:100%;box-sizing:border-box;background:#fbf7ea;position:relative;overflow:hidden;border:3px solid #b8892e">' + pat +
+    '<div style="position:absolute;left:60px;right:60px;top:56px;bottom:56px;background:#fbf7ea;border:2px solid #0f4a43;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 40px;text-align:center">' +
+    '<div style="font-size:24px;color:#0f4a43">بسم الله الرحمن الرحيم</div><div style="font-size:62px;color:#0f4a43;line-height:1.2">شهادة تقدير</div>' +
+    '<div style="font-size:28px;color:#6a7a73">يُهدى هذا التقدير إلى</div><div style="font-size:' + fit(d.name, 54) + 'px;color:#9a6f1c">' + E(d.name) + '</div>' +
+    '<div style="font-size:26px;line-height:1.8;max-width:680px">' + E(d.reason) + '</div>' +
+    '<div style="width:100%;display:flex;justify-content:space-between;font-family:Tajawal,sans-serif;font-weight:500;font-size:15px;color:#3d4f48"><div>' + d.date + '</div><div>تِبيان</div><div>' + (d.teacher ? 'المعلم: ' + E(d.teacher) : 'توقيع المعلم: ______________') + '</div></div></div></div></div>'; }
+
+  function medal(d) {
+    const rosette = '<svg width="150" height="190" viewBox="0 0 150 190" aria-hidden="true"><path d="M45 110l-20 70 30-14 14 20 18-62z" fill="#e0752b"/><path d="M105 110l20 70-30-14-14 20-18-62z" fill="#c4581a"/><circle cx="75" cy="70" r="62" fill="#f2a33a"/><circle cx="75" cy="70" r="50" fill="#fbd27a"/><circle cx="75" cy="70" r="42" fill="none" stroke="#e0752b" stroke-width="3" stroke-dasharray="4 5"/><path d="M75 40l9 20 22 2-17 14 6 22-20-12-20 12 6-22-17-14 22-2z" fill="#0f4a43"/></svg>';
+    return '<div style="width:900px;height:636px;display:flex;background:#fff3dc;font-family:Tajawal,sans-serif;color:#0f4a43"><div style="width:280px;background:#1a9a85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center">' + rosette +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:30px">' + (d.f ? 'بطلة الحلقة' : 'بطل الحلقة') + '</div><div style="font-size:16px">' + d.date + '</div></div>' +
+    '<div style="flex:1;padding:50px 56px;display:flex;flex-direction:column;justify-content:space-between"><div><div style="font-size:20px;font-weight:700;color:#e0752b">تِبيان تفخر بك</div><div style="margin-top:4px;font-family:Cairo,sans-serif;font-weight:800;font-size:68px;line-height:1.15">شهادة تقدير</div></div>' +
+    '<div><div style="font-size:19px;color:#3d4f48">' + (d.f ? 'تُمنح للبطلة' : 'تُمنح للبطل') + '</div><div style="font-family:Cairo,sans-serif;font-weight:800;font-size:' + fit(d.name, 60) + 'px;color:#e0752b;line-height:1.25">' + E(d.name) + '</div>' +
+    '<div style="font-size:23px;line-height:1.8;margin-top:10px">' + E(d.reason) + '، ' + E(d.du) + '</div></div>' +
+    '<div style="font-size:16px;color:#3d4f48">' + (d.teacher ? 'المعلم: ' + E(d.teacher) : '') + '</div></div></div>'; }
+
+
+  const jas = (x, y, s, o) => '<svg style="position:absolute;left:' + x + 'px;top:' + y + 'px;opacity:' + (o || 1) + '" width="' + s + '" height="' + s + '" viewBox="-56 -56 112 112" aria-hidden="true">' + [0, 72, 144, 216, 288].map(a => '<ellipse cx="0" cy="-26" rx="13" ry="25" transform="rotate(' + a + ')" fill="#fff" stroke="#e7a4bd" stroke-width="2"/>').join('') + '<circle r="9" fill="#f2c94c"/></svg>';
+  function jasmine(d) { return '<div style="width:900px;height:636px;box-sizing:border-box;padding:24px;background:#fdf1f5;font-family:Tajawal,sans-serif;color:#5a1d36"><div style="height:100%;box-sizing:border-box;position:relative;overflow:hidden;background:#fff;border:3px double #972b52;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:36px 70px;text-align:center">' +
+    jas(-34, -34, 200, 1) + jas(740, -40, 170, 1) + jas(-30, 470, 160, 1) + jas(120, 120, 60, .9) + jas(790, 410, 72, .9) +
+    '<div style="font-size:19px;color:#972b52;font-weight:700">حلقة تِبيان</div>' +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:64px;color:#972b52">شهادة تقدير</div>' +
+    '<div style="font-size:20px;color:#7a4a5c">تُهدى بكل حب إلى الطالبة المتميزة</div>' +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:' + fit(d.name, 54) + 'px;color:#d9588a">' + E(d.name) + '</div>' +
+    '<div style="max-width:600px;font-size:22px;line-height:1.9;background:#fdf1f5;border-radius:18px;padding:12px 24px">' + E(d.reason) + '<br>' + E(d.du) + '</div>' +
+    '<div style="width:100%;display:flex;justify-content:space-between;font-size:16px;color:#7a4a5c;padding:0 40px"><div>' + d.date + '</div><div>' + (d.teacher ? 'المعلمة: ' + E(d.teacher) : '') + '</div></div></div></div>'; }
+
+  function butterfly(d) {
+    const bf = '<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><ellipse cx="42" cy="42" rx="38" ry="32" transform="rotate(-20 42 42)" fill="#d9588a"/><ellipse cx="46" cy="86" rx="28" ry="22" transform="rotate(15 46 86)" fill="#b78ad9"/><ellipse cx="108" cy="42" rx="38" ry="32" transform="rotate(20 108 42)" fill="#d9588a"/><ellipse cx="104" cy="86" rx="28" ry="22" transform="rotate(-15 104 86)" fill="#b78ad9"/><circle cx="42" cy="42" r="9" fill="#fff" opacity=".8"/><circle cx="108" cy="42" r="9" fill="#fff" opacity=".8"/><rect x="71" y="30" width="8" height="70" rx="4" fill="#4a2a73"/><path d="M75 32c-6-14-14-20-22-22M75 32c6-14 14-20 22-22" stroke="#4a2a73" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+    return '<div style="width:900px;height:636px;box-sizing:border-box;padding:26px;background:#efe6fa;font-family:Tajawal,sans-serif;color:#3e2563"><div style="height:100%;box-sizing:border-box;background:#fff;border-radius:34px;border:5px solid #b78ad9;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 60px;text-align:center">' +
+    '<div style="position:absolute;right:36px;top:30px;transform:rotate(12deg)">' + bf + '</div><div style="position:absolute;left:44px;bottom:36px;transform:rotate(-14deg) scale(.7)">' + bf + '</div>' +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:62px;color:#6b3fa0;margin-top:14px">شهادة تقدير</div>' +
+    '<div style="font-size:20px;font-weight:700;color:#d9588a">حلّقتِ عاليًا يا بطلة</div>' +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:' + fit(d.first, 56) + 'px;color:#3e2563">' + E(d.first) + '</div>' +
+    '<div style="max-width:560px;font-size:22px;line-height:1.9;background:#f6f0fd;border-radius:20px;padding:12px 22px">' + E(d.reason) + '</div>' +
+    '<div style="font-size:16px;color:#6b5a85">' + d.date + (d.teacher ? ' — المعلمة: ' + E(d.teacher) : '') + '</div></div></div>'; }
+
+  function rosegold(d) {
+    const rose = (x, y, s) => '<svg style="position:absolute;left:' + x + 'px;top:' + y + 'px" width="' + s + '" height="' + s + '" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="#b76e79"/><circle r="34" fill="#c98591"/><circle r="22" fill="#d99ca6"/><circle r="10" fill="#e8b4bc"/><path d="M-46 0A46 46 0 0 1 0-46" fill="none" stroke="#f3d3c7" stroke-width="2"/></svg>';
+    return '<div style="width:900px;height:636px;box-sizing:border-box;padding:22px;background:#3a1a2a;font-family:Tajawal,sans-serif;color:#f7e9e1"><div style="height:100%;box-sizing:border-box;position:relative;overflow:hidden;border:2px solid #e3b5a4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:34px 70px;text-align:center;background:#4a2237">' +
+    rose(-34, -34, 130) + rose(776, -34, 130) + rose(-34, 506, 130) + rose(776, 506, 130) +
+    '<div style="font-family:Amiri,serif;font-weight:700;font-size:24px;color:#e3b5a4">بسم الله الرحمن الرحيم</div>' +
+    '<div style="font-family:Amiri,serif;font-weight:700;font-size:70px;color:#f0c9b8;line-height:1.1">شهادة تقدير</div>' +
+    '<div style="font-size:19px;color:#e9d3cb">تفخر حلقة تِبيان بالطالبة</div>' +
+    '<div style="font-family:Amiri,serif;font-weight:700;font-size:' + fit(d.name, 56) + 'px;color:#fff;border-bottom:2px solid #e3b5a4;padding:0 36px 4px">' + E(d.name) + '</div>' +
+    '<div style="max-width:620px;font-size:22px;line-height:1.9">' + E(d.reason) + '<br>' + E(d.du) + '</div>' +
+    '<div style="width:100%;display:flex;justify-content:space-between;font-size:16px;color:#e9d3cb;padding:0 120px"><div>' + d.date + '</div><div>' + (d.teacher ? 'المعلمة: ' + E(d.teacher) : '') + '</div></div></div></div>'; }
+
+  const MAKE = { gold, garden, minimal, night, pattern, medal, jasmine, butterfly, rosegold };
+
+  function openCertWindow(d, active) {
+    const fb = new URL('fonts/', location.href).href;
+    const ff = (n, w, f) => '@font-face{font-family:"' + n + '";font-weight:' + w + ';src:url("' + fb + f + '") format("woff")}';
+    const list = designsFor(d.f); if (!list.some(x => x[0] === active)) active = list[0][0];
+    const sheets = list.map(x => '<div class="sheet" id="s-' + x[0] + '"' + (x[0] === active ? '' : ' hidden') + '>' + MAKE[x[0]](d) + '</div>').join('');
+    const btns = list.map(x => '<button type="button" data-d="' + x[0] + '"' + (x[0] === active ? ' class="on"' : '') + '><i style="background:' + x[2] + '"></i>' + x[1] + '</button>').join('');
+    const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شهادة تقدير — ' + E(d.name) + '</title><style>' +
+      ff('Cairo', 700, 'Cairo-Bold.woff') + ff('Cairo', 800, 'Cairo-ExtraBold.woff') + ff('Amiri', 700, 'Amiri-Bold.woff') + ff('Tajawal', 400, 'Tajawal-Regular.woff') + ff('Tajawal', 500, 'Tajawal-Medium.woff') + ff('Tajawal', 700, 'Tajawal-Bold.woff') +
+      '@page{size:A4 landscape;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#e9e6df;font-family:Tajawal,sans-serif}' +
+      '.bar{position:sticky;top:0;z-index:5;background:#0f4a43;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bar button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 12px;background:#fff;color:#0f4a43;min-height:44px;display:flex;align-items:center;gap:6px}.bar button.on{outline:3px solid #e8c46a}.bar button.pr{background:#e8c46a}.bar i{width:12px;height:12px;border-radius:50%;display:inline-block}' +
+      '.stage{padding:14px 0;display:flex;justify-content:center}.sheet{box-shadow:0 4px 20px rgba(0,0,0,.25)}.sheet[hidden]{display:none}' +
+      '@media(max-width:700px){.bar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px}.bar button{flex:none;white-space:nowrap;font-size:14px;padding:6px 10px;min-height:40px}}' +
+      '@media print{.bar{display:none}body{background:#fff}.stage{padding:0}.sheet{box-shadow:none;zoom:1.2478!important}}</style></head><body>' +
+      '<div class="bar"><button type="button" class="pr" id="pr">طباعة / حفظ PDF</button>' + btns + '</div><div class="stage">' + sheets + '</div>' +
+      '<script>(function(){var cur="' + active + '";function fitS(){var z=Math.min(1,(innerWidth-20)/900);document.querySelectorAll(".sheet").forEach(function(s){s.style.zoom=z})}fitS();addEventListener("resize",fitS);try{document.querySelector(".bar .on").scrollIntoView({inline:"center",block:"nearest"})}catch(e){}' +
+      'document.querySelectorAll(".bar [data-d]").forEach(function(b){b.onclick=function(){document.querySelectorAll(".sheet").forEach(function(s){s.hidden=s.id!=="s-"+b.dataset.d});document.querySelectorAll(".bar [data-d]").forEach(function(x){x.classList.toggle("on",x===b)});cur=b.dataset.d;try{opener&&opener.tbCertPicked&&opener.tbCertPicked(cur)}catch(e){}}});' +
+      'document.getElementById("pr").onclick=function(){window.print()};})();<\/script></body></html>';
+    const w = window.open('', '_blank');
+    if (!w) { showToast('المتصفح منع فتح النافذة، اسمح بالنوافذ المنبثقة'); return false; }
+    w.document.open(); w.document.write(html); w.document.close(); return true;
+  }
+
+  window.tbCertificate = async function (name) {
+    name = normalizeStudentName(name); if (!name) return;
+    const key = studentKey(name), prefs = rd(PREF_KEY, { g: {}, teacher: '', design: 'gold' });
+    prefs.g = prefs.g || {};
+    const mk = (tag, css) => { const e = document.createElement(tag); if (css) e.style.cssText = css; return e; };
+    const lab = txt => { const l = mk('div', 'font-weight:700;margin-top:4px'); l.textContent = txt; return l; };
+    const gSel = mk('select'); gSel.add(new Option('طالب', 'm')); gSel.add(new Option('طالبة', 'f')); gSel.value = prefs.g[key] || 'm';
+    const rSel = mk('select'); REASONS.forEach((r, i) => rSel.add(new Option(r[0].replace(/ه/g, 'ه'), String(i)))); 
+    const refreshReasons = () => { [...rSel.options].forEach((o, i) => { o.textContent = REASONS[i][gSel.value === 'f' ? 1 : 0]; }); };
+    gSel.addEventListener('change', refreshReasons); refreshReasons();
+    const cTa = mk('textarea', 'width:100%;min-height:54px'); cTa.maxLength = 140; cTa.placeholder = 'أو اكتب سببًا خاصًا (يُستخدم بدلًا من القائمة)';
+    const dIn = mk('input'); dIn.type = 'date'; dIn.value = getTodayISO();
+    const tIn = mk('input'); tIn.type = 'text'; tIn.placeholder = 'اسم المعلم (يظهر في الشهادة، اختياري)'; tIn.value = prefs.teacher || '';
+    const dSel = mk('select');
+    const fillD = () => { const cur = dSel.value || prefs.design || 'gold'; dSel.innerHTML = ''; designsFor(gSel.value === 'f').forEach(x => dSel.add(new Option(x[1], x[0]))); dSel.value = [...dSel.options].some(o => o.value === cur) ? cur : (gSel.value === 'f' ? 'jasmine' : 'gold'); };
+    fillD(); gSel.addEventListener('change', () => { const isF = gSel.value === 'f', cur = dSel.value, girlOnly = DESIGNS.some(x => x[0] === cur && x[3]); fillD(); if (isF && cur === 'gold') dSel.value = 'jasmine'; else if (!isF && girlOnly) dSel.value = 'gold'; });
+    const last = rd(LOG_KEY, []).filter(x => x.k === key).slice(-1)[0];
+    const note = mk('div', 'font-size:12.5px;line-height:1.8;color:var(--muted)');
+    note.textContent = 'ستفتح الشهادة في نافذة يمكنك فيها التبديل بين التصاميم قبل الطباعة (للطالبات ٩ تصاميم، منها ٣ خاصة بالبنات).' + (last ? ' آخر شهادة لهذا الطالب: ' + fmtDate(last.d) + ' — ' + last.r : '');
+    const res = await tbDialog({
+      title: 'شهادة تقدير لـ «' + name + '»',
+      nodes: [lab('الطالب أم الطالبة'), gSel, lab('سبب الشهادة'), rSel, cTa, lab('التاريخ'), dIn, lab('اسم المعلم'), tIn, lab('التصميم المبدئي'), dSel, note],
+      buttons: [{ label: 'معاينة وطباعة', value: () => ({ g: gSel.value, ri: Number(rSel.value), custom: cTa.value.trim(), date: dIn.value, teacher: tIn.value.trim(), design: dSel.value }) }, { label: 'إلغاء', cls: 'secondary', value: null }]
+    });
+    if (!res) return;
+    const f = res.g === 'f', reason = res.custom || REASONS[res.ri][f ? 1 : 0];
+    const d = { name, first: name.split(' ')[0], f, reason, du: f ? 'بارك الله فيها ونفع بها' : 'بارك الله فيه ونفع به', date: fmtDate(res.date || getTodayISO()), teacher: res.teacher };
+    prefs.g[key] = res.g; prefs.teacher = res.teacher; prefs.design = res.design;
+    window.tbCertPicked = id => { prefs.design = id; safeStorageSet(PREF_KEY, JSON.stringify(prefs)); };
+    safeStorageSet(PREF_KEY, JSON.stringify(prefs));
+    if (!openCertWindow(d, res.design)) return;
+    const log = rd(LOG_KEY, []); log.push({ k: key, n: name, d: res.date || getTodayISO(), r: reason, t: Date.now() });
+    safeStorageSet(LOG_KEY, JSON.stringify(log.slice(-300)));
+    try { if (typeof markDirty === 'function') markDirty(); } catch (e) {}
+  };
 })();
 </script>
 </body>
