@@ -2929,6 +2929,107 @@ function gmMakeMatn(src) {
   };
 })();
 
+/* ===== v156: ثلاث ألعاب جديدة للصغار — ظل الصورة، أصوات الحيوانات، ترتيب القصة ===== */
+(function () {
+  const POOL = {
+    a: [['🐱', 'قطة'], ['🐶', 'كلب'], ['🐴', 'حصان'], ['🐄', 'بقرة'], ['🐑', 'خروف'], ['🐘', 'فيل'], ['🦁', 'أسد'], ['🐒', 'قرد'], ['🐔', 'دجاجة'], ['🐟', 'سمكة'], ['🐪', 'جمل'], ['🐇', 'أرنب'], ['🐢', 'سلحفاة'], ['🐝', 'نحلة'], ['🐻', 'دب'], ['🐸', 'ضفدع'], ['🦒', 'زرافة'], ['🐊', 'تمساح'], ['🦆', 'بطة'], ['🦋', 'فراشة'], ['🐋', 'حوت'], ['🦊', 'ثعلب']],
+    f: [['🍎', 'تفاحة'], ['🍌', 'موزة'], ['🍇', 'عنب'], ['🍉', 'بطيخ'], ['🍊', 'برتقالة'], ['🍓', 'فراولة'], ['🍋', 'ليمونة'], ['🍅', 'طماطم'], ['🥕', 'جزرة'], ['🌽', 'ذرة'], ['🍐', 'كمثرى'], ['🍒', 'كرز']],
+    v: [['🚗', 'سيارة'], ['🚌', 'حافلة'], ['✈️', 'طائرة'], ['🚲', 'دراجة'], ['🚂', 'قطار'], ['🚢', 'سفينة'], ['🚁', 'مروحية']]
+  };
+  const SND = [['🐱', 'مواء'], ['🐶', 'نباح'], ['🐄', 'خوار'], ['🐑', 'ثغاء'], ['🐴', 'صهيل'], ['🦁', 'زئير'], ['🐸', 'نقيق'], ['🐔', 'قوقأة'], ['🐓', 'صياح'], ['🐝', 'طنين'], ['🐺', 'عواء'], ['🐦', 'تغريد']];
+  const STORIES = [
+    ['🌱', 'بذرة', '🌿', 'نبتة', '🌳', 'شجرة', '🍎', 'ثمرة'],
+    ['🥚', 'بيضة', '🐣', 'كتكوت', '🐔', 'دجاجة'],
+    ['😴', 'أنام', '🪥', 'أفرّش أسناني', '🍳', 'أفطر', '🎒', 'أذهب للمدرسة'],
+    ['🌾', 'قمح', '🥣', 'عجين', '🔥', 'فرن', '🍞', 'خبز'],
+    ['☁️', 'سحابة', '🌧️', 'مطر', '🌈', 'قوس قزح'],
+    ['🚰', 'أفتح الماء', '🧼', 'أضع الصابون', '🙌', 'أفرك يدي', '🧻', 'أجفف يدي'],
+    ['🥚', 'بيضة', '🐛', 'يرقة', '🦋', 'فراشة']
+  ];
+  const WHY3 = { sh: 'ظل الصورة', sn: 'أصوات الحيوانات', sto: 'ترتيب القصة' };
+  const big = (s, em) => '<span style="font-size:' + (em || 3.4) + 'em;line-height:1.3">' + s + '</span>';
+  const pk = (a, n) => gmShuffle(a).slice(0, n);
+  const top3 = () => { const b = document.getElementById('pxBody'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start' }); };
+
+  function mkShadow() {
+    const cats = ['a', 'a', 'f', 'v', 'a'];
+    return gmShuffle(cats).map(c => {
+      const four = pk(POOL[c], 4), ans = four[0];
+      return { q: 'من صاحب هذا الظل؟', verse: '<span style="display:inline-block;padding:6px 22px;border-radius:18px;background:#f2e9d8;font-size:3.6em;line-height:1.3"><span style="display:inline-block;filter:brightness(0)">' + ans[0] + '</span></span>', a: ans[0], o: gmShuffle(four.map(x => x[0])), big: true };
+    });
+  }
+  function mkSound() {
+    return pk(SND, 5).map((s, i) => {
+      const others = SND.filter(x => x !== s && !(s[0] === '🐓' && x[0] === '🐔') && !(s[0] === '🐔' && x[0] === '🐓')); // لا يجتمع الديك والدجاجة في خيارات واحدة
+      if (i % 2 === 0) { // صورة ← الصوت
+        const d = pk(others, 3).map(x => x[1]);
+        return { q: 'ما صوت هذا الحيوان؟', verse: big(s[0]), a: s[1], o: gmShuffle([s[1]].concat(d)), big: false };
+      }
+      const d = pk(others, 3).map(x => x[0]); // الصوت ← صورة
+      return { q: 'من يصدر هذا الصوت؟', verse: '<span style="font-size:2.2em;font-family:Amiri,\'Scheherazade New\',serif">🔊 ' + s[1] + '</span>', a: s[0], o: gmShuffle([s[0]].concat(d)), big: true };
+    });
+  }
+  function mkStory() {
+    return pk(STORIES, 5).map(st => {
+      const items = []; for (let i = 0; i < st.length; i += 2) items.push({ idx: i / 2, e: st[i], w: st[i + 1] });
+      return { items: gmShuffle(items) };
+    });
+  }
+
+  const _gs = gmStart;
+  gmStart = function (m) {
+    if (!WHY3[m]) return _gs.apply(this, arguments);
+    if (m === 'sto') { pxG.sto = { rounds: mkStory(), i: 0, score: 0, done: [], bad: null, lock: false }; pxG.mode = 'sto'; renderPoints(); top3(); return; }
+    pxG.quiz = { qs: (m === 'sh' ? mkShadow : mkSound)(), i: 0, score: 0, pick: null, again: m, why: WHY3[m], pic: true, big: true, v156: m };
+    pxG.mode = 'quiz'; renderPoints(); top3();
+  };
+
+  function stoTap(idx) {
+    const g = pxG.sto, r = g.rounds[g.i]; if (!g || g.lock || g.i >= g.rounds.length) return;
+    const next = () => { g.i++; g.done = []; g.bad = null; g.lock = false; if (pxG.mode === 'sto') renderPoints(); };
+    if (idx === g.done.length) {
+      g.done.push(idx);
+      if (g.done.length === r.items.length) { g.score++; g.lock = true; renderPoints(); setTimeout(next, 900); return; }
+      renderPoints();
+    } else { g.bad = idx; g.lock = true; renderPoints(); setTimeout(next, 1800); }
+  }
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t.closest || !t.closest('#pxBody')) return;
+    const b = t.closest('[data-sto]'); if (b && pxG.mode === 'sto') stoTap(Number(b.dataset.sto));
+  });
+
+  const ICO3 = {
+    sh: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',
+    sn: '<svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+    sto: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="5" height="10" rx="1"/><rect x="9.5" y="7" width="5" height="10" rx="1"/><rect x="16" y="7" width="5" height="10" rx="1"/></svg>'
+  };
+  const _pv = pxGamesView;
+  pxGamesView = function (stu) {
+    const q = pxG.quiz;
+    if (pxG.mode === 'quiz' && q && q.v156 && q.qs[q.i]) q.big = !!q.qs[q.i].big;
+    if (pxG.mode === 'sto' && pxG.sto) {
+      const g = pxG.sto, back = '<div class="gm-top"><button type="button" class="secondary" data-gm="hub">رجوع</button>';
+      if (g.i >= g.rounds.length) {
+        const win = g.score >= 4;
+        return back + '<span class="px-badge info">النتيجة</span></div><div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.rounds.length) + '</div><div class="px-sub">' + (win ? 'ترتيب ممتاز، يستحق مكافأة' : 'محاولة جيدة، جرّب مرة أخرى') + '</div></div>' + (win ? gmAwardBtn(stu, 'ترتيب القصة') : '') + '<button type="button" class="secondary" data-gm="sto">العب مرة أخرى</button>';
+      }
+      const r = g.rounds[g.i], n = r.items.length, chosen = g.done.map(k => r.items.find(x => x.idx === k).e).join(' ← ');
+      return back + '<span class="px-badge">قصة ' + toArNum(g.i + 1) + ' من ' + toArNum(g.rounds.length) + ' · الصح ' + toArNum(g.score) + '</span></div><div class="px-bar"><i style="width:' + Math.round(g.i / g.rounds.length * 100) + '%"></i></div><p class="gm-q">اضغط الصور بالترتيب: ماذا يحدث أولًا؟</p><div class="gm-verse" style="min-height:64px;font-size:2em;line-height:1.5">' + (chosen || '…') + '</div><div class="gm-opts pic3">' +
+        r.items.map(x => '<button type="button" class="gm-opt' + (g.done.includes(x.idx) ? ' right' : g.bad === x.idx ? ' wrong' : '') + '" data-sto="' + x.idx + '"' + (g.done.includes(x.idx) || g.lock ? ' disabled' : '') + '><span style="font-size:2.3em;display:block;line-height:1.25">' + x.e + '</span><small>' + escapeHTML(x.w) + (g.lock ? ' (' + toArNum(x.idx + 1) + ')' : '') + '</small></button>').join('') + '</div>' + (n ? '' : '');
+    }
+    let h = _pv.apply(this, arguments);
+    if (pxG.mode === 'hub') {
+      const tile = (k, t, s, w) => '<button type="button" class="gm-tile' + (w ? ' wide' : '') + '" data-gm="' + k + '">' + ICO3[k] + '<b>' + t + '</b><span>' + s + '</span></button>';
+      h = h.replace('<div class="px-lbl" style="grid-column:1/-1;margin:0">قراءة وأخلاق وتفكير</div>',
+        tile('sh', 'ظل الصورة', 'خمّن صاحب الظل') + tile('sn', 'أصوات الحيوانات', 'من يقول مواء؟ ومن ينبح؟') + tile('sto', 'ترتيب القصة', 'رتّب الصور: ماذا يحدث أولًا؟', true) +
+        '<div class="px-lbl" style="grid-column:1/-1;margin:0">قراءة وأخلاق وتفكير</div>');
+    } else if (pxG.mode === 'quiz' && q && q.v156 === 'sh' && q.pick != null) {
+      h = h.replace('filter:brightness(0)', 'filter:none'); // يظهر الرسم الحقيقي بعد الإجابة
+    }
+    return h;
+  };
+})();
+
 /* ===== تحدي العجلة بين طالبين ===== */
 function gmDuelHtml(back, stu) {
   const d = pxG.duel, nm = k => (stu.get(k) || {}).name || '', E = escapeHTML;
