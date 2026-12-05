@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v152
+  تِبيان (Tibyan) — الإصدار v155
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -5852,6 +5852,7 @@ async function openStudentProfileDialog(name) {
   const hwTa = mk('textarea', 'width:100%;min-height:70px'); hwTa.maxLength = 400; hwTa.placeholder = 'مثال: سورة النبأ من آية ١ إلى ١٦، ومراجعة الأعلى'; hwTa.value = pr.hw;
   const nmTa = mk('textarea', 'width:100%;min-height:54px'); nmTa.maxLength = 140; nmTa.placeholder = 'مثال: برافو على صوتك الهادي في الحلقة'; nmTa.value = pr.nm;
   const niTa = mk('textarea', 'width:100%;min-height:70px'); niTa.placeholder = 'سطر لكل نيّة، حتى ٥ نيّات'; niTa.value = safeStorageGet('tb_intents') || '';
+  const bdSel = mk('select'); bdSel.add(new Option('تظهر: أعلى ٥ هذا الأسبوع بالأسماء الأولى', '1')); bdSel.add(new Option('لا تظهر', '0')); bdSel.value = safeStorageGet('tb_board') === '0' ? '0' : '1';
   const nxIn = mk('input'); nxIn.type = 'datetime-local'; nxIn.value = pr.next;
   const twIn = mk('input'); twIn.type = 'tel'; twIn.dir = 'ltr'; twIn.placeholder = 'بالصيغة الدولية، مثل 201000000000'; twIn.value = safeStorageGet(TB_TEACHER_WA_KEY) || '';
   const twRead = () => { const raw = twIn.value.trim(); if (!raw) return ''; const d = tbPhoneDigits(raw); if (!tbPhoneValid(d)) { showToast('رقم واتساب المعلم غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 201000000000'); return undefined; } return d; };
@@ -5861,23 +5862,24 @@ async function openStudentProfileDialog(name) {
   privNote.textContent = 'يُحفظ بلد الطالب ولغته ورقم واتساب على جهازك فقط، ولا يُرسَل أيٌّ منها إلى أي جهة (ما عدا ما تضعه بنفسك في رابط الطالب). وتُرسَل رسالة التذكير من حسابك على واتساب بعد مراجعتك لها.';
   const res = await tbDialog({
     title: 'بيانات الطالب «' + name + '»', message: 'يُستخدم بلد الطالب لعرض موعد الحلقة بتوقيته، وتحدّد اللغةُ لغةَ رسالة التذكير.',
-    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote, lab('واجب الطالب'), hwTa, lab('رسالة تظهر للطفل على لسان النجمة (اختياري)'), nmTa, lab('نيّات إضافية لليلة النجوم (لكل طلابك)'), niTa, lab('موعد التسميع القادم'), nxIn, lab('رقم واتساب المعلم (اختياري، يصله ملخص الطالب)'), twIn, stuNote], cancel: null,
+    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote, lab('واجب الطالب'), hwTa, lab('رسالة تظهر للطفل على لسان النجمة (اختياري)'), nmTa, lab('نيّات إضافية لليلة النجوم (لكل طلابك)'), niTa, lab('لوحة الشرف في رابط الطالب'), bdSel, lab('موعد التسميع القادم'), nxIn, lab('رقم واتساب المعلم (اختياري، يصله ملخص الطالب)'), twIn, stuNote], cancel: null,
     buttons: [{ label: 'حفظ', value: () => {
       const phone = tbPhoneDigits(ph.value, tzSel.value);
       if (ph.value.trim() && !tbPhoneValid(phone)) { showToast('رقم واتساب غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 447700900123'); return undefined; }
       const tw = twRead(); if (tw === undefined) return undefined;
-      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, next: nxIn.value, tw };
+      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, bd: bdSel.value, next: nxIn.value, tw };
     } }, { label: 'رابط الطالب', cls: 'secondary', value: () => {
       const phone = tbPhoneDigits(ph.value, tzSel.value);
       if (ph.value.trim() && !tbPhoneValid(phone)) { showToast('رقم واتساب غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 447700900123'); return undefined; }
       const tw = twRead(); if (tw === undefined) return undefined;
-      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, next: nxIn.value, act: 'link', tw };
+      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, bd: bdSel.value, next: nxIn.value, act: 'link', tw };
     } }, { label: 'إلغاء', cls: 'secondary', value: null }]
   });
   if (!res) return;
   const act = res.act; delete res.act;
   safeStorageSet(TB_TEACHER_WA_KEY, res.tw || ''); delete res.tw;
   safeStorageSet('tb_intents', String(res.ni || '').split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 5).join('\n')); delete res.ni;
+  safeStorageSet('tb_board', res.bd === '0' ? '0' : '1'); delete res.bd;
   setStudentSubscriptionDetails(name, res, true);
   showToast('تم حفظ بيانات «' + name + '»');
   if (act === 'link') shareStudentLink(name);
@@ -5910,6 +5912,19 @@ function tbGardenFor(name) {
   });
   return [...map.values()].sort((a, b) => b.last - a.last).slice(0, 40).map(o => [o.n, o.ok ? ((o.rev || o.c >= 3) ? 3 : 2) : (o.c >= 2 ? 1 : 0), o.last]);
 }
+
+/* v155: لوحة الشرف الأسبوعية داخل رابط الطالب (لقطة وقت إنشاء الرابط، بالأسماء الأولى وأعلى ٥ فقط) */
+function tbBoardFor(name) {
+  let stu; try { stu = pxCompute(); } catch (e) { return null; }
+  const w = pxWeek(0), me = studentKey(name);
+  const rows = [...stu.entries()].map(([k, s]) => { const ev = s.ev.filter(e => e.d >= w.s && e.d <= w.e); return { k, n: s.name, net: ev.reduce((a, e) => a + e.p, 0), ev: ev.length }; }).filter(r => r.ev).sort((a, b) => b.net - a.net);
+  if (!rows.length) return null;
+  const fn = n => normalizeStudentName(n).split(' ')[0], cnt = {}; rows.forEach(r => { const f = fn(r.n); cnt[f] = (cnt[f] || 0) + 1; });
+  const lab = r => { const f = fn(r.n); if (cnt[f] > 1) { const p = normalizeStudentName(r.n).split(' ')[1]; return f + (p ? ' ' + p[0] + '.' : ''); } return f; };
+  const idx = rows.findIndex(r => r.k === me), b = { r: rows.filter(r => r.net > 0).slice(0, 5).map(r => [lab(r), r.net]), c: rows.length };
+  if (idx >= 0) { b.me = idx + 1; b.mn = rows[idx].net; if (idx > 0 && rows[idx - 1].net - rows[idx].net > 0) b.nx = [lab(rows[idx - 1]), rows[idx - 1].net - rows[idx].net]; }
+  return b;
+}
 function buildStudentLink(name) {
   const pr = getStudentProfile(name);
   let bal = null; try { const s = pxCompute().get(studentKey(name)); if (s) bal = s.balance; } catch (e) {}
@@ -5918,6 +5933,7 @@ function buildStudentLink(name) {
   if (bal != null) d.p = bal;
   d.s = getTodayISO();
   try { d.g = tbGardenFor(name); } catch (e) {}
+  if (safeStorageGet('tb_board') !== '0') { try { const bd = tbBoardFor(name); if (bd && bd.r.length) d.b = bd; } catch (e) {} }
   const tw = safeStorageGet(TB_TEACHER_WA_KEY) || ''; if (tw) d.w = tw;
   return location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, '') + 'student.html#d=' + tbB64url(d);
 }
@@ -8830,8 +8846,11 @@ initPinLock();
 /* ===== v105: إشعار التحديث + جولة المستخدم الجديد ===== */
 /* بطاقات «الجديد»: تعريف بالخدمات اللي بيقدمها التطبيق فقط (الميزة + مكانها + إيه اللي بتديه للمستخدم).
    مفيش فيها إصلاحات أو مشاكل. غيّر TB_NEWS_ID مع كل خدمة جديدة بس، وإصدارات الإصلاح من غير تغيير الرقم ما بتظهرش بطاقات. */
-const TB_NEWS_ID = 'n151';
+const TB_NEWS_ID = 'n155';
 const TB_NEWS = [
+  { t: 'ألعاب جديدة وترتيب أنظف لركن الطالب', d: 'أُضيفت للطالب ثلاث ألعاب: «من الحرف للصورة» و«أخلاق وآداب» و«أكمل النمط»، وتُحتسب نقاطها مثل باقي الألعاب. وصار الواجب وموعد التسميع أول ما يراه الطفل، تليهما النجمة ولوحة الشرف وليلة النجوم.' },
+  { t: 'لوحة الشرف في ركن الطالب', d: 'صارت لوحة شرف الأسبوع تظهر داخل رابط كل طالب: أعلى ٥ بأسمائهم الأولى، وترتيب الطالب نفسه، وكم نقطة تفصله عن اللي قبله، لتشجيع التنافس الطيب. هي لقطة وقت إنشاء الرابط، فأرسل رابطًا جديدًا لتحديثها. وتقدر تُخفيها من «بيانات الطالب» ← «لوحة الشرف في رابط الطالب».' },
+  { t: 'شهادات التقدير للطلاب والطالبات', d: 'من زر «شهادة» جنب اسم أي طالب تصدر شهادة تقدير تُطبع أو تُحفظ PDF، بـ ١٢ تصميمًا منها ٦ خاصة بالطالبات، وبصياغة مؤنثة تلقائيًا. التطبيق يقترح «طالبة» من الاسم، ويفتكر اختيارك لكل طالب، وتُسجَّل الشهادات في النسخة الاحتياطية.' },
   { t: 'حديقة الحفظ', d: 'كل سورة يسمّعها الطالب تصبح وردة في حديقته: بذرة ثم نبتة ثم برعم ثم وردة متفتحة، وتذبل لو مرّت ١٤ يومًا بلا مراجعة. تُبنى من تسميعك المسجّل تلقائيًا، وتراها في بطاقة الطالب، وتصل للطفل داخل «رابط الطالب».' },
   { t: 'نجمة تِبيان رفيقة الطفل', d: 'في صفحة الطالب نجمة تشجّعه برسائل متجددة تناسب حاله، وتكبر مع نقاطه ووروده. تقدر تكتب لها رسالة تظهر للطفل على لسانها من «بيانات الطالب» ← «رسالة تظهر للطفل على لسان النجمة».' },
   { t: 'ليلة النجوم', d: 'الطفل يختار نيّة يومه، وإن حققها تفتح له نجمة في سماء صفحته بضغطة منك على «+ حقّق نيّته» في بطاقة الطالب. وتقدر تضيف نيّات خاصة بحلقتك من «بيانات الطالب». أرسل للطفل رابطًا جديدًا ليرى كل ما سبق.' },
@@ -11253,10 +11272,10 @@ function tbSnd(kind) {
 })();
 </script>
 <script>
-/* ===== v152: شهادات التقدير — ٦ تصاميم، تُطبع أو تُحفظ PDF، وتُسجَّل في النسخة الاحتياطية ===== */
+/* ===== v155: شهادات التقدير — ٦ تصاميم، تُطبع أو تُحفظ PDF، وتُسجَّل في النسخة الاحتياطية ===== */
 (function () {
   const LOG_KEY = 'quran_platform_certs_v1', PREF_KEY = 'quran_platform_cert_prefs_v1';
-  const DESIGNS = [['gold', 'ذهبي أصيل', '#9a6f1c'], ['garden', 'حديقة تبيان', '#1a9a85'], ['minimal', 'بسيط أنيق', '#972b52'], ['night', 'ليلة النجوم', '#10302b'], ['pattern', 'زخرفة إسلامية', '#0f4a43'], ['medal', 'ميدالية البطل', '#e0752b'], ['jasmine', 'ياسمينة', '#d9588a', 1], ['butterfly', 'فراشة', '#7b4fb3', 1], ['rosegold', 'وردة ذهبية', '#b76e79', 1]];
+  const DESIGNS = [['gold', 'ذهبي أصيل', '#9a6f1c'], ['garden', 'حديقة تبيان', '#1a9a85'], ['minimal', 'بسيط أنيق', '#972b52'], ['night', 'ليلة النجوم', '#10302b'], ['pattern', 'زخرفة إسلامية', '#0f4a43'], ['medal', 'ميدالية البطل', '#e0752b'], ['jasmine', 'ياسمينة', '#d9588a', 1], ['butterfly', 'فراشة', '#7b4fb3', 1], ['rosegold', 'وردة ذهبية', '#b76e79', 1], ['pearl', 'لؤلؤة', '#2a9d8f', 1], ['crescent', 'هلال وردي', '#7a3b8c', 1], ['tulips', 'حديقة التوليب', '#e0527a', 1]];
   const designsFor = f => DESIGNS.filter(x => f || !x[3]);
   const REASONS = [
     ['لإتقانه الحفظ والتزامه بالمراجعة', 'لإتقانها الحفظ والتزامها بالمراجعة'],
@@ -11361,7 +11380,42 @@ function tbSnd(kind) {
     '<div style="max-width:620px;font-size:22px;line-height:1.9">' + E(d.reason) + '<br>' + E(d.du) + '</div>' +
     '<div style="width:100%;display:flex;justify-content:space-between;font-size:16px;color:#e9d3cb;padding:0 120px"><div>' + d.date + '</div><div>' + (d.teacher ? 'المعلمة: ' + E(d.teacher) : '') + '</div></div></div></div>'; }
 
-  const MAKE = { gold, garden, minimal, night, pattern, medal, jasmine, butterfly, rosegold };
+
+  function pearl(d) {
+    const row = n => '<div style="display:flex;justify-content:center;gap:14px">' + Array.from({ length: n }, (_, i) => '<span style="width:' + (i % 2 ? 12 : 18) + 'px;height:' + (i % 2 ? 12 : 18) + 'px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d6efe9 60%,#9ccfc4);box-shadow:0 1px 2px rgba(0,0,0,.2)"></span>').join('') + '</div>';
+    return '<div style="width:900px;height:636px;box-sizing:border-box;padding:24px;background:#eaf7f3;font-family:Tajawal,sans-serif;color:#17564c"><div style="height:100%;box-sizing:border-box;background:#fff;border:3px solid #2a9d8f;border-radius:26px;padding:26px 56px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center">' +
+    row(21) + '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:60px;color:#2a9d8f;line-height:1.2">شهادة تقدير</div>' +
+    '<div style="font-size:19px;color:#5f7f78">تفخر حلقة تِبيان بالطالبة المتميزة</div>' +
+    '<div style="font-family:Amiri,serif;font-weight:700;font-size:' + fit(d.name, 58) + 'px;color:#17564c;border-bottom:2px solid #9ccfc4;padding:0 36px 2px">' + E(d.name) + '</div>' +
+    '<div style="max-width:640px;font-size:22px;line-height:1.9">' + E(d.reason) + '<br>' + E(d.du) + '</div>' +
+    '<div style="width:100%;display:flex;justify-content:space-between;font-size:16px;color:#5f7f78;padding:0 90px"><div>' + d.date + '</div><div>' + (d.teacher ? 'المعلمة: ' + E(d.teacher) : '') + '</div></div>' + row(21) + '</div></div>'; }
+
+  function crescent(d) {
+    const moon = '<svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><path d="M92 8A47 47 0 0 0 92 102A70 70 0 0 1 92 8Z" fill="#f6d27a"/><path d="M118 30l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#f6d27a"/></svg>';
+    const dots = [[70, 90], [140, 150], [790, 70], [740, 170], [110, 430], [800, 440], [200, 70], [680, 60]].map(p => '<span style="position:absolute;left:' + p[0] + 'px;top:' + p[1] + 'px;width:5px;height:5px;border-radius:50%;background:#fbe3a6;opacity:.8"></span>').join('');
+    return '<div style="width:900px;height:636px;box-sizing:border-box;padding:22px;background:#2d1b3d;font-family:Tajawal,sans-serif;color:#f8e8ee"><div style="height:100%;box-sizing:border-box;position:relative;overflow:hidden;border:2px solid #e7a9c0;border-radius:22px;background:linear-gradient(#3a2150,#5b2a5c);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 70px;text-align:center">' + dots +
+    '<div style="position:relative">' + moon + '</div>' +
+    '<div style="position:relative;font-family:Amiri,serif;font-weight:700;font-size:68px;color:#f6d27a;line-height:1.1">شهادة تقدير</div>' +
+    '<div style="position:relative;font-size:19px;color:#f1d3df">تمنح هذه الشهادة للطالبة المتميزة</div>' +
+    '<div style="position:relative;font-family:Amiri,serif;font-weight:700;font-size:' + fit(d.name, 56) + 'px;color:#fff;border-bottom:2px solid #e7a9c0;padding:0 36px 4px">' + E(d.name) + '</div>' +
+    '<div style="position:relative;max-width:620px;font-size:22px;line-height:1.9">' + E(d.reason) + '<br>' + E(d.du) + '</div>' +
+    '<div style="position:relative;width:100%;display:flex;justify-content:space-between;font-size:16px;color:#f1d3df;padding:0 110px"><div>' + d.date + '</div><div>' + (d.teacher ? 'المعلمة: ' + E(d.teacher) : '') + '</div></div></div></div>'; }
+
+  function tulips(d) {
+    const tl = (x, h, c, c2) => '<svg style="position:absolute;left:' + x + 'px;bottom:0" width="70" height="' + h + '" viewBox="0 0 70 ' + h + '" aria-hidden="true"><path d="M35 ' + h + 'V52" stroke="#3f9a55" stroke-width="5" stroke-linecap="round"/><path d="M35 ' + (h - 20) + 'C10 ' + (h - 28) + ' 8 ' + (h - 58) + ' 8 ' + (h - 62) + 'C24 ' + (h - 48) + ' 34 ' + (h - 40) + ' 35 ' + (h - 20) + 'Z" fill="#5cb872"/><path d="M35 8C16 8 12 30 14 44C18 58 28 62 35 62C42 62 52 58 56 44C58 30 54 8 35 8Z" fill="' + c + '"/><path d="M35 8C26 14 24 34 35 62C46 34 44 14 35 8Z" fill="' + c2 + '"/></svg>';
+    const row = [[30, 190, '#e0527a', '#f08aa5'], [100, 150, '#f2a33a', '#f8c56e'], [170, 205, '#c75ab0', '#df8cc9'], [600, 205, '#e0527a', '#f08aa5'], [670, 150, '#c75ab0', '#df8cc9'], [740, 190, '#f2a33a', '#f8c56e']].map(t => tl(t[0], t[1], t[2], t[3])).join('');
+    return '<div style="width:900px;height:636px;box-sizing:border-box;padding:24px;background:#fdeee8;font-family:Tajawal,sans-serif;color:#7a2a45"><div style="height:100%;box-sizing:border-box;position:relative;overflow:hidden;background:#fffaf6;border:4px solid #e0527a;border-radius:30px;padding:30px 60px;text-align:center">' + row +
+    '<div style="font-size:19px;color:#a2566e">حديقة تِبيان تزهر بك يا بطلة</div>' +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:62px;color:#e0527a;line-height:1.25">شهادة تقدير</div>' +
+    '<div style="margin-top:14px;font-size:19px;color:#6b5b60">أحسنتِ يا</div>' +
+    '<div style="font-family:Cairo,sans-serif;font-weight:800;font-size:' + fit(d.first, 54) + 'px;color:#c2305b;margin-top:2px">' + E(d.first) + '</div>' +
+    '<div style="width:500px;margin:14px auto 0;font-size:21px;line-height:1.9;background:#fdeee8;border-radius:20px;padding:10px 20px;color:#5a2a3a">' + E(d.reason) + '<br>' + E(d.du) + '</div>' +
+    '<div style="position:absolute;left:0;right:0;bottom:22px;font-size:16px;line-height:1.7;color:#8a6a76">' + (d.teacher ? 'المعلمة: ' + E(d.teacher) + ' · ' : '') + d.date + '</div></div></div>'; }
+
+  const FEM = 'فاطمة عائشة مريم امنة امينة خديجة زينب سارة نور هدى ليلى ياسمين سلمى اسماء رقية حفصة هاجر رحمة جنى ملك ايمان اية رنا دعاء منة رودينا شهد لجين حبيبة اروى تسنيم ريم سمية جميلة اميرة بسمة بسملة مروة ميرنا هبة هند اسراء الاء امل ندى رويدا سجى لمار تالا رزان روان جود جوري ساجدة صفية سعاد سناء شيماء صباح عبير'.split(' ');
+  const guessF = n => { const w = String(n || '').trim().split(/\s+/); if (/^(الدين|الله|الرحمن)$/.test(w[1] || '')) return false; const t = w[0].replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة$/, 'ه'); return FEM.some(x => x.replace(/ة$/, 'ه') === t) || /^(ام|أم)$/.test(t); };
+
+  const MAKE = { gold, garden, minimal, night, pattern, medal, jasmine, butterfly, rosegold, pearl, crescent, tulips };
 
   function openCertWindow(d, active) {
     const fb = new URL('fonts/', location.href).href;
@@ -11385,13 +11439,14 @@ function tbSnd(kind) {
     w.document.open(); w.document.write(html); w.document.close(); return true;
   }
 
+  window.__certGuess = guessF;
   window.tbCertificate = async function (name) {
     name = normalizeStudentName(name); if (!name) return;
     const key = studentKey(name), prefs = rd(PREF_KEY, { g: {}, teacher: '', design: 'gold' });
     prefs.g = prefs.g || {};
     const mk = (tag, css) => { const e = document.createElement(tag); if (css) e.style.cssText = css; return e; };
     const lab = txt => { const l = mk('div', 'font-weight:700;margin-top:4px'); l.textContent = txt; return l; };
-    const gSel = mk('select'); gSel.add(new Option('طالب', 'm')); gSel.add(new Option('طالبة', 'f')); gSel.value = prefs.g[key] || 'm';
+    const gSel = mk('select'); gSel.add(new Option('طالب', 'm')); gSel.add(new Option('طالبة', 'f')); const hadPref = !!prefs.g[key], guessed = !hadPref && guessF(name); gSel.value = prefs.g[key] || (guessed ? 'f' : 'm');
     const rSel = mk('select'); REASONS.forEach((r, i) => rSel.add(new Option(r[0].replace(/ه/g, 'ه'), String(i)))); 
     const refreshReasons = () => { [...rSel.options].forEach((o, i) => { o.textContent = REASONS[i][gSel.value === 'f' ? 1 : 0]; }); };
     gSel.addEventListener('change', refreshReasons); refreshReasons();
@@ -11403,7 +11458,7 @@ function tbSnd(kind) {
     fillD(); gSel.addEventListener('change', () => { const isF = gSel.value === 'f', cur = dSel.value, girlOnly = DESIGNS.some(x => x[0] === cur && x[3]); fillD(); if (isF && cur === 'gold') dSel.value = 'jasmine'; else if (!isF && girlOnly) dSel.value = 'gold'; });
     const last = rd(LOG_KEY, []).filter(x => x.k === key).slice(-1)[0];
     const note = mk('div', 'font-size:12.5px;line-height:1.8;color:var(--muted)');
-    note.textContent = 'ستفتح الشهادة في نافذة يمكنك فيها التبديل بين التصاميم قبل الطباعة (للطالبات ٩ تصاميم، منها ٣ خاصة بالبنات).' + (last ? ' آخر شهادة لهذا الطالب: ' + fmtDate(last.d) + ' — ' + last.r : '');
+    note.textContent = 'ستفتح الشهادة في نافذة يمكنك فيها التبديل بين التصاميم قبل الطباعة (للطالبات ١٢ تصميمًا، منها ٦ خاصة بالبنات).' + (guessed ? ' اخترنا «طالبة» تلقائيًا من الاسم، غيّره لو غير مناسب.' : '') + (last ? ' آخر شهادة لهذا الطالب: ' + fmtDate(last.d) + ' — ' + last.r : '');
     const res = await tbDialog({
       title: 'شهادة تقدير لـ «' + name + '»',
       nodes: [lab('الطالب أم الطالبة'), gSel, lab('سبب الشهادة'), rSel, cTa, lab('التاريخ'), dIn, lab('اسم المعلم'), tIn, lab('التصميم المبدئي'), dSel, note],
