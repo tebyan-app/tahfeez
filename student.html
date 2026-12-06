@@ -3011,7 +3011,7 @@ function gmMakeMatn(src) {
       const g = pxG.sto, back = '<div class="gm-top"><button type="button" class="secondary" data-gm="hub">رجوع</button>';
       if (g.i >= g.rounds.length) {
         const win = g.score >= 4;
-        return back + '<span class="px-badge info">النتيجة</span></div><div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.rounds.length) + '</div><div class="px-sub">' + (win ? 'ترتيب ممتاز، يستحق مكافأة' : 'محاولة جيدة، جرّب مرة أخرى') + '</div></div>' + (win ? gmAwardBtn(stu, 'ترتيب القصة') : '') + '<button type="button" class="secondary" data-gm="sto">العب مرة أخرى</button>';
+        return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.rounds.length) + '</div><div class="px-sub">' + (win ? 'ترتيب ممتاز، يستحق مكافأة' : 'محاولة جيدة، جرّب مرة أخرى') + '</div></div>' + (win ? gmAwardBtn(stu, 'ترتيب القصة') : '') + '<button type="button" class="secondary" data-gm="sto">العب مرة أخرى</button>';
       }
       const r = g.rounds[g.i], n = r.items.length, chosen = g.done.map(k => r.items.find(x => x.idx === k).e).join(' ← ');
       return back + '<span class="px-badge">قصة ' + toArNum(g.i + 1) + ' من ' + toArNum(g.rounds.length) + ' · الصح ' + toArNum(g.score) + '</span></div><div class="px-bar"><i style="width:' + Math.round(g.i / g.rounds.length * 100) + '%"></i></div><p class="gm-q">اضغط الصور بالترتيب: ماذا يحدث أولًا؟</p><div class="gm-verse" style="min-height:64px;font-size:2em;line-height:1.5">' + (chosen || '…') + '</div><div class="gm-opts pic3">' +
