@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v157
+  تِبيان (Tibyan) — الإصدار v159
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -5109,7 +5109,8 @@ function setStudentSubscriptionDetails(studentName, patch = {}, silentToast = fa
     hw: patch.hw !== undefined ? patch.hw : (cur.hw || ''),
     nm: patch.nm !== undefined ? patch.nm : (cur.nm || ''),
     ns: patch.ns !== undefined ? patch.ns : (cur.ns || 0),
-    next: patch.next !== undefined ? patch.next : (cur.next || '')
+    next: patch.next !== undefined ? patch.next : (cur.next || ''),
+    ag: patch.ag !== undefined ? (patch.ag ? 1 : 0) : (cur.ag ? 1 : 0)
   };
 
   if (idx >= 0) {
@@ -5869,7 +5870,7 @@ function tbWallToInstant(dateISO, hhmm, tz) {
 }
 function getStudentProfile(name) {
   const it = readRosterStudents().find(i => studentKey(i.name) === studentKey(name)) || {};
-  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '', hw: it.hw || '', nm: it.nm || '', ns: Number(it.ns) || 0, next: it.next || '' };
+  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '', hw: it.hw || '', nm: it.nm || '', ns: Number(it.ns) || 0, next: it.next || '', ag: it.ag ? 1 : 0 };
 }
 /* موعد الحصة عند الطالب: null لو مفيش بلد أو التوقيت نفسه */
 function tbStudentTime(name, hhmm, dateISO) {
@@ -5927,6 +5928,7 @@ async function openStudentProfileDialog(name) {
   const nmTa = mk('textarea', 'width:100%;min-height:54px'); nmTa.maxLength = 140; nmTa.placeholder = 'مثال: برافو على صوتك الهادي في الحلقة'; nmTa.value = pr.nm;
   const niTa = mk('textarea', 'width:100%;min-height:70px'); niTa.placeholder = 'سطر لكل نيّة، حتى ٥ نيّات'; niTa.value = safeStorageGet('tb_intents') || '';
   const bdSel = mk('select'); bdSel.add(new Option('تظهر: أعلى ٥ هذا الأسبوع بالأسماء الأولى', '1')); bdSel.add(new Option('لا تظهر', '0')); bdSel.value = safeStorageGet('tb_board') === '0' ? '0' : '1';
+  const agSel = mk('select'); agSel.add(new Option('مغلقة (الأطفال والمبتدئون)', '0')); agSel.add(new Option('مفتوحة لهذا الطالب', '1')); agSel.value = pr.ag ? '1' : '0';
   const nxIn = mk('input'); nxIn.type = 'datetime-local'; nxIn.value = pr.next;
   const twIn = mk('input'); twIn.type = 'tel'; twIn.dir = 'ltr'; twIn.placeholder = 'بالصيغة الدولية، مثل 201000000000'; twIn.value = safeStorageGet(TB_TEACHER_WA_KEY) || '';
   const twRead = () => { const raw = twIn.value.trim(); if (!raw) return ''; const d = tbPhoneDigits(raw); if (!tbPhoneValid(d)) { showToast('رقم واتساب المعلم غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 201000000000'); return undefined; } return d; };
@@ -5936,17 +5938,17 @@ async function openStudentProfileDialog(name) {
   privNote.textContent = 'يُحفظ بلد الطالب ولغته ورقم واتساب على جهازك فقط، ولا يُرسَل أيٌّ منها إلى أي جهة (ما عدا ما تضعه بنفسك في رابط الطالب). وتُرسَل رسالة التذكير من حسابك على واتساب بعد مراجعتك لها.';
   const res = await tbDialog({
     title: 'بيانات الطالب «' + name + '»', message: 'يُستخدم بلد الطالب لعرض موعد الحلقة بتوقيته، وتحدّد اللغةُ لغةَ رسالة التذكير.',
-    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote, lab('واجب الطالب'), hwTa, lab('رسالة تظهر للطفل على لسان النجمة (اختياري)'), nmTa, lab('نيّات إضافية لليلة النجوم (لكل طلابك)'), niTa, lab('لوحة الشرف في رابط الطالب'), bdSel, lab('موعد التسميع القادم'), nxIn, lab('رقم واتساب المعلم (اختياري، يصله ملخص الطالب)'), twIn, stuNote], cancel: null,
+    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote, lab('واجب الطالب'), hwTa, lab('رسالة تظهر للطفل على لسان النجمة (اختياري)'), nmTa, lab('نيّات إضافية لليلة النجوم (لكل طلابك)'), niTa, lab('لوحة الشرف في رابط الطالب'), bdSel, lab('ألعاب «تحدّي الكبار» في رابط الطالب (أرسل له رابطًا جديدًا بعد التغيير)'), agSel, lab('موعد التسميع القادم'), nxIn, lab('رقم واتساب المعلم (اختياري، يصله ملخص الطالب)'), twIn, stuNote], cancel: null,
     buttons: [{ label: 'حفظ', value: () => {
       const phone = tbPhoneDigits(ph.value, tzSel.value);
       if (ph.value.trim() && !tbPhoneValid(phone)) { showToast('رقم واتساب غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 447700900123'); return undefined; }
       const tw = twRead(); if (tw === undefined) return undefined;
-      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, bd: bdSel.value, next: nxIn.value, tw };
+      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, bd: bdSel.value, ag: agSel.value === '1' ? 1 : 0, next: nxIn.value, tw };
     } }, { label: 'رابط الطالب', cls: 'secondary', value: () => {
       const phone = tbPhoneDigits(ph.value, tzSel.value);
       if (ph.value.trim() && !tbPhoneValid(phone)) { showToast('رقم واتساب غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 447700900123'); return undefined; }
       const tw = twRead(); if (tw === undefined) return undefined;
-      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, bd: bdSel.value, next: nxIn.value, act: 'link', tw };
+      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), nm: nmTa.value.trim(), ni: niTa.value, bd: bdSel.value, ag: agSel.value === '1' ? 1 : 0, next: nxIn.value, act: 'link', tw };
     } }, { label: 'إلغاء', cls: 'secondary', value: null }]
   });
   if (!res) return;
@@ -6006,6 +6008,7 @@ function buildStudentLink(name) {
   if (pr.next) { const t = new Date(pr.next); if (!isNaN(t)) d.a = t.toISOString(); }
   if (bal != null) d.p = bal;
   d.s = getTodayISO();
+  if (pr.ag) d.ag = 1;
   try { d.g = tbGardenFor(name); } catch (e) {}
   if (safeStorageGet('tb_board') !== '0') { try { const bd = tbBoardFor(name); if (bd && bd.r.length) d.b = bd; } catch (e) {} }
   const tw = safeStorageGet(TB_TEACHER_WA_KEY) || ''; if (tw) d.w = tw;
@@ -8923,8 +8926,10 @@ initPinLock();
 /* ===== v105: إشعار التحديث + جولة المستخدم الجديد ===== */
 /* بطاقات «الجديد»: تعريف بالخدمات اللي بيقدمها التطبيق فقط (الميزة + مكانها + إيه اللي بتديه للمستخدم).
    مفيش فيها إصلاحات أو مشاكل. غيّر TB_NEWS_ID مع كل خدمة جديدة بس، وإصدارات الإصلاح من غير تغيير الرقم ما بتظهرش بطاقات. */
-const TB_NEWS_ID = 'n156';
+const TB_NEWS_ID = 'n159';
 const TB_NEWS = [
+  { t: 'في أي جزء؟ + مستوى صعب في تحدّي الكبار', d: 'أُضيفت لعبة «في أي جزء؟» (آية، ومن أي جزء من القرآن؟)، وصار لكل ألعاب «تحدّي الكبار» مستوى «صعب» تختاره من شاشة الإعداد: خيارات أكثر تقاربًا، فتناسب الطلاب المتميزين. أول مرة تحتاج إنترنت (نحو ١ ميجا) ثم تعمل بدونه.' },
+  { t: 'تحدّي الكبار: أربع ألعاب أصعب', d: 'من «الألعاب» أضيف قسم «تحدّي الكبار»: «الآية التالية» (أيّ آية تأتي بعدها؟)، و«المتشابهات اللفظية» (آيات تتشابه بدايتها، من أي سورة؟)، و«أحداث السيرة» (ما الذي وقع أولًا؟)، و«مكي أم مدني؟» (من السور المتفق عليها). متاحة دايمًا في ألعاب المعلم. وفي ركن الطالب تظهر لمن تفتحها له من «بيانات الطالب» (ثم أرسل له رابطًا جديدًا)، وتنطوي عندهم ألعاب الصغار وتُفتح بضغطة. تُحتسب نقاطها مثل باقي الألعاب.' },
   { t: 'ثلاث ألعاب جديدة للصغار', d: 'أُضيفت في ركن الطالب وفي ألعاب المعلم: «ظل الصورة» (خمّن صاحب الظل)، و«أصوات الحيوانات» (من يقول مواء؟)، و«ترتيب القصة» (رتّب الصور: ماذا يحدث أولًا؟). بلا عدّاد وقت، وتُحتسب نقاطها مثل باقي الألعاب.' },
   { t: 'ألعاب جديدة وترتيب أنظف لركن الطالب', d: 'أُضيفت ثلاث ألعاب (للطالب وفي ألعاب المعلم): «من الحرف للصورة» و«أخلاق وآداب» و«أكمل النمط»، وتُحتسب نقاطها مثل باقي الألعاب. وصار الواجب وموعد التسميع أول ما يراه الطفل، تليهما النجمة ولوحة الشرف وليلة النجوم.' },
   { t: 'لوحة الشرف في ركن الطالب', d: 'صارت لوحة شرف الأسبوع تظهر داخل رابط كل طالب: أعلى ٥ بأسمائهم الأولى، وترتيب الطالب نفسه، وكم نقطة تفصله عن اللي قبله، لتشجيع التنافس الطيب. هي لقطة وقت إنشاء الرابط، فأرسل رابطًا جديدًا لتحديثها. وتقدر تُخفيها من «بيانات الطالب» ← «لوحة الشرف في رابط الطالب».' },
@@ -11139,6 +11144,219 @@ function gmMakeMatn(src) {
         '<div class="px-lbl" style="grid-column:1/-1;margin:0">قراءة وأخلاق وتفكير</div>');
     } else if (pxG.mode === 'quiz' && q && q.v156 === 'sh' && q.pick != null) {
       h = h.replace('filter:brightness(0)', 'filter:none'); // يظهر الرسم الحقيقي بعد الإجابة
+    }
+    return h;
+  };
+})();
+
+/* ===== v159: ألعاب للكبار — الآية التالية، المتشابهات اللفظية، في أي جزء؟، أحداث السيرة، مكي أم مدني (مع مستوى صعب) ===== */
+(function () {
+  const WHY4 = { nv: 'الآية التالية', sm: 'المتشابهات اللفظية', jz: 'في أي جزء؟', sq: 'أحداث السيرة', mm: 'مكي أم مدني' };
+  const E = escapeHTML;
+  const nm = n => (ALL_114_SURAHS.find(x => x[0] === n) || [n, ''])[1];
+  const pl = t => String(t || '').replace(GM_STRIP, '').replace(/\u0671/g, '\u0627').replace(/\s+/g, ' ').trim();
+  if (!GM_SETUP.includes('nv')) GM_SETUP.push('nv', 'sm', 'jz', 'sq', 'mm');
+  const isStu = typeof STU !== 'undefined'; /* في ركن الطالب فقط: تظهر ألعاب الكبار لمن فتحها له المعلم */
+  const lockedStu = () => isStu && !STU.ag;
+  const lv = () => (pxG.cfg && pxG.cfg.lv ? 1 : 0), hs = () => (lv() ? ' (صعب)' : ''); /* المستوى: ٠ عادي، ١ صعب (خيارات أكثر تقاربًا) */
+
+  /* 1) الآية التالية: آية، ثم اختر الآية التي تليها مباشرة (والمشتتات من نفس السورة أولًا) */
+  function mkNext(pool, hard) {
+    const by = new Map(); pool.forEach(v => by.set(v.sn + ':' + v.idx, v));
+    const ok = v => v.words.length >= 3 && v.words.length <= (hard ? 18 : 14);
+    const pairs = pool.filter(ok).map(v => [v, by.get(v.sn + ':' + (v.idx + 1))]).filter(p => p[1] && ok(p[1]));
+    const qs = [];
+    gmShuffle(pairs).forEach(([v, n]) => {
+      if (qs.length >= 5) return;
+      const have = new Set([pl(n.text), pl(v.text)]), d = [];
+      const same0 = pool.filter(x => x.sn === v.sn && ok(x)), same = hard ? same0.sort((x, y) => Math.abs(x.idx - n.idx) - Math.abs(y.idx - n.idx)) : gmShuffle(same0), rest = gmShuffle(pool.filter(x => x.sn !== v.sn && ok(x)));
+      for (const x of same.concat(rest)) { const p = pl(x.text); if (have.has(p)) continue; have.add(p); d.push(x.text); if (d.length >= 3) break; }
+      if (d.length < 3) return;
+      qs.push({ verse: E(v.text), q: 'ما الآية التي تأتي بعدها مباشرة؟', a: n.text, o: gmShuffle([n.text].concat(d)) });
+    });
+    return qs;
+  }
+  async function startNext() {
+    pxG.mode = 'nv'; pxG.loading = true; renderPoints();
+    let pool = [], err = ''; const sc = gmScope(), scoped = sc.t !== 'def', sl = scoped ? gmScopeLabel(sc) : '';
+    try { pool = scoped ? await gmScopePool(sc) : await gmVersePool(); } catch (e) { if (scoped) err = 'تعذّر تحميل ' + sl + '، محتاج إنترنت أول مرة'; }
+    pxG.loading = false;
+    if (pxG.mode !== 'nv') return;
+    const qs = err ? [] : mkNext(pool, lv());
+    if (!err && qs.length < 3) err = scoped ? 'النطاق صغير على هذه اللعبة، جرّب نطاقًا أكبر' : 'لا توجد آيات كافية الآن. افتح المصحف مرة وأنت متصل بالإنترنت';
+    if (err) { showToast(err); pxG.pending = 'nv'; pxG.mode = 'setup'; renderPoints(); return; }
+    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'nv', why: WHY4.nv + hs() + (sl ? ' — ' + sl : ''), scopeLabel: sl };
+    pxG.mode = 'quiz'; renderPoints();
+  }
+
+  /* 2) المتشابهات اللفظية: تُحسب من نص المصحف نفسه (بدون كتابة آيات يدويًا) وتُحفظ للعمل بدون إنترنت */
+  const SIM_KEY = 'tibyan_sim_v2', JUZ_KEY = 'tibyan_juz_v1';
+  function readBank(k) { try { const c = JSON.parse(safeStorageGet(k) || 'null'); if (c && Array.isArray(c.q) && c.q.length >= 20) return c.q; } catch (e) {} return null; }
+  async function buildBanks() {
+    const j = await tbFetchJson('https://api.alquran.cloud/v1/quran/quran-uthmani', 60000), all = [];
+    ((j && j.data && j.data.surahs) || []).forEach(s => (s.ayahs || []).forEach((a, idx) => {
+      const t = gmCleanVerse(s.number, idx, a.text); if (t) all.push({ sn: s.number, idx, t, p: pl(t), j: Number(a.juz) || 0 });
+    }));
+    if (all.length < 5000) throw new Error('incomplete');
+    const full = new Map(), k3 = new Map(), k2 = new Map(), fj = new Map(), add = (m, k, s) => { let x = m.get(k); if (!x) m.set(k, x = new Set()); x.add(s); };
+    all.forEach(v => { const w = v.p.split(' '); v.k3 = w.slice(0, 3).join(' '); v.k2 = w.slice(0, 2).join(' '); add(full, v.p, v.sn); add(k3, v.k3, v.sn); add(k2, v.k2, v.sn); add(fj, v.p, v.j); });
+    const sim = [], byJ = new Map();
+    all.forEach(v => {
+      const n = v.p.split(' ').length;
+      if (n >= 5 && n <= 16 && full.get(v.p).size === 1) { /* الآية تخص سورة واحدة فقط، فتكون الإجابة وحيدة */
+        let d = [...k3.get(v.k3)].filter(s => s !== v.sn), h = d.length >= 3 ? 1 : 0; /* h: ثلاث سور على الأقل تشاركها أول ثلاث كلمات (للمستوى الصعب) */
+        if (d.length < 2) { d = [...k2.get(v.k2)].filter(s => s !== v.sn); h = 0; }
+        if (d.length >= 2) sim.push({ s: v.sn, i: v.idx, t: v.t, d: d.slice(0, 8), h });
+      }
+      if (v.j >= 1 && v.j <= 30 && n >= 6 && n <= 18 && fj.get(v.p).size === 1) { /* نص الآية لا يتكرر في جزء آخر */
+        let x = byJ.get(v.j); if (!x) byJ.set(v.j, x = []); x.push({ s: v.sn, i: v.idx, t: v.t, j: v.j });
+      }
+    });
+    const jz = []; byJ.forEach(arr => gmShuffle(arr).slice(0, 14).forEach(x => jz.push(x)));
+    const out = { sim: sim.length >= 20 ? gmShuffle(sim).slice(0, 400) : null, jz: jz.length >= 60 ? jz : null };
+    if (out.sim) safeStorageSet(SIM_KEY, JSON.stringify({ q: out.sim }));
+    if (out.jz) safeStorageSet(JUZ_KEY, JSON.stringify({ q: out.jz }));
+    return out;
+  }
+  let banksP = null;
+  async function getBank(kind) {
+    const c = readBank(kind === 'sim' ? SIM_KEY : JUZ_KEY); if (c) return c;
+    if (!banksP) banksP = buildBanks().finally(() => { banksP = null; });
+    const b = (await banksP)[kind]; if (!b) throw new Error('empty'); return b;
+  }
+  function mkSim(bank, hard) {
+    let src = hard ? bank.filter(c => c.h) : bank; if (src.length < 5) src = bank;
+    return gmShuffle(src).slice(0, 5).map(c => {
+      const ans = nm(c.s); let others = [...new Set(c.d.map(nm))].filter(n => n && n !== ans);
+      if (others.length < 3) others = others.concat(gmShuffle(ALL_114_SURAHS.map(x => x[1]).filter(n => n !== ans && !others.includes(n))).slice(0, 3 - others.length));
+      return { verse: E(c.t), q: 'من أي سورة هذه الآية؟ (بدايتها تشبه آيات في سور أخرى)', a: ans, o: gmPickDistinct(others, ans, 4) };
+    });
+  }
+  async function startSim() {
+    pxG.mode = 'sm'; pxG.loading = true; renderPoints();
+    let qs = [], err = '';
+    try { qs = mkSim(await getBank('sim'), lv()); } catch (e) { err = 'تحتاج هذه اللعبة إلى الإنترنت أول مرة فقط (نحو ١ ميجا)، ثم تعمل بدونه'; }
+    pxG.loading = false;
+    if (pxG.mode !== 'sm') return;
+    if (!err && qs.length < 3) err = 'تعذّر تجهيز الأسئلة الآن';
+    if (err) { showToast(err); pxG.pending = 'sm'; pxG.mode = 'setup'; renderPoints(); return; }
+    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'sm', why: WHY4.sm + hs() };
+    pxG.mode = 'quiz'; renderPoints();
+  }
+
+
+  /* 2ب) في أي جزء؟ — الجزء مأخوذ من بيانات المصحف نفسها لكل آية، والآية لا تتكرر في جزء آخر */
+  const jl = n => 'الجزء ' + toArNum(n);
+  function mkJuz(bank, hard) {
+    return gmShuffle(bank).slice(0, 5).map(c => {
+      const all = Array.from({ length: 30 }, (_, k) => k + 1).filter(n => n !== c.j);
+      const pool = hard ? all.filter(n => Math.abs(n - c.j) <= 3) : all; /* الصعب: أجزاء مجاورة فقط */
+      return { verse: E(c.t), q: 'في أي جزء توجد هذه الآية؟', a: jl(c.j), o: gmPickDistinct(pool.map(jl), jl(c.j), 4) };
+    });
+  }
+  async function startJuz() {
+    pxG.mode = 'jz'; pxG.loading = true; renderPoints();
+    let qs = [], err = '';
+    try { qs = mkJuz(await getBank('jz'), lv()); } catch (e) { err = 'تحتاج هذه اللعبة إلى الإنترنت أول مرة فقط (نحو ١ ميجا)، ثم تعمل بدونه'; }
+    pxG.loading = false;
+    if (pxG.mode !== 'jz') return;
+    if (!err && qs.length < 3) err = 'تعذّر تجهيز الأسئلة الآن';
+    if (err) { showToast(err); pxG.pending = 'jz'; pxG.mode = 'setup'; renderPoints(); return; }
+    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'jz', why: WHY4.jz + hs() };
+    pxG.mode = 'quiz'; renderPoints();
+  }
+
+  /* 3) أحداث السيرة: الترتيب الزمني المعروف، والأسئلة من نوافذ قريبة حتى لا تكون سهلة */
+  const TL = ['مولد النبي ﷺ (عام الفيل)', 'وفاة أمه آمنة بنت وهب', 'زواجه ﷺ من خديجة رضي الله عنها', 'نزول الوحي في غار حراء', 'الجهر بالدعوة', 'الهجرة الأولى إلى الحبشة', 'عام الحزن (وفاة أبي طالب وخديجة)', 'بيعة العقبة الثانية', 'الهجرة إلى المدينة', 'بناء المسجد النبوي', 'تحويل القبلة', 'غزوة بدر', 'غزوة أحد', 'غزوة الخندق (الأحزاب)', 'صلح الحديبية', 'غزوة خيبر', 'غزوة مؤتة', 'فتح مكة', 'غزوة حنين', 'غزوة تبوك', 'حجة الوداع', 'وفاة النبي ﷺ'];
+  function mkSira(hard) {
+    const N = TL.length, pick = (a, n) => gmShuffle(a).slice(0, n), lab = r => TL[r];
+    return gmShuffle(['first', 'last', 'between', 'after', 'before']).map(t => {
+      const W = hard ? 6 : 8, s = Math.floor(Math.random() * (N - W + 1)), w = Array.from({ length: W }, (_, k) => s + k);
+      if (t === 'first' || t === 'last') {
+        const r = pick(w, 4).sort((x, y) => x - y);
+        return { q: t === 'first' ? 'أيّ هذه الأحداث وقع أولًا؟' : 'أيّ هذه الأحداث وقع أخيرًا؟', a: lab(t === 'first' ? r[0] : r[3]), o: gmShuffle(r.map(lab)) };
+      }
+      if (t === 'between') {
+        const ia = Math.floor(Math.random() * (W - 3)), ic = ia + 2 + Math.floor(Math.random() * 2), A = w[ia], C = w[ic], B = w[ia + 1 + Math.floor(Math.random() * (ic - ia - 1))];
+        const out = TL.map((_, r) => r).filter(r => r < A || r > C).sort((x, y) => Math.min(Math.abs(x - A), Math.abs(x - C)) - Math.min(Math.abs(y - A), Math.abs(y - C))).slice(0, 6);
+        return { q: 'أيّ هذه الأحداث وقع بين «' + lab(A) + '» و«' + lab(C) + '»؟', a: lab(B), o: gmShuffle([B].concat(pick(out, 3)).map(lab)) };
+      }
+      const ix = (t === 'before' && hard ? 1 : 3) + Math.floor(Math.random() * 2), X = w[ix], lo = w.slice(0, ix), hi = w.slice(ix + 1);
+      if (t === 'after') return { q: 'أيّ هذه الأحداث وقع بعد «' + lab(X) + '»؟', a: lab(pick(hi, 1)[0]), o: null, d: pick(lo, 3) };
+      return { q: 'أيّ هذه الأحداث وقع قبل «' + lab(X) + '»؟', a: lab(pick(lo, 1)[0]), o: null, d: pick(hi, 3) };
+    }).map(x => { if (!x.o) { x.o = gmShuffle([x.a].concat(x.d.map(lab))); delete x.d; } return x; });
+  }
+
+  /* 4) مكي أم مدني: من السور المتفق عليها فقط (٢٠ مدنية بالاتفاق، ومكية لا خلاف فيها) */
+  const MADANI = [2, 3, 4, 5, 8, 9, 24, 33, 47, 48, 49, 57, 58, 59, 60, 62, 63, 65, 66, 110];
+  const MAKKI = [6, 7, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 26, 27, 28, 30, 31, 32, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 50, 51, 52, 53, 54, 56, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 100, 101, 102, 103, 104, 105, 106, 108, 109, 111];
+  function mkMakki(hard) {
+    const cnt = n => (ALL_114_SURAHS.find(x => x[0] === n) || [0, '', 0])[2], used = new Set();
+    const mad = gmShuffle(MADANI), mak = gmShuffle(MAKKI);
+    const near = (list, ref, k) => hard ? gmShuffle(list.slice().sort((x, y) => Math.abs(cnt(x) - ref) - Math.abs(cnt(y) - ref)).slice(0, 6)).slice(0, k) : gmShuffle(list).slice(0, k); /* الصعب: سور قريبة في الطول */
+    return gmShuffle(['md', 'mk', 'md', 'mk', Math.random() < 0.5 ? 'md' : 'mk']).map(t => {
+      const own = t === 'md' ? mad : mak; let a = own.pop(); while (used.has(a) && own.length) a = own.pop(); used.add(a);
+      const d = near((t === 'md' ? MAKKI : MADANI).filter(n => !used.has(n)), cnt(a), 3); d.forEach(n => used.add(n));
+      return { q: t === 'md' ? 'أيّ هذه السور مدنية؟' : 'أيّ هذه السور مكية؟', a: nm(a), o: gmShuffle([a].concat(d).map(nm)) };
+    });
+  }
+
+  /* ركن الطالب (لمن فُتحت له ألعاب الكبار): تنطوي ألعاب الصغار ويفتحها بضغطة */
+  const LB = t => '<div class="px-lbl" style="grid-column:1/-1;margin:0">' + t + '</div>';
+  function foldKids(h) {
+    const a = h.indexOf(LB('ألعاب بالصور')), z = h.indexOf(LB('ألعاب أخرى'));
+    if (a < 0 || z < a) return h;
+    const n = (h.slice(a, z).match(/data-gm=/g) || []).length;
+    return h.slice(0, a) + '<details class="gm-fold" style="grid-column:1/-1"' + (pxG.kidsOpen ? ' open' : '') + '><summary>ألعاب الصغار (' + toArNum(n) + ' لعبة)</summary><div class="gm-hub" style="margin-top:8px">' + h.slice(a, z) + '</div></details>' + h.slice(z);
+  }
+  if (isStu) {
+    const st = document.createElement('style');
+    st.textContent = '.gm-fold>summary{cursor:pointer;font-weight:700;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);list-style:none}.gm-fold>summary::-webkit-details-marker{display:none}.gm-fold>summary::before{content:"◂ "}.gm-fold[open]>summary::before{content:"▾ "}';
+    document.head.appendChild(st);
+    document.addEventListener('toggle', e => { if (e.target && e.target.classList && e.target.classList.contains('gm-fold')) pxG.kidsOpen = e.target.open; }, true);
+  }
+
+  const _gs = gmStart;
+  gmStart = function (m) {
+    if (!WHY4[m]) return _gs.apply(this, arguments);
+    if (lockedStu()) { showToast('هذه الألعاب يفتحها لك معلمك'); return; }
+    if (m === 'nv') { startNext(); return; }
+    if (m === 'sm') { startSim(); return; }
+    if (m === 'jz') { startJuz(); return; }
+    pxG.quiz = { qs: m === 'sq' ? mkSira(lv()) : mkMakki(lv()), i: 0, score: 0, pick: null, again: m, why: WHY4[m] + hs(), scopeLabel: m === 'mm' ? 'السور المتفق على تصنيفها فقط' : '' };
+    pxG.mode = 'quiz'; renderPoints();
+  };
+
+  const ICO4 = {
+    nv: '<svg viewBox="0 0 24 24"><path d="M5 7h10M5 12h14M5 17h8"/><path d="M17 15l3 2-3 2"/></svg>',
+    sm: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="12" rx="2"/><rect x="10" y="8" width="11" height="12" rx="2"/></svg>',
+    sq: '<svg viewBox="0 0 24 24"><path d="M4 12h16"/><circle cx="7" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="17" cy="12" r="2"/></svg>',
+    mm: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20v-8l6-5 6 5v8"/><path d="M10 20v-4h4v4"/></svg>',
+    jz: '<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 4v16M12 9h4M12 13h4"/></svg>'
+  };
+  document.addEventListener('click', e => {
+    const b = e.target && e.target.closest && e.target.closest('[data-glv]');
+    if (b && b.closest('#pxBody')) { (pxG.cfg = pxG.cfg || {}).lv = Number(b.dataset.glv) ? 1 : 0; renderPoints(); }
+  });
+  const _pv = pxGamesView;
+  pxGamesView = function () {
+    let h = _pv.apply(this, arguments);
+    if (pxG.mode === 'hub') {
+      const tile = (k, t, s, w) => '<button type="button" class="gm-tile' + (w ? ' wide' : '') + '" data-gm="' + k + '">' + ICO4[k] + '<b>' + t + '</b><span>' + s + '</span></button>';
+      const sec = '<div class="px-lbl" style="grid-column:1/-1;margin:0">تحدّي الكبار</div>' +
+        tile('nv', 'الآية التالية', 'أيّ آية تأتي بعدها مباشرة؟') + tile('sm', 'المتشابهات اللفظية', 'آيات تتشابه بدايتها: من أي سورة؟') +
+        tile('jz', 'في أي جزء؟', 'آية: من أي جزء من القرآن؟') + tile('sq', 'أحداث السيرة', 'ما الذي وقع أولًا؟ وما الذي بعده؟') +
+        tile('mm', 'مكي أم مدني؟', 'أيّ هذه السور مدنية؟ وأيّها مكية؟', true);
+      const anchor = '</div><p class="px-note">عند الفوز';
+      if (!lockedStu()) h = h.includes(anchor) ? h.replace(anchor, sec + anchor) : h.replace('<div class="gm-hub">', '<div class="gm-hub">' + sec);
+      if (isStu && STU.ag) h = foldKids(h);
+    } else if (pxG.mode === 'setup' && WHY4[pxG.pending]) {
+      const p = pxG.pending, tm = '<p class="gm-q">وقت السؤال</p>', go = '<button type="button" id="gmGoStart">';
+      const lvl = '<p class="gm-q">المستوى</p><div class="gm-opts">' + [[0, 'عادي'], [1, 'صعب']].map(([k, l]) => '<button type="button" class="gm-opt' + (lv() === k ? ' right' : '') + '" data-glv="' + k + '">' + l + '</button>').join('') + '</div>';
+      h = h.replace(tm, (p === 'nv' ? gmScopeHtml() : '') + lvl + tm);
+      let note = p === 'nv' ? 'لعبة تحتاج قراءة: يُنصح بـ ١٥ ثانية أو بدون وقت.' : (p === 'sm' || p === 'jz') ? 'أول مرة تحتاج الإنترنت (نحو ١ ميجا)، وبعدها تعمل بدونه. يُنصح بـ ١٥ ثانية.' : 'لعبة معلومات: يُنصح بـ ١٥ ثانية.';
+      note += ' المستوى الصعب: خيارات أكثر تقاربًا.';
+      h = h.replace(go, '<p class="px-note">' + note + '</p>' + go);
     }
     return h;
   };
