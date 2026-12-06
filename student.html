@@ -1937,6 +1937,80 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
   </section></main></div>
 <div id="toast" class="toast"></div>
 <script>
+/* v157: مساعدات مشتركة — fetch بمهلة زمنية + تخزين صفحات المصحف في IndexedDB (بدل localStorage) */
+(function () {
+  window.tbFetchJson = async function (url, ms, opts) {
+    var ac = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ac ? setTimeout(function () { ac.abort(); }, ms || 15000) : 0;
+    try {
+      var o = Object.assign({}, opts || {}); if (ac) o.signal = ac.signal;
+      var r = await fetch(url, o);
+      if (!r.ok) throw new Error('http ' + r.status);
+      return await r.json();
+    } finally { if (timer) clearTimeout(timer); }
+  };
+  var DB = 'tibyan_quran', ST = 'pages', PFX = 'tbq_page_v1_', MAXP = 604, dbp = null;
+  function open() {
+    if (dbp) return dbp;
+    dbp = new Promise(function (res) {
+      try {
+        var q = indexedDB.open(DB, 1);
+        q.onupgradeneeded = function () { q.result.createObjectStore(ST); };
+        q.onsuccess = function () { res(q.result); };
+        q.onerror = q.onblocked = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+    return dbp;
+  }
+  function run(mode, fn) {
+    return open().then(function (db) {
+      if (!db) return { ok: false };
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(ST, mode), out = fn(tx.objectStore(ST));
+          tx.oncomplete = function () { res({ ok: true, v: out && 'result' in out ? out.result : undefined }); };
+          tx.onerror = tx.onabort = function () { res({ ok: false }); };
+        } catch (e) { res({ ok: false }); }
+      });
+    });
+  }
+  function lsRead(p) { try { var c = JSON.parse(localStorage.getItem(PFX + p) || 'null'); return Array.isArray(c) && c.length ? c : null; } catch (e) { return null; } }
+  var api = {
+    get: async function (p) {
+      var r = await run('readonly', function (s) { return s.get(p); });
+      if (r.ok && Array.isArray(r.v) && r.v.length) return r.v;
+      var old = lsRead(p);
+      if (old) { api.set(p, old).then(function (ok) { if (ok) try { localStorage.removeItem(PFX + p); } catch (e) {} }); }
+      return old;
+    },
+    set: async function (p, arr) {
+      var r = await run('readwrite', function (s) { return s.put(arr, p); });
+      if (r.ok) return true;
+      try { localStorage.setItem(PFX + p, JSON.stringify(arr)); return true; } catch (e) { return false; }
+    },
+    setMany: async function (by) {
+      var r = await run('readwrite', function (s) { for (var p in by) s.put(by[p], +p); });
+      if (r.ok) return true;
+      try { for (var p in by) localStorage.setItem(PFX + p, JSON.stringify(by[p])); return true; } catch (e) { return false; }
+    },
+    migrate: async function () {
+      var by = {}, n = 0;
+      for (var p = 1; p <= MAXP; p++) { var c = lsRead(p); if (c) { by[p] = c; n++; } }
+      if (!n) return;
+      var r = await run('readwrite', function (s) { for (var k in by) s.put(by[k], +k); });
+      if (r.ok) for (var k in by) { try { localStorage.removeItem(PFX + k); } catch (e) {} }
+    },
+    count: async function () {
+      var r = await run('readonly', function (s) { return s.count(); }), n = r.ok ? r.v : 0;
+      for (var p = 1; p <= MAXP; p++) { try { if (localStorage.getItem(PFX + p)) n++; } catch (e) {} }
+      return n;
+    }
+  };
+  window.tbPages = api;
+  setTimeout(function () { api.migrate().catch(function () {}); }, 4000);
+})();
+</script>
+<script>
 
 function hsl(h,s,l,a){return a==null?`hsl(${h} ${s}% ${l}%)`:`hsl(${h} ${s}% ${l}% / ${a})`;}
 function paletteVars(h,s,night){
@@ -2059,8 +2133,7 @@ async function fetchSurahVerses(surahNum) {
     return BUILTIN_SURAHS[surahNum];
   }
   try {
-    const res = await fetch('https://api.alquran.cloud/v1/surah/' + surahNum + '/quran-uthmani');
-    const json = await res.json();
+    const json = await tbFetchJson('https://api.alquran.cloud/v1/surah/' + surahNum + '/quran-uthmani', 15000);
     const ayahs = json?.data?.ayahs?.map(a => a.text) || [];
     if (ayahs.length > 0) {
       safeStorageSet(cacheKey, JSON.stringify(ayahs));
@@ -2486,8 +2559,7 @@ function gmCleanVerse(sn, idx, t) {
 async function gmScopeFetch(kind, n) {
   const key = GM_SCOPE_PFX + kind + n;
   try { const c = JSON.parse(safeStorageGet(key) || 'null'); if (Array.isArray(c) && c.length) return c; } catch (e) {}
-  const res = await fetch('https://api.alquran.cloud/v1/' + kind + '/' + n + '/quran-uthmani');
-  const json = await res.json();
+  const json = await tbFetchJson('https://api.alquran.cloud/v1/' + kind + '/' + n + '/quran-uthmani', 15000);
   const out = (json && json.data && json.data.ayahs || []).filter(a => a && a.surah && a.surah.number).map(a => ({ sn: a.surah.number, idx: (a.numberInSurah || 1) - 1, text: a.text }));
   if (!out.length) throw new Error('empty');
   safeStorageSet(key, JSON.stringify(out));
@@ -3389,11 +3461,11 @@ function applyTajweedHighlights(text) {
     return a;
   }
   async function getPage(p) {
-    try { const c = JSON.parse(localStorage.getItem(PC + p) || 'null'); if (Array.isArray(c) && c.length) return c; } catch (e) {}
+    const c = await tbPages.get(p); if (c) return c;
     try {
-      const j = await (await fetch('https://api.alquran.cloud/v1/page/' + p + '/quran-uthmani')).json();
+      const j = await tbFetchJson('https://api.alquran.cloud/v1/page/' + p + '/quran-uthmani', 15000);
       const a = (j.data.ayahs || []).map(x => norm([x.number, x.surah.number, x.numberInSurah, x.text]));
-      if (a.length) { try { localStorage.setItem(PC + p, JSON.stringify(a)); } catch (e) {} return a; }
+      if (a.length) { tbPages.set(p, a); return a; }
     } catch (e) {}
     return null;
   }
@@ -3507,17 +3579,21 @@ function applyTajweedHighlights(text) {
     if (old && old.surahNum) return go(START[old.surahNum - 1]);
     showToast('لا توجد علامة وقوف بعد. اضغط على آية ثم «وقفت هنا»');
   };
-  $('mushafDownload').onclick = async () => {
-    let have = 0; for (let p = 1; p <= MAXP; p++) if (localStorage.getItem(PC + p)) have++;
-    if (have === MAXP) return showToast('المصحف محمّل بالكامل عندك');
+  const dlBtn = $('mushafDownload');
+  dlBtn.onclick = async () => {
+    if (dlBtn.disabled) return;
+    dlBtn.disabled = true;
+    await tbPages.migrate();
+    if ((await tbPages.count()) >= MAXP) { dlBtn.disabled = false; return showToast('المصحف محمّل بالكامل عندك'); }
     showToast('جاري تحميل المصحف (مرة واحدة)...');
     try {
-      const j = await (await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani')).json(), by = {};
+      const j = await tbFetchJson('https://api.alquran.cloud/v1/quran/quran-uthmani', 60000), by = {};
       j.data.surahs.forEach(s => s.ayahs.forEach(x => (by[x.page] = by[x.page] || []).push(norm([x.number, s.number, x.numberInSurah, x.text]))));
       if (Object.keys(by).length < MAXP) throw 0;
-      for (const p in by) localStorage.setItem(PC + p, JSON.stringify(by[p]));
+      if (!(await tbPages.setMany(by))) throw 0;
       showToast('تم تحميل المصحف كاملًا للعمل بدون إنترنت');
     } catch (e) { showToast('تعذّر التحميل. تأكد من الإنترنت أو من المساحة المتاحة'); }
+    finally { dlBtn.disabled = false; }
   };
   const WK = 'tbs_wird_v1';
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
