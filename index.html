@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v159
+  تِبيان (Tibyan) — الإصدار v160 — عالم الياسمين
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -2671,6 +2671,16 @@ body[data-th="jasmine"] .app-header .brand-text,body[data-th="jasmine"] .app-hea
         <select id="mushafRepeat" aria-label="تكرار الآية" style="flex:1 1 120px"><option value="1">بدون تكرار</option><option value="3">تكرار ٣ مرات</option><option value="5">تكرار ٥ مرات</option><option value="10">تكرار ١٠ مرات</option></select>
         <select id="mushafSpeed" aria-label="السرعة" style="flex:1 1 100px"><option value="0.75">بطيء</option><option value="1" selected>عادي</option><option value="1.25">أسرع</option></select>
       </div>
+      <p class="hint-text" id="mushafDlInfo" style="margin:8px 0 4px"></p>
+      <div class="mushaf-toolbar mq-row">
+        <button type="button" class="secondary" id="mushafDlSurah">⬇ تحميل صوت السورة</button>
+        <button type="button" class="secondary" id="mushafDlAll">⬇ تحميل القرآن كاملًا</button>
+      </div>
+      <progress id="mushafDlBar" max="100" value="0" hidden style="width:100%;margin-top:6px"></progress>
+      <div class="mushaf-toolbar mq-row">
+        <button type="button" class="secondary" id="mushafDlCancel" hidden>⏹ إيقاف التحميل</button>
+        <button type="button" class="secondary" id="mushafDlClear" hidden>🗑 حذف الصوت المحمّل</button>
+      </div>
     </details>
     <details class="mq-set" id="wirdBox"><summary id="wirdSum">📅 الورد اليومي</summary>
       <div class="mushaf-toolbar"><select id="wirdN" aria-label="مقدار الورد"><option value="1">صفحة يوميًا</option><option value="2">صفحتان</option><option value="4">٤ صفحات</option><option value="5">٥ صفحات</option><option value="10">١٠ صفحات</option><option value="20">جزء (٢٠ صفحة)</option></select><button type="button" class="secondary" id="wirdSet">اجعل هذه الصفحة البداية</button></div>
@@ -3112,10 +3122,13 @@ function fmtSlot(f, t) { return (typeof formatTime12Ar === 'function' ? formatTi
 function findWeeklyConflicts(name, dayTimes) {
   const mapObj = readWeeklyScheduleMap();
   const me = studentKey(name);
+  const hiddenSet = new Set(readHiddenRosterNames()); /* v160: الطالب المحذوف لا يُحسب في التعارض */
   const res = [];
   Object.keys(mapObj).forEach(k => {
     const it = mapObj[k];
     if (!it || k === me || !Array.isArray(it.days) || !normalizeStudentName(it.name)) return;
+    const ik = studentKey(it.name);
+    if (ik === me || hiddenSet.has(ik)) return;
     Object.keys(dayTimes).forEach(d => {
       if (!it.days.includes(d)) return;
       const sl = getDaySlot(it, d);
@@ -3927,6 +3940,32 @@ function confirmStudentWeeklySlot(studentName, chosenTime, chosenEnd) {
   showToast(`تم تأكيد مواعيد «${clean}»: ${describeStudentSchedule({ ...cur, days: daysArr }) || daysLabel}`);
 }
 
+/* v160: يمسح كل نسخ موعد الطالب من الجدول الأسبوعي مهما كان شكل المفتاح (كان يمسح المفتاح المطابق فقط فيبقى «شبح» يسبّب تعارضًا) */
+function purgeWeeklyKeys(mapObj, key, backup) {
+  Object.keys(mapObj).forEach(k => {
+    const it = mapObj[k];
+    if (k === key || studentKey((it && it.name) || k) === key) {
+      if (backup && !backup.mapEntry && it) backup.mapEntry = it;
+      delete mapObj[k];
+    }
+  });
+}
+/* v160: تنظيف مرة عند فتح التطبيق: أي موعد أسبوعي لطالب محذوف (مخفي) ولا يظهر في الكشف يُمسح */
+function healWeeklyGhosts() {
+  try {
+    const hidden = new Set(readHiddenRosterNames());
+    if (!hidden.size) return 0;
+    const mapObj = readWeeklyScheduleMap();
+    let n = 0;
+    Object.keys(mapObj).forEach(k => {
+      const it = mapObj[k];
+      if (hidden.has(studentKey((it && it.name) || k))) { delete mapObj[k]; n++; }
+    });
+    if (n) writeWeeklyScheduleMap(mapObj);
+    return n;
+  } catch (e) { return 0; }
+}
+
 function purgeStudentSchedule(studentName, removeUpcomingAppts) {
   const clean = normalizeStudentName(studentName);
   const key = studentKey(clean);
@@ -3934,7 +3973,7 @@ function purgeStudentSchedule(studentName, removeUpcomingAppts) {
 
   const mapObj = readWeeklyScheduleMap();
   if (mapObj[key]) backup.mapEntry = mapObj[key];
-  delete mapObj[key];
+  purgeWeeklyKeys(mapObj, key, backup);
   writeWeeklyScheduleMap(mapObj);
 
   const roster = readRosterStudents();
@@ -4964,7 +5003,7 @@ function purgeStudentEverywhere(clean, keepHistory) {
   // الجدول الأسبوعي (ده اللي كان بيرجّع الطالب في تسميع اليوم تلقائيًا)
   const mapObj = readWeeklyScheduleMap();
   if (mapObj[key]) backup.mapEntry = mapObj[key];
-  delete mapObj[key];
+  purgeWeeklyKeys(mapObj, key, backup);
   writeWeeklyScheduleMap(mapObj);
 
   // المجموعات
@@ -8061,7 +8100,7 @@ async function renderMushafSurah(surahNum) {
   const $ = id => document.getElementById(id);
   const PK = 'quran_platform_mushaf_pos_v2', LK = 'tbq_last_v2', PC = 'tbq_page_v1_', MAXP = 604;
   const START = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,603,603,603,604,604,604,604];
-  const REC = [['ar.alafasy','مشاري العفاسي','ar.alafasy','Alafasy_128kbps'],['ar.husary','الحصري','ar.husary','Husary_128kbps'],['ar.husarymujawwad','الحصري (مجوّد)','ar.husarymujawwad','Husary_Mujawwad_128kbps'],['husary.muallim','الحصري (المعلّم)',null,'Husary_Muallim_128kbps'],['ar.minshawi','المنشاوي (مرتّل)','ar.minshawi','Minshawy_Murattal_128kbps'],['minshawy.mujawwad','المنشاوي (مجوّد)',null,'Minshawy_Mujawwad_192kbps'],['ar.abdulbasitmurattal','عبد الباسط (مرتّل)','ar.abdulbasitmurattal','Abdul_Basit_Murattal_192kbps'],['basit.mujawwad','عبد الباسط (مجوّد)',null,'Abdul_Basit_Mujawwad_128kbps'],['ar.hudhaify','الحذيفي','ar.hudhaify','Hudhaify_128kbps'],['ar.mahermuaiqly','ماهر المعيقلي','ar.mahermuaiqly','Maher_AlMuaiqly_128kbps'],['sudais','السديس',null,'Abdurrahmaan_As-Sudais_192kbps'],['shuraym','الشريم',null,'Saood_ash-Shuraym_128kbps'],['shaatree','أبو بكر الشاطري',null,'Abu_Bakr_Ash-Shaatree_128kbps'],['rifai','هاني الرفاعي',null,'Hani_Rifai_192kbps']];
+  const REC = [['ar.alafasy','مشاري العفاسي','ar.alafasy','Alafasy_128kbps'],['ar.husary','الحصري','ar.husary','Husary_128kbps'],['ar.husarymujawwad','الحصري (مجوّد)','ar.husarymujawwad','Husary_Mujawwad_128kbps'],['husary.muallim','الحصري (المعلّم)',null,'Husary_Muallim_128kbps'],['ar.minshawi','المنشاوي (مرتّل)','ar.minshawi','Minshawy_Murattal_128kbps'],['minshawy.mujawwad','المنشاوي (مجوّد)',null,'Minshawy_Mujawwad_192kbps'],['ar.abdulbasitmurattal','عبد الباسط (مرتّل)','ar.abdulbasitmurattal','Abdul_Basit_Murattal_192kbps'],['basit.mujawwad','عبد الباسط (مجوّد)',null,'Abdul_Basit_Mujawwad_128kbps'],['ayyoub','محمد أيوب','ar.muhammadayyoub','Muhammad_Ayyoub_128kbps'],['ar.mahermuaiqly','ماهر المعيقلي','ar.mahermuaiqly','Maher_AlMuaiqly_128kbps'],['sudais','السديس',null,'Abdurrahmaan_As-Sudais_192kbps'],['shuraym','الشريم',null,'Saood_ash-Shuraym_128kbps'],['shaatree','أبو بكر الشاطري',null,'Abu_Bakr_Ash-Shaatree_128kbps']];
   const sel = $('mushafSurah'), pin = $('mushafPageIn'), rec = $('mushafReciter'), rep = $('mushafRepeat'), spd = $('mushafSpeed'), playBtn = $('mushafPlay'), bar = $('mushafAyahBar');
   const get = k => { try { return JSON.parse(safeStorageGet(k) || 'null'); } catch (e) { return null; } };
   const sname = n => (ALL_114_SURAHS.find(x => x[0] === n) || [0, ''])[1];
@@ -8070,7 +8109,7 @@ async function renderMushafSurah(surahNum) {
   try { const r = localStorage.getItem('tbq_reciter'); if (r && REC.some(x => x[0] === r)) rec.value = r; } catch (e) {}
   const setSum = () => { const r = REC.find(x => x[0] === rec.value); $('mushafRecSum').textContent = '⚙ ' + (r ? r[1] : '') + ' · التكرار والسرعة'; };
   setSum();
-  let page = 1, ayahs = [], cur = -1, pl = -1, left = 1, tok = 0, br = 0, started = false, playing = false;
+  let page = 1, ayahs = [], cur = -1, pl = -1, left = 1, tok = 0, br = 0, started = false, playing = false, pTok = 0, have = new Set();
   const aud = new Audio(); aud.preload = 'auto';
   const DIA = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
   function norm(a) {
@@ -8107,7 +8146,7 @@ async function renderMushafSurah(surahNum) {
     });
     box.innerHTML = h; mark();
   }
-  function stop() { playing = false; pl = -1; aud.pause(); if (MS) MS.playbackState = 'none'; playBtn.textContent = '▶ استماع'; mark(); }
+  function stop() { playing = false; pTok++; pl = -1; aud.pause(); if (MS) MS.playbackState = 'none'; playBtn.textContent = '▶ استماع'; mark(); }
   async function go(p, o) {
     o = o || {};
     p = Math.min(MAXP, Math.max(1, Math.round(+p) || 1));
@@ -8119,7 +8158,7 @@ async function renderMushafSurah(surahNum) {
     if (my !== tok) return false;
     if (!a) { box.innerHTML = '<div class="hint-text">تعذّر تحميل الصفحة. أول مرة تحتاج إنترنت، أو حمّل المصحف من الزر بالأعلى.</div>'; return false; }
     ayahs = a; cur = -1; pl = -1; render();
-    sel.value = String(a[0][1]);
+    sel.value = String(a[0][1]); try { updateDl(); } catch (e) {}
     $('statsMushaf').innerHTML = '<span class="stat-pill">صفحة ' + toArNum(p) + ' من ' + toArNum(MAXP) + '</span>';
     try { localStorage.setItem(LK, JSON.stringify({ p })); } catch (e) {}
     if (o.g) { const i = a.findIndex(x => x[0] === o.g); if (i >= 0) { const el = box.querySelector('.mq-a[data-i="' + i + '"]'); el && el.scrollIntoView({ block: 'center' }); } }
@@ -8127,7 +8166,7 @@ async function renderMushafSurah(surahNum) {
     return true;
   }
   const pad = n => String(n).padStart(3, '0');
-  const srcs = a => { const r = REC.find(x => x[0] === rec.value) || REC[0], o = []; if (r[3]) o.push('https://everyayah.com/data/' + r[3] + '/' + pad(a[1]) + pad(a[2]) + '.mp3'); if (r[2]) [128, 64].forEach(b => o.push('https://cdn.islamic.network/quran/audio/' + b + '/' + r[2] + '/' + a[0] + '.mp3')); return o; };
+  const srcs = (a, id) => { const r = REC.find(x => x[0] === (id || rec.value)) || REC[0], o = []; if (r[3]) o.push('https://everyayah.com/data/' + r[3] + '/' + pad(a[1]) + pad(a[2]) + '.mp3'); if (r[2]) [128, 64].forEach(b => o.push('https://cdn.islamic.network/quran/audio/' + b + '/' + r[2] + '/' + a[0] + '.mp3')); return o; };
   const url = a => srcs(a)[br] || '';
   const MS = 'mediaSession' in navigator ? navigator.mediaSession : null;
   function meta(i) {
@@ -8149,14 +8188,77 @@ async function renderMushafSurah(surahNum) {
     sh('previoustrack', () => playSurah(curSurah() - 1));
     sh('nexttrack', () => playSurah(curSurah() + 1));
   }
-  function playAt(i) {
+  /* ===== v160: تشغيل بلا فواصل — الآية التالية تُحمَّل مسبقًا في الذاكرة (أو من الصوت المحمّل أوفلاين) فتبدأ فور انتهاء السابقة ===== */
+  const AC = 'tibyan-audio-v1', HAS_CACHE = 'caches' in window && /^https?:$/.test(location.protocol);
+  const pre = new Map(), inflight = new Map();
+  const akey = (id, g) => new URL('_tbaudio/' + id + '/' + g, location.href).href;
+  function setSrc(u, isBlob) {
+    const old = aud._blob; aud._blob = isBlob ? u : ''; aud.src = u;
+    if (old && old !== u) setTimeout(() => URL.revokeObjectURL(old), 3000);
+  }
+  function dropPre(keep) {
+    pre.forEach((u, g) => { if (!keep || !keep.includes(g)) { URL.revokeObjectURL(u); pre.delete(g); } });
+  }
+  async function fromCache(a) {
+    if (!HAS_CACHE || !have.has(a[0])) return null;
+    try {
+      const c = await caches.open(AC), r = await c.match(akey(rec.value, a[0]));
+      return r ? URL.createObjectURL(await r.blob()) : null;
+    } catch (e) { return null; }
+  }
+  async function fromNet(a) {
+    for (const sUrl of srcs(a)) {
+      let t = 0;
+      try {
+        const ac = typeof AbortController === 'function' ? new AbortController() : null;
+        t = setTimeout(() => ac && ac.abort(), 12000);
+        const r = await fetch(sUrl, ac ? { mode: 'cors', signal: ac.signal } : { mode: 'cors' });
+        if (!r.ok) continue;
+        const b = await r.blob();
+        if (b.size > 1500) return URL.createObjectURL(b);
+      } catch (e) {} finally { clearTimeout(t); }
+    }
+    return null;
+  }
+  async function blobFor(a) {
+    const g = a[0];
+    if (pre.has(g)) { const u = pre.get(g); pre.delete(g); return u; }
+    if (inflight.has(g)) { await inflight.get(g); if (pre.has(g)) { const u = pre.get(g); pre.delete(g); return u; } }
+    return await fromCache(a);
+  }
+  async function prefetch(i, my) {
+    const want = [];
+    for (let k = 1; k <= 2; k++) if (ayahs[i + k]) want.push(ayahs[i + k]);
+    if (!want.length && page < MAXP) { const np = await getPage(page + 1); if (np && np[0]) want.push(np[0]); }
+    dropPre(want.map(a => a[0]));
+    for (const a of want) {
+      if (my !== pTok || !playing) return;
+      const g = a[0]; if (pre.has(g) || inflight.has(g)) continue;
+      const job = (async () => {
+        let u = await fromCache(a);
+        if (!u && navigator.onLine !== false) u = await fromNet(a);
+        if (u) { if (my === pTok && playing) pre.set(g, u); else URL.revokeObjectURL(u); }
+        else if (my === pTok && playing && srcs(a)[0]) { const w = new Audio(); w.preload = 'auto'; w.src = srcs(a)[0]; window._tbPre = w; } /* لو المصدر لا يسمح بالتحميل المسبق: نسخّن الكاش على الأقل */
+      })();
+      inflight.set(g, job);
+      try { await job; } finally { inflight.delete(g); }
+    }
+  }
+  function playAt(i, gesture) {
     if (i < 0 || i >= ayahs.length) return;
+    const my = ++pTok, a = ayahs[i];
     playing = true; pl = i; cur = i; br = 0; left = +rep.value || 1;
-    aud.src = url(ayahs[i]); aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1;
-    aud.play().catch(() => {});
     playBtn.textContent = '⏸ إيقاف'; mark(); meta(i);
-    const nx = ayahs[i + 1]; if (nx) { window._tbPre = new Audio(); window._tbPre.preload = 'auto'; window._tbPre.src = url(nx); }
-    const el = box.querySelector('.mq-a[data-i="' + i + '"]'); el && el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const begin = () => {
+      aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1;
+      aud.play().catch(() => {});
+      prefetch(i, my);
+      const el = box.querySelector('.mq-a[data-i="' + i + '"]'); el && el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    if (pre.has(a[0])) { const u = pre.get(a[0]); pre.delete(a[0]); setSrc(u, true); return begin(); }
+    /* أول ضغطة من المستخدم: نبدأ فورًا من الشبكة (متصفحات الآيفون تشترط ذلك) */
+    if (gesture && navigator.onLine !== false) { setSrc(url(a), false); return begin(); }
+    blobFor(a).then(u => { if (my !== pTok || !playing) { if (u) URL.revokeObjectURL(u); return; } setSrc(u || url(a), !!u); begin(); });
   }
   aud.addEventListener('ended', async () => {
     if (!playing) return;
@@ -8166,6 +8268,7 @@ async function renderMushafSurah(surahNum) {
   });
   aud.addEventListener('error', () => {
     if (!playing) return;
+    if (aud._blob) { const bad = aud._blob; aud._blob = ''; br = 0; aud.src = url(ayahs[pl]); aud.play().catch(() => {}); setTimeout(() => URL.revokeObjectURL(bad), 3000); return; }
     if (br < srcs(ayahs[pl]).length - 1) { br++; aud.src = url(ayahs[pl]); aud.play().catch(() => {}); }
     else { stop(); showToast('تعذّر تشغيل الصوت. تأكد من الإنترنت أو جرّب قارئًا آخر'); }
   });
@@ -8183,9 +8286,9 @@ async function renderMushafSurah(surahNum) {
   $('mushafNextPage').onclick = () => go(page + 1, { top: true });
   pin.onchange = () => go(pin.value);
   sel.onchange = () => go(START[(+sel.value || 1) - 1]);
-  playBtn.onclick = () => { if (playing && aud.paused) { aud.play().catch(() => {}); playBtn.textContent = '⏸ إيقاف'; if (MS) MS.playbackState = 'playing'; } else if (playing) stop(); else playAt(cur >= 0 ? cur : 0); };
-  $('mushafAyahPlay').onclick = () => playAt(cur);
-  rec.onchange = () => { setSum(); try { localStorage.setItem('tbq_reciter', rec.value); } catch (e) {} if (playing) playAt(pl); };
+  playBtn.onclick = () => { if (playing && aud.paused) { aud.play().catch(() => {}); playBtn.textContent = '⏸ إيقاف'; if (MS) MS.playbackState = 'playing'; } else if (playing) stop(); else playAt(cur >= 0 ? cur : 0, true); };
+  $('mushafAyahPlay').onclick = () => playAt(cur, true);
+  rec.onchange = () => { setSum(); try { localStorage.setItem('tbq_reciter', rec.value); } catch (e) {} dropPre(); loadHave(); if (playing) playAt(pl); };
   spd.onchange = () => { aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1; };
   $('mushafAyahMark').onclick = () => {
     const a = ayahs[cur]; if (!a) return;
@@ -8215,6 +8318,103 @@ async function renderMushafSurah(surahNum) {
     } catch (e) { showToast('تعذّر التحميل. تأكد من الإنترنت أو من المساحة المتاحة'); }
     finally { dlBtn.disabled = false; }
   };
+  /* ===== v160: تحميل صوت القارئ (سورة أو القرآن كاملًا) للاستماع أوفلاين وبلا فواصل ===== */
+  const cum = [0]; ALL_114_SURAHS.forEach(x => cum.push(cum[cum.length - 1] + x[2]));
+  const TOTAL = cum[114];
+  const dlSt = { run: false, cancel: false };
+  const ar = n => (typeof toArNum === 'function' ? toArNum(n) : String(n));
+  const dlSurahNo = () => (cur >= 0 && ayahs[cur]) ? ayahs[cur][1] : (+sel.value || 1);
+  const listSurah = n => { const o = []; for (let k = 1; k <= ALL_114_SURAHS[n - 1][2]; k++) o.push([cum[n - 1] + k, n, k]); return o; };
+  const listAll = () => { let o = []; for (let n = 1; n <= 114; n++) o = o.concat(listSurah(n)); return o; };
+  const haveCount = (from, to) => { let c = 0; for (let g = from; g <= to; g++) if (have.has(g)) c++; return c; };
+  const kbps = id => { const r = REC.find(x => x[0] === id) || REC[0]; const m = /(\d+)kbps/.exec(r[3] || ''); return m ? +m[1] : 128; };
+  const mb = (cnt, id) => Math.max(1, Math.round(cnt * kbps(id) * 125 * 4.2 / 1048576));
+  function updateDl() {
+    const info = $('mushafDlInfo'); if (!info) return;
+    if (!HAS_CACHE) { info.textContent = 'التحميل الصوتي يعمل من الرابط المنشور (https) فقط.'; ['mushafDlSurah', 'mushafDlAll', 'mushafDlClear'].forEach(i => { $(i).disabled = true; }); return; }
+    const n = dlSurahNo(), cnt = ALL_114_SURAHS[n - 1][2], d1 = haveCount(cum[n - 1] + 1, cum[n]), dAll = have.size;
+    info.textContent = 'سورة ' + sname(n) + ': ' + (d1 >= cnt ? 'محمّلة ✓' : ar(d1) + ' من ' + ar(cnt) + ' آية') + ' · القرآن: ' + ar(dAll) + ' من ' + ar(TOTAL) + ' آية';
+    $('mushafDlSurah').textContent = d1 >= cnt ? '✓ صوت السورة محمّل' : '⬇ تحميل صوت السورة';
+    $('mushafDlAll').textContent = dAll >= TOTAL ? '✓ القرآن محمّل كاملًا' : '⬇ تحميل القرآن كاملًا';
+    $('mushafDlClear').hidden = !dAll;
+  }
+  async function loadHave() {
+    const id = rec.value; have = new Set();
+    if (HAS_CACHE) {
+      try {
+        const c = await caches.open(AC), pfx = akey(id, '');
+        (await c.keys()).forEach(r => { if (r.url.indexOf(pfx) === 0) have.add(+r.url.slice(pfx.length)); });
+      } catch (e) {}
+    }
+    if (id === rec.value) updateDl();
+  }
+  async function runDownload(list, label) {
+    if (dlSt.run || !HAS_CACHE) return;
+    const id = rec.value, rname = (REC.find(x => x[0] === id) || REC[0])[1];
+    const todo = list.filter(a => !have.has(a[0]));
+    if (!todo.length) { showToast('هذا الصوت محمّل بالفعل'); return; }
+    let est = ''; try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); if (e.quota && e.quota - (e.usage || 0) < mb(todo.length, id) * 1048576 * 1.1) est = '\n⚠ المساحة المتاحة قد لا تكفي.'; } } catch (e) {}
+    const okc = await tbConfirm('تحميل ' + label + ' بصوت «' + rname + '» (' + ar(todo.length) + ' آية، حوالي ' + ar(mb(todo.length, id)) + ' ميجابايت) للاستماع بدون إنترنت؟\nأبقِ التطبيق مفتوحًا أثناء التحميل. ولو انقطع تكمل من حيث وقف.' + est, 'ابدأ التحميل');
+    if (!okc) return;
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+    dlSt.run = true; dlSt.cancel = false;
+    const bar = $('mushafDlBar'), cancelBtn = $('mushafDlCancel');
+    ['mushafDlSurah', 'mushafDlAll', 'mushafDlClear'].forEach(i => { $(i).disabled = true; });
+    bar.hidden = false; cancelBtn.hidden = false; bar.max = todo.length; bar.value = 0;
+    let done = 0, fail = 0, quota = false, firstFails = 0, idx = 0;
+    const c = await caches.open(AC);
+    async function one(a) {
+      const k = akey(id, a[0]);
+      for (const sUrl of srcs(a, id)) {
+        for (let t = 0; t < 2; t++) {
+          let tm = 0;
+          try {
+            const ac = typeof AbortController === 'function' ? new AbortController() : null;
+            tm = setTimeout(() => ac && ac.abort(), 30000);
+            const r = await fetch(sUrl, ac ? { mode: 'cors', signal: ac.signal } : { mode: 'cors' });
+            if (!r.ok) break;
+            const b = await r.blob();
+            if (b.size < 1500) break;
+            await c.put(k, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } }));
+            return true;
+          } catch (e) {
+            if (e && (e.name === 'QuotaExceededError' || /quota/i.test(String(e.message)))) { quota = true; return false; }
+          } finally { clearTimeout(tm); }
+        }
+      }
+      return false;
+    }
+    async function worker() {
+      while (!dlSt.cancel && !quota && idx < todo.length) {
+        const a = todo[idx++];
+        const ok = await one(a);
+        if (ok) { done++; firstFails = 0; if (id === rec.value) have.add(a[0]); } else { fail++; if (!done) firstFails++; }
+        bar.value = done + fail;
+        if (!done && firstFails >= 8) { dlSt.cancel = true; }
+        if ((done + fail) % 10 === 0 && id === rec.value) updateDl();
+      }
+    }
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    dlSt.run = false; bar.hidden = true; cancelBtn.hidden = true;
+    ['mushafDlSurah', 'mushafDlAll', 'mushafDlClear'].forEach(i => { $(i).disabled = false; });
+    await loadHave();
+    if (quota) showToast('المساحة امتلأت. تم تحميل ' + ar(done) + ' آية، احذف شيئًا ثم أعد المحاولة');
+    else if (!done && fail) showToast('تعذّر التحميل. تأكد من الإنترنت، أو أن المصدر يسمح بالتحميل داخل التطبيق');
+    else if (dlSt.cancel) showToast('تم إيقاف التحميل (حُمّلت ' + ar(done) + ' آية، والباقي يكمل لاحقًا)');
+    else if (fail) showToast('تم تحميل ' + ar(done) + ' آية وتعذّر ' + ar(fail) + '. اضغط الزر مرة أخرى لإكمال الباقي');
+    else showToast('تم تحميل ' + label + ' ✓ يعمل الآن بدون إنترنت');
+  }
+  $('mushafDlSurah').onclick = () => { const n = dlSurahNo(); runDownload(listSurah(n), 'سورة ' + sname(n)); };
+  $('mushafDlAll').onclick = () => runDownload(listAll(), 'القرآن كاملًا');
+  $('mushafDlCancel').onclick = () => { dlSt.cancel = true; };
+  $('mushafDlClear').onclick = async () => {
+    if (dlSt.run || !HAS_CACHE) return;
+    const r = REC.find(x => x[0] === rec.value) || REC[0];
+    if (!(await tbConfirm('حذف كل صوت «' + r[1] + '» المحمّل من الجهاز؟', 'حذف'))) return;
+    try { const c = await caches.open(AC), pfx = akey(rec.value, ''); for (const k of await c.keys()) if (k.url.indexOf(pfx) === 0) await c.delete(k); } catch (e) {}
+    await loadHave(); showToast('تم حذف الصوت المحمّل');
+  };
+  loadHave();
   const WK = 'quran_platform_wird_v1';
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const wd = () => Object.assign({ n: 2, p: 1, last: '', streak: 0 }, get(WK) || {});
@@ -8821,6 +9021,7 @@ ${window.cuReportHtml ? window.cuReportHtml(name) : ''}
   w.document.open(); w.document.write(html); w.document.close();
 }
 function initExtras() {
+  healWeeklyGhosts(); /* v160 */
   const m = document.getElementById('repMonth'); if (m) m.value = getTodayISO().slice(0, 7);
   document.getElementById('btnReport')?.addEventListener('click', openMonthlyReport);
   document.getElementById('btnMerge')?.addEventListener('click', async () => {
@@ -11628,7 +11829,9 @@ function tbSnd(kind) {
 (function () {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
-  const OWNER = 'Moamen Hasib', YEAR = '2026', VER = 'v107';
+  /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
+  const VER = 'v160', REL = 'عالم الياسمين';
+  const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
   const WA = '201015689125'; /* واتساب المالك */
@@ -11642,7 +11845,7 @@ function tbSnd(kind) {
   function about() {
     if (typeof pxDialog !== 'function') return;
     pxDialog('عن التطبيق',
-      '<p><b>تِبيان</b> — الإصدار ' + VER + '</p>' +
+      '<p><b>تِبيان</b> — الإصدار ' + VER + ' · «' + REL + '»</p>' +
       '<p>تصميم وتطوير: <b><bdi style="' + NAME_CSS + '">' + OWNER + '</bdi></b></p>' +
       '<p><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('السلام عليكم، بخصوص تطبيق تِبيان') + '" target="_blank" rel="noopener" style="display:inline-block;padding:8px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;text-decoration:none">تواصل عبر واتساب</a></p>' +
       '<p>' + LINE1 + '</p><p>' + SAL + '</p>' +
