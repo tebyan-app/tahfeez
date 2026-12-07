@@ -3654,7 +3654,7 @@ function applyTajweedHighlights(text) {
   const $ = id => document.getElementById(id);
   const PK = 'tbs_mushaf_pos_v1', LK = 'tbs_last_v1', PC = 'tbq_page_v1_', MAXP = 604;
   const START = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,603,603,603,604,604,604,604];
-  const REC = [['ar.alafasy','مشاري العفاسي','ar.alafasy','Alafasy_128kbps'],['ar.husary','الحصري','ar.husary','Husary_128kbps'],['ar.husarymujawwad','الحصري (مجوّد)','ar.husarymujawwad','Husary_Mujawwad_128kbps'],['husary.muallim','الحصري (المعلّم)',null,'Husary_Muallim_128kbps'],['ar.minshawi','المنشاوي (مرتّل)','ar.minshawi','Minshawy_Murattal_128kbps'],['minshawy.mujawwad','المنشاوي (مجوّد)',null,'Minshawy_Mujawwad_192kbps'],['ar.abdulbasitmurattal','عبد الباسط (مرتّل)','ar.abdulbasitmurattal','Abdul_Basit_Murattal_192kbps'],['basit.mujawwad','عبد الباسط (مجوّد)',null,'Abdul_Basit_Mujawwad_128kbps'],['ar.hudhaify','الحذيفي','ar.hudhaify','Hudhaify_128kbps'],['ar.mahermuaiqly','ماهر المعيقلي','ar.mahermuaiqly','Maher_AlMuaiqly_128kbps'],['sudais','السديس',null,'Abdurrahmaan_As-Sudais_192kbps'],['shuraym','الشريم',null,'Saood_ash-Shuraym_128kbps'],['shaatree','أبو بكر الشاطري',null,'Abu_Bakr_Ash-Shaatree_128kbps'],['rifai','هاني الرفاعي',null,'Hani_Rifai_192kbps']];
+  const REC = [['ar.alafasy','مشاري العفاسي','ar.alafasy','Alafasy_128kbps'],['ar.husary','الحصري','ar.husary','Husary_128kbps'],['ar.husarymujawwad','الحصري (مجوّد)','ar.husarymujawwad','Husary_Mujawwad_128kbps'],['husary.muallim','الحصري (المعلّم)',null,'Husary_Muallim_128kbps'],['ar.minshawi','المنشاوي (مرتّل)','ar.minshawi','Minshawy_Murattal_128kbps'],['minshawy.mujawwad','المنشاوي (مجوّد)',null,'Minshawy_Mujawwad_192kbps'],['ar.abdulbasitmurattal','عبد الباسط (مرتّل)','ar.abdulbasitmurattal','Abdul_Basit_Murattal_192kbps'],['basit.mujawwad','عبد الباسط (مجوّد)',null,'Abdul_Basit_Mujawwad_128kbps'],['ar.hudhaify','الحذيفي','ar.hudhaify','Hudhaify_128kbps'],['ar.mahermuaiqly','ماهر المعيقلي','ar.mahermuaiqly','Maher_AlMuaiqly_128kbps'],['sudais','السديس',null,'Abdurrahmaan_As-Sudais_192kbps'],['shuraym','الشريم',null,'Saood_ash-Shuraym_128kbps'],['shaatree','أبو بكر الشاطري',null,'Abu_Bakr_Ash-Shaatree_128kbps'],['rifai','هاني الرفاعي',null,'Hani_Rifai_192kbps'],['wdod','عبد الودود حنيف (سورة كاملة)',null,null,'https://server8.mp3quran.net/wdod/']];
   const sel = $('mushafSurah'), pin = $('mushafPageIn'), rec = $('mushafReciter'), rep = $('mushafRepeat'), spd = $('mushafSpeed'), playBtn = $('mushafPlay'), bar = $('mushafAyahBar');
   const get = k => { try { return JSON.parse(safeStorageGet(k) || 'null'); } catch (e) { return null; } };
   const sname = n => (ALL_114_SURAHS.find(x => x[0] === n) || [0, ''])[1];
@@ -3720,7 +3720,8 @@ function applyTajweedHighlights(text) {
     return true;
   }
   const pad = n => String(n).padStart(3, '0');
-  const srcs = a => { const r = REC.find(x => x[0] === rec.value) || REC[0], o = []; if (r[3]) o.push('https://everyayah.com/data/' + r[3] + '/' + pad(a[1]) + pad(a[2]) + '.mp3'); if (r[2]) [128, 64].forEach(b => o.push('https://cdn.islamic.network/quran/audio/' + b + '/' + r[2] + '/' + a[0] + '.mp3')); return o; };
+  const srcs = a => { const r = REC.find(x => x[0] === rec.value) || REC[0], o = []; if (r[4]) return [r[4] + pad(a[1]) + '.mp3']; if (r[3]) o.push('https://everyayah.com/data/' + r[3] + '/' + pad(a[1]) + pad(a[2]) + '.mp3'); if (r[2]) [128, 64].forEach(b => o.push('https://cdn.islamic.network/quran/audio/' + b + '/' + r[2] + '/' + a[0] + '.mp3')); return o; };
+  const sm = () => { const r = REC.find(x => x[0] === rec.value); return r && r[4] ? r : null; };
   const url = a => srcs(a)[br] || '';
   const MS = 'mediaSession' in navigator ? navigator.mediaSession : null;
   function meta(i) {
@@ -3742,8 +3743,18 @@ function applyTajweedHighlights(text) {
     sh('previoustrack', () => playSurah(curSurah() - 1));
     sh('nexttrack', () => playSurah(curSurah() + 1));
   }
+  let smN = 0, smToast = 0;
+  /* قارئ بملفات سور كاملة (بدون فواصل آيات): يشغّل السورة من أولها ثم ينتقل للتي بعدها */
+  function playSm(i) {
+    const a = ayahs[i]; 
+    playing = true; pl = i; cur = i; br = 0; left = 1; smN = a[1];
+    aud.src = srcs(a)[0]; aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1; aud.play().catch(() => {});
+    playBtn.textContent = '⏸ إيقاف'; mark(); meta(i);
+    if (!smToast) { smToast = 1; showToast('هذا القارئ يشغّل السورة كاملة من أولها'); }
+  }
   function playAt(i) {
     if (i < 0 || i >= ayahs.length) return;
+    if (sm()) return playSm(i);
     playing = true; pl = i; cur = i; br = 0; left = +rep.value || 1;
     aud.src = url(ayahs[i]); aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1;
     aud.play().catch(() => {});
@@ -3753,12 +3764,14 @@ function applyTajweedHighlights(text) {
   }
   aud.addEventListener('ended', async () => {
     if (!playing) return;
+    if (sm()) { if (smN < 114) return playSurah(smN + 1); return stop(); }
     if (--left > 0) { aud.currentTime = 0; aud.play().catch(() => {}); return; }
     if (pl + 1 < ayahs.length) return playAt(pl + 1);
     if (page < MAXP && await go(page + 1, { keepAudio: true })) playAt(0); else stop();
   });
   aud.addEventListener('error', () => {
     if (!playing) return;
+    if (sm()) { stop(); showToast('تعذّر تشغيل الصوت. تأكد من الإنترنت أو جرّب قارئًا آخر'); return; }
     if (br < srcs(ayahs[pl]).length - 1) { br++; aud.src = url(ayahs[pl]); aud.play().catch(() => {}); }
     else { stop(); showToast('تعذّر تشغيل الصوت. تأكد من الإنترنت أو جرّب قارئًا آخر'); }
   });
