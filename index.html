@@ -156,6 +156,10 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 .gm-opts.pic3 .gm-opt:last-child:nth-child(odd){grid-column:1/-1}
 .gm-mem.pic4{grid-template-columns:repeat(4,1fr)}
 .gm-card.pic{font-size:2em;aspect-ratio:1/1}
+
+/* v160: أزرار تحميل الصوت المخفية فعلاً */
+#mushafDlCancel[hidden],#mushafDlClear[hidden],#mushafDlBar[hidden]{display:none!important}
+.mq-row:has(>#mushafDlCancel[hidden]):has(>#mushafDlClear[hidden]){display:none!important}
 </style>
 <style>
 

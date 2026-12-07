@@ -13,10 +13,20 @@ self.addEventListener('fetch', e => {
   // الصفحة الرئيسية: الشبكة أولًا عشان التحديثات تظهر فورًا، والكاش للعمل بدون إنترنت
   const isPage = e.request.mode === 'navigate' || h.pathname.endsWith('/') || h.pathname.endsWith('index.html');
   if (isPage) {
-    e.respondWith(fetch(e.request).then(res => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-      return res;
-    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html'))));
+    /* v160: الشبكة أولًا لكن بمهلة 1.2 ثانية — لو النت بطيء نفتح فورًا من النسخة المخزّنة ويكمل التحديث في الخلفية (كان ينتظر التنزيل كاملًا في كل فتح) */
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const netP = fetch(e.request).then(res => { if (res && res.ok) cache.put(e.request, res.clone()); return res; });
+      netP.catch(() => {});
+      const hit = (await caches.match(e.request, { ignoreSearch: true })) || (await caches.match('index.html'));
+      if (!hit) return netP;
+      try {
+        const res = await Promise.race([netP, new Promise(r => setTimeout(() => r(null), 1200))]);
+        if (res) return res;
+      } catch (err) {}
+      try { e.waitUntil(netP.catch(() => {})); } catch (err) {}
+      return hit;
+    })());
     return;
   }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {
