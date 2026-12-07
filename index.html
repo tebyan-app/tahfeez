@@ -13,6 +13,7 @@
 <meta charset="UTF-8">
 <meta name="author" content="Moamen Hasib">
 <meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
+<script src="kawaii.js"></script>
 <script>/* v105: هل هذا مستخدم جديد؟ تُحسب قبل أن يكتب التطبيق أي بيانات */
 window.__tbFresh=(function(){try{for(var i=0;i<localStorage.length;i++){if((localStorage.key(i)||'').indexOf('quran_platform_')===0)return false;}return true;}catch(e){return false;}})();
 </script>
@@ -2082,6 +2083,45 @@ body[data-th="notebook"] .toolbar button:nth-child(even),body[data-th="notebook"
 body[data-th="notebook"] .bottom-nav{border:2px dashed var(--border-strong);box-shadow:0 4px 0 rgba(0,0,0,.1),0 10px 20px rgba(120,80,40,.14)}
 body[data-th="notebook"] .bn-quick{box-shadow:0 0 0 3px var(--surface),0 0 0 4.5px var(--accent),0 5px 0 rgba(0,0,0,.18)}
 body[data-th="notebook"] .bn-item.active svg{transform:rotate(-5deg);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+
+/* ثيم كاواي بوجوه: أرنب متحرك في الهيدر (يرمش ويغمز ويفرح) + وجوه على الكروت والأزرار */
+body[data-th="kawaii"] .app-header{background:linear-gradient(180deg,var(--hdr1),var(--hdr2));border-radius:0 0 30px 30px;border-bottom:0;margin-bottom:6px;box-shadow:0 5px 0 rgba(224,86,139,.28)}
+body[data-th="kawaii"] .brand-mark{background:none;border:0;width:56px;height:52px}
+body[data-th="kawaii"] .brand-mark svg{display:none}
+body[data-th="kawaii"] .brand-mark::before{content:"";width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 52' width='56' height='52'%3E%3Cg fill='%23fff' stroke='%23f58fb4' stroke-width='1.6'%3E%3Cellipse cx='18' cy='13' rx='6.5' ry='12' transform='rotate(-14 18 13)'/%3E%3Cellipse cx='38' cy='13' rx='6.5' ry='12' transform='rotate(14 38 13)'/%3E%3Cellipse cx='28' cy='32' rx='23' ry='17.5'/%3E%3C/g%3E%3Cellipse cx='18' cy='14' rx='3' ry='8' fill='%23ffc2da' transform='rotate(-14 18 14)'/%3E%3Cellipse cx='38' cy='14' rx='3' ry='8' fill='%23ffc2da' transform='rotate(14 38 14)'/%3E%3Cellipse cx='13.5' cy='38' rx='4' ry='2.5' fill='%23ff9fbd' opacity='.85'/%3E%3Cellipse cx='42.5' cy='38' rx='4' ry='2.5' fill='%23ff9fbd' opacity='.85'/%3E%3Cellipse cx='20' cy='31' rx='2.4' ry='3.4' fill='%234a2a3a'/%3E%3Cellipse cx='36' cy='31' rx='2.4' ry='3.4' fill='%234a2a3a'/%3E%3Cpath d='M25 37q3 3 6 0' fill='none' stroke='%234a2a3a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 0 rgba(224,86,139,.35))}
+body[data-th="kawaii"][data-mascot="blink"] .brand-mark::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 52' width='56' height='52'%3E%3Cg fill='%23fff' stroke='%23f58fb4' stroke-width='1.6'%3E%3Cellipse cx='18' cy='13' rx='6.5' ry='12' transform='rotate(-14 18 13)'/%3E%3Cellipse cx='38' cy='13' rx='6.5' ry='12' transform='rotate(14 38 13)'/%3E%3Cellipse cx='28' cy='32' rx='23' ry='17.5'/%3E%3C/g%3E%3Cellipse cx='18' cy='14' rx='3' ry='8' fill='%23ffc2da' transform='rotate(-14 18 14)'/%3E%3Cellipse cx='38' cy='14' rx='3' ry='8' fill='%23ffc2da' transform='rotate(14 38 14)'/%3E%3Cellipse cx='13.5' cy='38' rx='4' ry='2.5' fill='%23ff9fbd' opacity='.85'/%3E%3Cellipse cx='42.5' cy='38' rx='4' ry='2.5' fill='%23ff9fbd' opacity='.85'/%3E%3Cpath d='M17 32q3 2.6 6 0M33 32q3 2.6 6 0' fill='none' stroke='%234a2a3a' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M25 37q3 3 6 0' fill='none' stroke='%234a2a3a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+body[data-th="kawaii"][data-mascot="wink"] .brand-mark::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 52' width='56' height='52'%3E%3Cg fill='%23fff' stroke='%23f58fb4' stroke-width='1.6'%3E%3Cellipse cx='18' cy='13' rx='6.5' ry='12' transform='rotate(-14 18 13)'/%3E%3Cellipse cx='38' cy='13' rx='6.5' ry='12' transform='rotate(14 38 13)'/%3E%3Cellipse cx='28' cy='32' rx='23' ry='17.5'/%3E%3C/g%3E%3Cellipse cx='18' cy='14' rx='3' ry='8' fill='%23ffc2da' transform='rotate(-14 18 14)'/%3E%3Cellipse cx='38' cy='14' rx='3' ry='8' fill='%23ffc2da' transform='rotate(14 38 14)'/%3E%3Cellipse cx='13.5' cy='38' rx='4' ry='2.5' fill='%23ff9fbd' opacity='.85'/%3E%3Cellipse cx='42.5' cy='38' rx='4' ry='2.5' fill='%23ff9fbd' opacity='.85'/%3E%3Cpath d='M17 32q3 2.6 6 0' fill='none' stroke='%234a2a3a' stroke-width='1.8' stroke-linecap='round'/%3E%3Cellipse cx='36' cy='31' rx='2.4' ry='3.4' fill='%234a2a3a'/%3E%3Cpath d='M25 37q3 3 6 0' fill='none' stroke='%234a2a3a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+body[data-th="kawaii"][data-mascot="happy"] .brand-mark::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 52' width='56' height='52'%3E%3Cg fill='%23fff' stroke='%23f58fb4' stroke-width='1.6'%3E%3Cellipse cx='18' cy='13' rx='6.5' ry='12' transform='rotate(-14 18 13)'/%3E%3Cellipse cx='38' cy='13' rx='6.5' ry='12' transform='rotate(14 38 13)'/%3E%3Cellipse cx='28' cy='32' rx='23' ry='17.5'/%3E%3C/g%3E%3Cellipse cx='18' cy='14' rx='3' ry='8' fill='%23ffc2da' transform='rotate(-14 18 14)'/%3E%3Cellipse cx='38' cy='14' rx='3' ry='8' fill='%23ffc2da' transform='rotate(14 38 14)'/%3E%3Cellipse cx='13.5' cy='38' rx='4' ry='2.5' fill='%23ff9fbd' opacity='.85'/%3E%3Cellipse cx='42.5' cy='38' rx='4' ry='2.5' fill='%23ff9fbd' opacity='.85'/%3E%3Cpath d='M17 33q3-5 6 0M33 33q3-5 6 0' fill='none' stroke='%234a2a3a' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M24.5 36q3.5 8 7 0z' fill='%23ff7fa8' stroke='%234a2a3a' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E");animation:kwHop .45s ease 2}
+@keyframes kwHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+body[data-th="kawaii"] .panel{position:relative;overflow:visible;margin-top:26px;padding-top:26px;border:3px solid var(--border-strong);box-shadow:none;background:var(--surface)}
+body[data-th="kawaii"] .panel::before{content:"";position:absolute;top:-21px;left:20px;width:46px;height:36px;border:3px solid var(--border-strong);border-radius:50%;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' width='40' height='30'%3E%3Cellipse cx='13' cy='13' rx='2' ry='3' fill='%234a2a3a'/%3E%3Cellipse cx='27' cy='13' rx='2' ry='3' fill='%234a2a3a'/%3E%3Cellipse cx='7' cy='19' rx='3.2' ry='2' fill='%23ff9fbd' opacity='.85'/%3E%3Cellipse cx='33' cy='19' rx='3.2' ry='2' fill='%23ff9fbd' opacity='.85'/%3E%3Cpath d='M17 19q3 3 6 0' fill='none' stroke='%234a2a3a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/78% no-repeat;pointer-events:none}
+body[data-th="kawaii"].night-mode .panel::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' width='40' height='30'%3E%3Cellipse cx='13' cy='13' rx='2' ry='3' fill='%23ffe3ee'/%3E%3Cellipse cx='27' cy='13' rx='2' ry='3' fill='%23ffe3ee'/%3E%3Cellipse cx='7' cy='19' rx='3.2' ry='2' fill='%23ff9fbd' opacity='.85'/%3E%3Cellipse cx='33' cy='19' rx='3.2' ry='2' fill='%23ff9fbd' opacity='.85'/%3E%3Cpath d='M17 19q3 3 6 0' fill='none' stroke='%23ffe3ee' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+body[data-th="kawaii"] .panel-top{border-bottom:2px dotted var(--border-strong)}
+body[data-th="kawaii"] .stat-pill{background:var(--accent-soft);border:0;color:var(--th-text)}
+body[data-th="kawaii"] .panel button:not(.icon-btn):not(.bn-item):not(.seg-tab):not(.th-chip):not(.pal-dot){border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.16)}
+body[data-th="kawaii"] .panel button:not(.icon-btn):not(.bn-item):not(.seg-tab):not(.th-chip):not(.pal-dot):active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+body[data-th="kawaii"] #hmStartAdd::before,body[data-th="kawaii"] #pxNewGroup::before,body[data-th="kawaii"] .panel-top button:not(.secondary):not(.icon-btn)::before{content:"";display:inline-block;width:24px;height:14px;margin-inline-end:7px;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14' width='24' height='14'%3E%3Cellipse cx='6' cy='5' rx='1.8' ry='2.4' fill='%23fff'/%3E%3Cellipse cx='18' cy='5' rx='1.8' ry='2.4' fill='%23fff'/%3E%3Cpath d='M9.5 9q2.5 2.6 5 0' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-th="kawaii"] .bottom-nav{border:3px solid var(--border-strong);border-radius:999px;box-shadow:0 5px 0 rgba(224,86,139,.18)}
+body[data-th="kawaii"] .bn-quick{box-shadow:0 0 0 3px var(--surface),0 0 0 4.5px var(--accent),0 4px 0 rgba(0,0,0,.16)}
+body[data-th="kawaii"] .bn-item.active::after{content:"";position:absolute;top:13px;left:calc(50% - 21px);width:7px;height:4px;border-radius:50%;background:#ff9fbd;box-shadow:35px 0 0 #ff9fbd;opacity:.9;pointer-events:none;z-index:2}
+
+/* ثيم سحاب وسماء: كل كارت سحابة، هيدر غروب بشمس، خلفية سماء متدرجة */
+body[data-th="clouds"]{background:linear-gradient(180deg,#ffd6e0 0,#ffe8d2 190px,#e6f1ff 540px,#d9ecff 100%) fixed}
+body[data-th="clouds"].night-mode{background:linear-gradient(180deg,#3a2a52 0,#243256 220px,#162244 560px,#0e1630 100%) fixed}
+body[data-th="clouds"] .app-header{background:radial-gradient(circle at 63% 30%,#fff3b0 0 13px,rgba(255,243,176,.45) 14px 22px,rgba(255,243,176,.15) 23px 32px,transparent 34px),linear-gradient(180deg,var(--hdr1),var(--hdr2));border-bottom:0;box-shadow:0 6px 18px rgba(255,150,150,.3)}
+body[data-th="clouds"] .panel{position:relative;z-index:0;overflow:visible;margin-top:46px;border:0;border-radius:34px;background:var(--surface);padding:26px 16px 16px;box-shadow:0 10px 24px rgba(120,150,200,.28)}
+body[data-th="clouds"].night-mode .panel{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body[data-th="clouds"] .panel::before,body[data-th="clouds"] .panel::after{content:"";position:absolute;background:var(--surface);border-radius:50%;z-index:-1;pointer-events:none}
+body[data-th="clouds"] .panel::before{width:70px;height:56px;top:-24px;right:34px}
+body[data-th="clouds"] .panel::after{width:92px;height:70px;top:-32px;right:80px}
+body[data-th="clouds"] .panel:nth-of-type(even)::before{right:auto;left:40px}
+body[data-th="clouds"] .panel:nth-of-type(even)::after{right:auto;left:80px;width:80px;height:62px;top:-28px}
+body[data-th="clouds"] .panel-top{border-bottom:2px dashed var(--border-strong)}
+body[data-th="clouds"] .stat-pill{background:var(--accent-soft);border:0;color:var(--th-text)}
+body[data-th="clouds"] .panel button:not(.icon-btn):not(.bn-item):not(.seg-tab):not(.th-chip):not(.pal-dot){border-radius:999px;box-shadow:0 6px 14px rgba(255,143,169,.38)}
+body[data-th="clouds"] .bottom-nav{border:0;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 8px 20px rgba(120,150,200,.32)}
+body[data-th="clouds"] .bn-quick{box-shadow:0 0 0 3px var(--surface),0 0 0 4.5px #ffd3de,0 6px 14px rgba(255,143,169,.4)}
+body[data-th="clouds"] .bn-item.active svg{background:var(--surface);box-shadow:0 0 0 3px #ffd3de,0 6px 12px rgba(255,143,169,.35)}
 
 @media print{.qa-menu,.qa-back{display:none !important}}
 </style>
@@ -5233,7 +5273,11 @@ function setStudentSubscriptionDetails(studentName, patch = {}, silentToast = fa
     nm: patch.nm !== undefined ? patch.nm : (cur.nm || ''),
     ns: patch.ns !== undefined ? patch.ns : (cur.ns || 0),
     next: patch.next !== undefined ? patch.next : (cur.next || ''),
-    ag: patch.ag !== undefined ? (patch.ag ? 1 : 0) : (cur.ag ? 1 : 0)
+    ag: patch.ag !== undefined ? (patch.ag ? 1 : 0) : (cur.ag ? 1 : 0),
+    av: patch.av !== undefined ? patch.av : (cur.av || ''),
+    co: patch.co !== undefined ? patch.co : (cur.co || ''),
+    jz: patch.jz !== undefined ? patch.jz : (cur.jz || 0),
+    gn: patch.gn !== undefined ? patch.gn : (cur.gn || '')
   };
 
   if (idx >= 0) {
@@ -5993,7 +6037,7 @@ function tbWallToInstant(dateISO, hhmm, tz) {
 }
 function getStudentProfile(name) {
   const it = readRosterStudents().find(i => studentKey(i.name) === studentKey(name)) || {};
-  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '', hw: it.hw || '', nm: it.nm || '', ns: Number(it.ns) || 0, next: it.next || '', ag: it.ag ? 1 : 0 };
+  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '', hw: it.hw || '', nm: it.nm || '', ns: Number(it.ns) || 0, next: it.next || '', ag: it.ag ? 1 : 0, av: it.av || '', co: it.co || '', gn: it.gn === 'm' ? 'm' : it.gn === 'f' ? 'f' : '', jz: Math.min(30, Math.max(0, Number(it.jz) || 0)) };
 }
 /* موعد الحصة عند الطالب: null لو مفيش بلد أو التوقيت نفسه */
 function tbStudentTime(name, hhmm, dateISO) {
@@ -6131,6 +6175,7 @@ function buildStudentLink(name) {
   if (pr.next) { const t = new Date(pr.next); if (!isNaN(t)) d.a = t.toISOString(); }
   if (bal != null) d.p = bal;
   d.s = getTodayISO();
+  try { Object.assign(d, tbkPayload(name)); } catch (e) {}
   if (pr.ag) d.ag = 1;
   try { d.g = tbGardenFor(name); } catch (e) {}
   if (safeStorageGet('tb_board') !== '0') { try { const bd = tbBoardFor(name); if (bd && bd.r.length) d.b = bd; } catch (e) {} }
@@ -7206,6 +7251,12 @@ const THEMES = {
   notebook:{name:'دفتر مذكرات',h:340,s:62,dark:false,shape:{r:'20px',rs:'14px'},
     day:{'--primary':'#b83a6e','--primary-2':'#e8618f','--accent':'#f27ca4','--accent-soft':'#ffe3ec','--gold':'#e0a02f','--gold-soft':'#fff4bf','--bg':'#fff9ee','--surface':'#fffdf8','--surface-2':'#fff5ea','--border':'#f0dcc4','--border-strong':'#e6c9a8','--text':'#3a2a2a','--muted':'#8a7468','--th-bg':'#ffe3ec','--th-text':'#a8305f','--row-alt':'#fffaf2','--btn2-bg':'#ffffff','--btn2-border':'#f0c6d4','--hdr1':'#ee6f9c','--hdr2':'#f27ca4','--hero2':'#f27ca4','--toast-bg':'#4a2234'},
     sw:['#f27ca4','#fff4bf','#fff9ee']},
+  kawaii:{name:'كاواي بوجوه',h:340,s:80,dark:false,shape:{r:'26px',rs:'18px'},
+    day:{'--primary':'#e0568b','--primary-2':'#ff8fb8','--accent':'#ff8fb8','--accent-soft':'#ffe3ee','--gold':'#ffb84d','--gold-soft':'#fff1d6','--bg':'#fff0f6','--surface':'#ffffff','--surface-2':'#fff6fa','--border':'#ffd9e8','--border-strong':'#ffc2da','--text':'#4a2a3a','--muted':'#9a7185','--th-bg':'#ffe3ee','--th-text':'#c2447a','--row-alt':'#fff8fb','--btn2-bg':'#ffffff','--btn2-border':'#ffc2da','--hdr1':'#ff9fc2','--hdr2':'#ff8fb8','--hero2':'#ff8fb8','--toast-bg':'#5a2a40'},
+    sw:['#ff8fb8','#ffffff','#fff0f6']},
+  clouds:{name:'سحاب وسماء',h:210,s:70,dark:false,shape:{r:'34px',rs:'20px'},
+    day:{'--primary':'#d9638f','--primary-2':'#ff8fa9','--accent':'#6aa9e8','--accent-soft':'#eaf3ff','--gold':'#ffb36b','--gold-soft':'#fff0de','--bg':'#e9f2ff','--surface':'#ffffff','--surface-2':'#f5f9ff','--border':'#d9e8fa','--border-strong':'#c4dbf5','--text':'#2a3550','--muted':'#6a7d9a','--th-bg':'#eaf3ff','--th-text':'#3f78b8','--row-alt':'#f7faff','--btn2-bg':'#ffffff','--btn2-border':'#cfe3fa','--hdr1':'#ff9fb5','--hdr2':'#ffc29a','--hero2':'#ffa88f','--toast-bg':'#2a3550'},
+    sw:['#ff9fb5','#ffffff','#d9ecff']},
   jasmine:{name:'ياسمين',h:152,s:40,dark:false,shape:{r:'24px',rs:'14px'},
     day:{'--primary':'#1f5a44','--primary-2':'#2f7a5c','--accent':'#3f9a74','--accent-soft':'#eaf5ee','--gold':'#d9a82f','--gold-soft':'#fbf1d2','--bg':'#fbfaf3','--surface':'#ffffff','--surface-2':'#f8f6ec','--border':'#e8e4d2','--border-strong':'#d6d0b6','--text':'#1d2b24','--muted':'#66766c','--th-bg':'#eef3e6','--th-text':'#1f5a44','--row-alt':'#faf8ee','--btn2-bg':'#eff2e4','--btn2-border':'#d9ddc5','--hdr1':'#1b4d3a','--hdr2':'#2c7556','--hero2':'#34845f','--toast-bg':'#17372b'},
     sw:['#1f5a44','#d9a82f','#fbfaf3']}
@@ -11818,7 +11869,7 @@ function sndMode() { const m = safeStorageGet(SND.modeKey); return m === 'fun' |
 function sndEff() {
   const m = sndMode(); if (m !== 'auto') return m;
   const th = document.body.getAttribute('data-th');
-  return th === 'material' || th === 'butterfly' || th === 'moonmint' || th === 'notebook' ? 'fun' : 'soft';
+  return th === 'material' || th === 'butterfly' || th === 'moonmint' || th === 'notebook' || th === 'kawaii' || th === 'clouds' ? 'fun' : 'soft';
 }
 function sndVol() { const v = parseFloat(safeStorageGet(SND.volKey)); return isFinite(v) ? Math.min(1, Math.max(0.1, v)) : 0.6; }
 function sndMaster(c) {
@@ -12241,6 +12292,118 @@ function tbSnd(kind) {
     const log = rd(LOG_KEY, []); log.push({ k: key, n: name, d: res.date || getTodayISO(), r: reason, t: Date.now() });
     safeStorageSet(LOG_KEY, JSON.stringify(log.slice(-300)));
     try { if (typeof markDirty === 'function') markDirty(); } catch (e) {}
+  };
+})();
+</script>
+<script>
+/* v161: أرنب ثيم «كاواي بوجوه» يرمش ويغمز عند اللمس ويفرح مع الإشعارات */
+(function(){try{
+  var b=document.body,busy=0,tm;
+  function on(){return b.getAttribute('data-th')==='kawaii';}
+  function set(m){if(on())b.setAttribute('data-mascot',m);else b.removeAttribute('data-mascot');}
+  function mood(m,ms){if(!on())return;busy=1;set(m);clearTimeout(tm);tm=setTimeout(function(){busy=0;set('idle');},ms);}
+  setInterval(function(){if(on()&&!busy){set('blink');setTimeout(function(){if(!busy)set('idle');},170);}},3800);
+  document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest('button,.bn-item,.seg-tab'))mood('wink',280);},true);
+  var el=document.getElementById('toast');
+  if(el&&window.MutationObserver)new MutationObserver(function(){if(el.classList.contains('show'))mood('happy',1800);}).observe(el,{attributes:true,attributeFilter:['class']});
+}catch(e){}})();
+</script>
+<script>
+/* v162: شخصيات كاواي — كتاكيت المجموعات، رتب الطلاب، بطاقتي، وتحدي الأسبوع (تظهر في ثيمي «كاواي بوجوه» و«سحاب وسماء» فقط) */
+(function () {
+  if (!window.TBK) return;
+  const T = window.TBK, gender = n => (n && getStudentProfile(n).gn) || (safeStorageGet('tbk_gender') === 'm' ? 'm' : 'f');
+  const SPEED = { slow: [3, 8, 'بطيء'], mid: [2, 5, 'متوسط'], fast: [1, 3, 'سريع'] };
+  const lookOf = n => { const p = getStudentProfile(n); return T.look(n, p.av, p.co); };
+  const fn = n => normalizeStudentName(n).split(' ')[0];
+  function rankProg(s, g) {
+    const rk = T.rankOf(s.stage), cut = [0, PX_STAGES[2].min, PX_STAGES[3].min];
+    if (rk >= 2) return { pct: 100, txt: 'وصلتِ لأعلى رتبة 🎉'.replace('وصلتِ', g === 'm' ? 'وصلت' : 'وصلتِ') };
+    return { pct: Math.min(100, Math.round((s.earned - cut[rk]) / (cut[rk + 1] - cut[rk]) * 100)), txt: 'باقي ' + Math.max(0, cut[rk + 1] - s.earned) + ' نقطة وتبقى «' + T.rankName(rk + 1, g) + '»' };
+  }
+  function groupPet(g, stu) {
+    const mem = (g.members || []).map(m => stu.get(studentKey(m))).filter(Boolean), to = getTodayISO(), from = pxAddDays(to, -2), from7 = pxAddDays(to, -6);
+    let life = 0, done = 0, abs = 0, d7 = 0, a7 = 0;
+    mem.forEach(s => s.ev.forEach(e => { if (e.p > 0) life += e.p; if (e.d >= from && e.d <= to) { if (e.t === 'session') done++; if (e.t === 'abs') abs++; } if (e.d >= from7 && e.d <= to) { if (e.t === 'session') d7++; if (e.t === 'abs') a7++; } }));
+    const sp = SPEED[g.sp] || SPEED.mid, tg = Math.max(1, Number(g.target) || 50), cuts = [0, tg * sp[0], tg * sp[1]];
+    const stage = life >= cuts[2] ? 2 : life >= cuts[1] ? 1 : 0;
+    const pct = stage === 2 ? 100 : Math.round((life - cuts[stage]) / (cuts[stage + 1] - cuts[stage]) * 100);
+    const rate = d7 + a7 ? d7 / (d7 + a7) : 1, sad = abs >= 2 && abs > done;
+    return { stage, pct, sad, abs, hearts: sad ? 1 : Math.max(2, Math.round(rate * 5)), life };
+  }
+  function petHtml(g, stu) {
+    const type = g.pet || 'chick', info = T.petInfo(type), pi = groupPet(g, stu), mood = pi.sad ? 'sad' : 'happy';
+    const nm = [info[1], info[2], info[3]][pi.stage], nxt = pi.stage < 2 ? [info[1], info[2], info[3]][pi.stage + 1] : '';
+    return '<div class="tbk-pet"><span class="tbk-bubble">' + (pi.sad ? 'لو كلكم حضرتوا هيرجع يضحك 💛' : 'شكرًا على حضوركم اليوم! ♡') + '</span><div class="tbk-pet-img">' + T.pet(type, pi.stage, mood, 130) + '</div><h4>' + escapeHTML(info[2] === 'كتكوت' && pi.stage === 2 ? 'دجاجة ' + g.name : nm + ' ' + g.name) + '</h4>' +
+      '<div class="tbk-sp"><span class="tbk-pill">المرحلة ' + (pi.stage + 1).toLocaleString('ar-EG') + ' من ٣ — ' + nm + '</span>' + T.hearts(pi.hearts, 5, 18) + '<span>' + (pi.sad ? 'زعلان: غياب ' + pi.abs.toLocaleString('ar-EG') : 'سعيد') + '</span></div>' +
+      '<div class="tbk-bar"><i style="width:' + pi.pct + '%"></i></div><div class="px-sub" style="margin-top:4px">' + (nxt ? pi.pct.toLocaleString('ar-EG') + '٪ للمرحلة التالية: ' + nxt : 'وصل لأعلى مرحلة 🎉') + '</div>' + T.petPicker(type, g.id) + '<div class="tbk-seg"><span>سرعة النمو:</span>' + Object.keys(SPEED).map(k => '<button type="button" data-gsp="' + g.id + '|' + k + '" class="' + ((g.sp || 'mid') === k ? 'on' : '') + '">' + SPEED[k][2] + '</button>').join('') + '</div></div>';
+  }
+  function challengeData(g, stu) {
+    const w = g.period === 'month' ? pxMonth() : pxWeek(0), to = getTodayISO();
+    const per = (g.members || []).map(m => { const s = stu.get(studentKey(m)); let t = 0; if (s) s.ev.forEach(e => { if (e.p > 0 && e.d >= w.s && e.d <= w.e) t += e.p; }); const l = lookOf(m); return [fn(m), t, l.av, l.co]; }).sort((a, b) => b[1] - a[1]);
+    let left; if (g.period === 'month') { const d = new Date(); left = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate(); } else left = Math.max(0, Math.round((Date.parse(w.e) - Date.parse(to)) / 86400000));
+    return { goal: g.goal || '', name: g.name, tot: per.reduce((a, x) => a + x[1], 0), tg: Math.max(1, Number(g.target) || 1), left, month: g.period === 'month', per };
+  }
+  function challengeHtml(g, stu) { return T.challenge(challengeData(g, stu)); }
+  const _g = pxGroupsView;
+  pxGroupsView = function (stu) {
+    const html = _g(stu); if (!T.on()) return html;
+    const box = document.createElement('div'); box.innerHTML = html; const gs = pxRead(PX.groups, []);
+    box.querySelectorAll('[data-gdelgrp]').forEach(b => {
+      const card = b.closest('.px-card'), g0 = gs.find(x => x.id === b.dataset.gdelgrp); if (!card || !g0) return;
+      const g = Object.assign({}, g0, { members: (g0.members || []).filter(m => stu.has(studentKey(m))) }), mini = card.querySelector('.px-mini');
+      card.innerHTML = petHtml(g, stu) + challengeHtml(g, stu) + (mini ? mini.outerHTML : '');
+    });
+    return box.innerHTML;
+  };
+  const _s = pxStudentsView;
+  pxStudentsView = function (stu) {
+    const html = _s(stu); if (!T.on()) return html;
+    const box = document.createElement('div'); box.innerHTML = html; const g = gender();
+    box.querySelectorAll('.px-stu').forEach(c => {
+      const s = stu.get(c.dataset.stu); if (!s) return; const gs = gender(s.name), rk = T.rankOf(s.stage), pr = rankProg(s, gs), l = lookOf(s.name);
+      c.classList.add('tbk-row'); c.setAttribute('style', '--c:' + l.co);
+      c.innerHTML = '<div class="tbk-av" style="width:66px;height:66px">' + T.char(l.av, 'happy', 54) + '</div><div class="tbk-rmain"><div class="tbk-rtop"><b>' + escapeHTML(s.name) + '</b><span class="tbk-pill">' + T.rankName(rk, gs) + '</span></div><div class="tbk-rstars">' + T.stars(rk + 1, 3, 17) + '<span class="px-badge info">' + s.balance + ' نقطة</span></div><div class="tbk-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + escapeHTML(pr.txt) + '</div></div>';
+    });
+    const head = '<div class="tbk-ranks">' + [0, 1, 2].map(i => '<div class="tbk-rk r' + i + '">' + T.stars(i + 1, 3, 20) + T.rankName(i, g) + '</div>').join('') + '</div><div class="tbk-gen"><button type="button" data-tbkg="f" class="' + (g === 'f' ? 'on' : '') + '">ألقاب للبنات</button><button type="button" data-tbkg="m" class="' + (g === 'm' ? 'on' : '') + '">ألقاب للأولاد</button></div>';
+    return head + box.innerHTML;
+  };
+  function cardHtml(name) {
+    const l = lookOf(name), s = pxCompute().get(studentKey(name)), rk = s ? T.rankOf(s.stage) : 0, g = gender(name);
+    return '<div class="px-card tbk-my" id="tbkCard" data-n="' + escapeHTML(name) + '" style="--c:' + l.co + '"><div class="tbk-av" style="width:104px;height:104px;margin:auto;border-color:' + l.co + '">' + T.char(l.av, 'happy', 88) + '</div><h3>' + escapeHTML(fn(name)) + '</h3><span class="tbk-pill">' + T.stars(rk + 1, 3, 14) + ' ' + T.rankName(rk, g) + '</span>' + (s ? '<div class="tbk-meta"><span>' + s.balance + ' نقطة</span><span>' + s.done + ' حصة</span></div>' : '') + '<div class="tbk-seg"><button type="button" data-tbkgs="f" class="' + (g === 'f' ? 'on' : '') + '">طالبة</button><button type="button" data-tbkgs="m" class="' + (g === 'm' ? 'on' : '') + '">طالب</button></div>' + T.picker(l.av, l.co) + '<div class="tbk-lbl">رحلة الحفظ</div>' + T.journey(getStudentProfile(name).jz, l.av, l.co, g) + '<div class="tbk-jc"><button type="button" data-tbkj="-1">− جزء</button><button type="button" data-tbkj="1">+ أنجزت جزءًا</button></div></div>';
+  }
+  const _d = pxStudentDetail;
+  pxStudentDetail = function (key) {
+    _d(key); if (!T.on()) return;
+    const s = pxCompute().get(key), b = document.querySelector('#pxModal .px-dbody'); if (!s || !b) return;
+    const old = b.querySelector('.px-center'); if (old) old.remove();
+    b.insertAdjacentHTML('afterbegin', cardHtml(s.name));
+  };
+  document.addEventListener('click', e => {
+    const t = e.target, q = x => t.closest && t.closest(x);
+    let b;
+    if ((b = q('[data-tbkav],[data-tbkco]'))) {
+      const c = q('#tbkCard'); if (!c) return; const n = c.dataset.n, patch = {};
+      if (b.dataset.tbkav) patch.av = b.dataset.tbkav; else patch.co = b.dataset.tbkco;
+      if (!getStudentProfile(n).av) patch.av = patch.av || lookOf(n).av; if (!getStudentProfile(n).co) patch.co = patch.co || lookOf(n).co;
+      setStudentSubscriptionDetails(n, patch, true); c.outerHTML = cardHtml(n); renderPoints(); showToast('تم، أرسل لها رابطًا جديدًا لتشوف شخصيتها'); return;
+    }
+    if ((b = q('[data-tbkj]'))) {
+      const c = q('#tbkCard'); if (!c) return; const n = c.dataset.n, d = Number(b.dataset.tbkj), cur = getStudentProfile(n).jz, nx = Math.min(30, Math.max(0, cur + d));
+      if (nx === cur) return; setStudentSubscriptionDetails(n, { jz: nx }, true); c.outerHTML = cardHtml(n); if (d > 0) { T.confetti(); showToast('ما شاء الله! أرسل لها رابطًا جديدًا لتشوف الخريطة'); } return;
+    }
+    if (q('[data-gclaim]')) T.confetti();
+    if ((b = q('[data-tbkgs]'))) { const c = q('#tbkCard'); if (!c) return; setStudentSubscriptionDetails(c.dataset.n, { gn: b.dataset.tbkgs }, true); c.outerHTML = cardHtml(c.dataset.n); renderPoints(); return; }
+    if ((b = q('[data-gsp]'))) { const [id, k] = b.dataset.gsp.split('|'), gs = pxRead(PX.groups, []), g = gs.find(x => x.id === id); if (g) { g.sp = k; pxWrite(PX.groups, gs); renderPoints(); } return; }
+    if ((b = q('[data-gpet]'))) { const [id, ty] = b.dataset.gpet.split('|'), gs = pxRead(PX.groups, []), g = gs.find(x => x.id === id); if (g) { g.pet = ty; pxWrite(PX.groups, gs); renderPoints(); } return; }
+    if ((b = q('[data-tbkg]'))) { safeStorageSet('tbk_gender', b.dataset.tbkg); renderPoints(); }
+  });
+  window.tbkPayload = function (name) {
+    const l = lookOf(name), s = pxCompute().get(studentKey(name)), o = { v: [l.av, l.co], gn: gender(name), j: getStudentProfile(name).jz };
+    if (s) { const pr = rankProg(s, gender(name)); o.r = s.stage; o.e = s.earned; o.rp = pr.pct; o.rt = pr.txt; }
+    const gs = pxRead(PX.groups, []), g = gs.find(x => (x.members || []).some(m => studentKey(m) === studentKey(name)));
+    if (g) { const pi = groupPet(g, pxCompute()); o.q = { t: g.pet || 'chick', s: pi.stage, h: pi.hearts, z: pi.sad ? 1 : 0, p: pi.pct, n: g.name, c: challengeData(g, pxCompute()) }; }
+    return o;
   };
 })();
 </script>

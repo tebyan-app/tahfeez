@@ -1,6 +1,6 @@
 /* تِبيان v160 — © 2026 Moamen Hasib — جميع الحقوق محفوظة. يُمنع النسخ أو إعادة التوزيع دون إذن كتابي. */
-const CACHE = 'tibyan-v161';
-const FILES = ['./', 'index.html', 'student.html', 'student.webmanifest', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+const CACHE = 'tibyan-v166';
+const FILES = ['./', 'index.html', 'student.html', 'kawaii.js', 'student.webmanifest', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/Cairo-Bold.woff', 'fonts/Cairo-ExtraBold.woff',
   'fonts/Tajawal-Regular.woff', 'fonts/Tajawal-Medium.woff', 'fonts/Tajawal-Bold.woff', 'fonts/Tajawal-ExtraBold.woff',
   'fonts/Amiri-Bold.woff'];
