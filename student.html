@@ -3528,7 +3528,7 @@ function tbkCelebrate(){
   if(msg)setTimeout(function(){if(window.TBK)TBK.confetti();showToast(msg);},700);
 }
 function renderMyCard(){
-  if(!window.TBK)return '';
+  if(!window.TBK)return '<div class="px-card px-center" id="tbkMy"><div style="font-size:64px;line-height:1.2">🐰</div><h3>'+escapeHTML(STU.name)+'</h3></div>';
   if(!window.__tbkCel){window.__tbkCel=1;tbkCelebrate();}
   const l=myLook(),rk=TBK.rankOf(STU.r||0),q=STU.q;let pet='';
   if(q){const info=TBK.petInfo(q.t),nm=[info[1],info[2],info[3]][Math.min(2,q.s|0)];
@@ -3561,7 +3561,7 @@ function renderTop(has){
     h+='<div class="px-card"><b>تسميعي القادم</b><p style="margin:6px 0 0;line-height:1.9">'+r+'</p></div>';
     if(STU.p!=null&&!isNaN(STU.p))pts='<div class="px-card px-center"><b>نقاطي</b><div class="big" style="font-size:2em">'+toArNum(STU.p)+'</div>'+(STU.u?'<div class="px-sub">آخر تحديث: '+escapeHTML(STU.u)+'</div>':'')+'</div>';
   }
-  el.innerHTML=h+(has?renderMyCard():'')+renderStar()+renderBoard()+renderNight()+pts+renderGarden()+'<div class="px-card px-center"><button type="button" id="stuMqOpen" style="width:100%">📖 المصحف والورد اليومي</button><div class="px-sub" style="margin-top:6px">اقرأ بالصفحات، واسمع القرّاء، وسجّل وردك</div></div>'+'<h3 style="margin:16px 4px 6px">الألعاب</h3>';
+  el.innerHTML=h+renderMyCard()+renderStar()+renderBoard()+renderNight()+pts+renderGarden()+'<div class="px-card px-center"><button type="button" id="stuMqOpen" style="width:100%">📖 المصحف والورد اليومي</button><div class="px-sub" style="margin-top:6px">اقرأ بالصفحات، واسمع القرّاء، وسجّل وردك</div></div>'+'<h3 style="margin:16px 4px 6px">الألعاب</h3>';
   starBind(); nightBind();
 }
 /* ===== v149: نجمة تِبيان — رفيق الطالب. رسائل مكتوبة مسبقًا بلا تكرار قبل نفاد النوع، وتنمو مع النقاط والورود ===== */
@@ -3645,7 +3645,8 @@ function nightBind() { const b = document.getElementById('nightOk'); if (!b) ret
 /* ===== v154: لوحة الشرف الأسبوعية — لقطة من المعلم وقت إنشاء الرابط ===== */
 function renderBoard() {
   const b = STU.b; if (!b || !b.r.length) return '';
-  const M = ['🥇', '🥈', '🥉'], rows = b.r.map((x, i) => '<div style="display:flex;justify-content:space-between;padding:6px 10px;border-radius:12px;margin-top:4px;' + (b.me === i + 1 ? 'background:#fdeaf0;font-weight:800' : 'background:#faf5f6') + '"><span>' + (M[i] || toArNum(i + 1)) + ' ' + escapeHTML(x[0]) + (b.me === i + 1 ? ' (أنت)' : '') + '</span><b dir="ltr">' + toArNum(x[1]) + '</b></div>').join('');
+  const M = ['🥇', '🥈', '🥉'], av = (x, i) => { if (!window.TBK) return ''; const l = b.me === i + 1 ? myLook() : TBK.look(x[0], x[2], x[3]); return '<span class="tbk-av" style="width:36px;height:36px;--c:' + l.co + ';flex:none">' + TBK.char(l.av, 'happy', 28) + '</span>'; },
+    rows = b.r.map((x, i) => '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;margin-top:4px;' + (b.me === i + 1 ? 'background:#fdeaf0;font-weight:800' : 'background:#faf5f6') + '"><span style="display:inline-flex;align-items:center;gap:8px">' + av(x, i) + '<span>' + (M[i] || toArNum(i + 1)) + ' ' + escapeHTML(x[0]) + (b.me === i + 1 ? ' (أنت)' : '') + '</span></span><b dir="ltr">' + toArNum(x[1]) + '</b></div>').join('');
   let me;
   if (b.me && b.me <= b.r.length) me = 'أنت في المركز ' + toArNum(b.me) + ' هذا الأسبوع. ما شاء الله!';
   else if (b.me) me = 'ترتيبك هذا الأسبوع: ' + toArNum(b.me) + ' من ' + toArNum(b.c) + '.' + (b.nx ? ' باقي لك ' + toArNum(b.nx[1]) + ' نقطة لتلحق بـ ' + escapeHTML(b.nx[0]) + '.' : '');

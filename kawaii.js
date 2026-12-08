@@ -162,7 +162,7 @@
   }
   function rankName(i, g) { return (RANKS[g === 'm' ? 'm' : 'f'] || RANKS.f)[Math.max(0, Math.min(2, i))]; }
   function rankOf(stage) { return stage >= 3 ? 2 : stage === 2 ? 1 : 0; }
-  function on() { var t = document.body && document.body.getAttribute('data-th'); return t === 'kawaii' || t === 'clouds'; }
+  function on() { var b = document.body; if (!b) return false; var t = b.getAttribute('data-th'); return t === 'kawaii' || t === 'clouds' || b.getAttribute('data-chars') === 'on'; }
   function picker(cur, ccur) {
     return '<div class="tbk-lbl">اختاري الشخصية</div><div class="tbk-avs">' + AV.map(function (a) { return '<button type="button" class="tbk-avb' + (a[0] === cur ? ' on' : '') + '" data-tbkav="' + a[0] + '" aria-label="' + a[1] + '">' + char(a[0], 'happy', 38) + '</button>'; }).join('') + '</div>' +
       '<div class="tbk-lbl">اختاري اللون</div><div class="tbk-cols">' + COLORS.map(function (c) { return '<button type="button" class="tbk-col' + (c === ccur ? ' on' : '') + '" data-tbkco="' + c + '" style="background:' + c + '" aria-label="لون"></button>'; }).join('') + '</div>';

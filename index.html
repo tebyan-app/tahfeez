@@ -1981,6 +1981,10 @@ body[data-th="jasmine"] .jd-row{display:block}
 .th-chip .th-nm{display:none}
 .th-sw{width:100%;max-width:46px;height:auto;aspect-ratio:1/1;border-radius:50%}
 .th-cur{font-weight:800;font-size:13px;color:var(--primary);margin:8px 4px 0;min-height:18px}
+.tbk-brow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px dashed var(--border)}
+.tbk-bn{flex:1 1 auto;min-width:0;font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbk-brow select{flex:0 0 auto;width:104px;padding:6px 4px;font-size:12.5px}
+.tbk-bsg{flex:0 0 auto;padding:6px 8px;font-size:12px}
 .tbk-cust{margin:8px 0}
 .tbk-cust>summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--primary);padding:6px 0;text-align:center}
 .tbk-jsel{display:flex;align-items:center;gap:8px;justify-content:center;margin:8px 0 2px;font-size:13px;font-weight:700}
@@ -1990,12 +1994,14 @@ body[data-th="jasmine"] .jd-row{display:block}
 .mx-btns button[aria-checked="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
 .mx-hint{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.6}
 body[data-surf="glass"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--accent) 42%,transparent),transparent 55%),
-    radial-gradient(circle at 92% 38%,color-mix(in srgb,var(--gold) 36%,transparent),transparent 50%),
+  background:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--accent) 52%,transparent),transparent 55%),
+    radial-gradient(circle at 92% 38%,color-mix(in srgb,var(--gold) 44%,transparent),transparent 50%),
     radial-gradient(circle at 28% 96%,color-mix(in srgb,var(--primary-2) 38%,transparent),transparent 55%),var(--bg)}
-body[data-surf="glass"] .panel{background:color-mix(in srgb,var(--surface) 58%,transparent);border-color:rgba(255,255,255,.35)}
+body[data-surf="glass"] .panel{background:color-mix(in srgb,var(--surface) 50%,transparent);border-color:rgba(255,255,255,.35)}
+body[data-surf="glass"][data-th="notebook"] .panel,body[data-surf="glass"][data-th="kawaii"] .panel,body[data-surf="glass"][data-th="clouds"] .panel{background:color-mix(in srgb,var(--surface) 52%,transparent)}
+body[data-surf="glass"][data-th="clouds"] .bottom-nav{background:color-mix(in srgb,var(--surface) 60%,transparent)}
 body[data-surf="glass"] .hm-card,body[data-surf="glass"] .px-card,body[data-surf="glass"] .gm-tile,body[data-surf="glass"] .stat-pill,body[data-surf="glass"] .bottom-nav{
-  background:color-mix(in srgb,var(--surface) 60%,transparent);
+  background:color-mix(in srgb,var(--surface) 52%,transparent);
   -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
   border:1px solid rgba(255,255,255,.38)}
 body.night-mode[data-surf="glass"] .panel,body.night-mode[data-surf="glass"] .hm-card,body.night-mode[data-surf="glass"] .px-card,body.night-mode[data-surf="glass"] .gm-tile,body.night-mode[data-surf="glass"] .stat-pill,body.night-mode[data-surf="glass"] .bottom-nav{
@@ -2007,6 +2013,7 @@ body[data-aur="on"]::after{content:"";position:fixed;inset:-20%;z-index:-1;point
   animation:tbAur 26s ease-in-out infinite alternate}
 @keyframes tbAur{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(5%,3%,0) scale(1.12)}100%{transform:translate3d(-4%,5%,0) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){body[data-aur="on"]::after{animation:none}}
+body[data-aur-lite="1"][data-aur="on"]::after{animation:none;will-change:auto}
 /* متوسط: عناوين البطاقات + الحالات الفارغة + الفواصل */
 body[data-th="jasmine"]:not([data-jd="light"]) .panel-top h2::before{width:21px;height:21px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%233f9a74%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E") center/contain no-repeat}
 body[data-th="jasmine"]:not([data-jd="light"]).night-mode .panel-top h2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23e9f6ee%22 stroke=%22%237fd0a4%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E")}
@@ -2226,6 +2233,10 @@ body[data-th="clouds"] .bn-item.active svg{background:var(--surface);box-shadow:
             <div class="mx-btns" role="radiogroup" aria-label="ثيم حسب وقت اليوم" style="margin-top:6px">
               <button type="button" class="secondary" data-mx="auto:off" role="radio">ثيم ثابت</button>
               <button type="button" class="secondary" data-mx="auto:on" role="radio">حسب وقت اليوم</button>
+            </div>
+            <div class="mx-btns" role="radiogroup" aria-label="شخصيات الطلاب" style="margin-top:6px">
+              <button type="button" class="secondary" data-mx="chars:auto" role="radio">شخصيات حسب الثيم</button>
+              <button type="button" class="secondary" data-mx="chars:on" role="radio">شخصيات دائمًا 🐰</button>
             </div>
             <small class="mx-hint" id="mxHint"></small>
           </details>
@@ -6184,6 +6195,14 @@ function tbB64url(obj) {
 const TB_TEACHER_WA_KEY = 'quran_platform_teacher_wa_v1';
 /* v148: حديقة الحفظ — نحسبها من صفوف «تسميع اليوم» (السورة + حالة «سمّع» + الإتقان) ونضعها في رابط الطالب */
 function tbArNorm(s) { return String(s || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
+/* v174: اقتراح عدد الأجزاء المنجزة من حديقة الحفظ (تقريبي: صفحات السور المُسمَّعة بإتقان ÷ ٢٠) */
+const TB_SURAH_START = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,603,603,603,604,604,604,604];
+function tbJuzSuggest(name) {
+  let g = []; try { g = tbGardenFor(name); } catch (e) {}
+  const S = TB_SURAH_START; let pages = 0, cnt = 0;
+  g.forEach(x => { if (x[1] < 2) return; const i = x[0] - 1; if (!S[i]) return; const nx = i + 1 < S.length ? S[i + 1] : 605; pages += Math.max(0.5, nx - S[i]); cnt++; });
+  return { juz: Math.min(30, Math.floor(pages / 20)), surahs: cnt };
+}
 function tbGardenFor(name) {
   const key = studentKey(name), AR = '\\u0621-\\u064A', map = new Map();
   const pats = ALL_114_SURAHS.map(x => {
@@ -6212,7 +6231,7 @@ function tbBoardFor(name) {
   if (!rows.length) return null;
   const fn = n => normalizeStudentName(n).split(' ')[0], cnt = {}; rows.forEach(r => { const f = fn(r.n); cnt[f] = (cnt[f] || 0) + 1; });
   const lab = r => { const f = fn(r.n); if (cnt[f] > 1) { const p = normalizeStudentName(r.n).split(' ')[1]; return f + (p ? ' ' + p[0] + '.' : ''); } return f; };
-  const idx = rows.findIndex(r => r.k === me), b = { r: rows.filter(r => r.net > 0).slice(0, 5).map(r => [lab(r), r.net]), c: rows.length };
+  const idx = rows.findIndex(r => r.k === me), b = { r: rows.filter(r => r.net > 0).slice(0, 5).map(r => { let l = null; try { const p = getStudentProfile(r.n); l = window.TBK && TBK.look(r.n, p.av, p.co); } catch (e) {} return l ? [lab(r), r.net, l.av, l.co] : [lab(r), r.net]; }), c: rows.length };
   if (idx >= 0) { b.me = idx + 1; b.mn = rows[idx].net; if (idx > 0 && rows[idx - 1].net - rows[idx].net > 0) b.nx = [lab(rows[idx - 1]), rows[idx - 1].net - rows[idx].net]; }
   return b;
 }
@@ -6350,10 +6369,11 @@ async function askAudienceOnce() {
   let tries = 0;
   const t = setInterval(() => {
     tries++;
-    if (tbAudience() || tries > 12) { clearInterval(t); return; }
+    if (tbAudience() || tries > 4) { clearInterval(t); return; }
+    if (!allStudentNames().length) { clearInterval(t); return; }
     if (document.getElementById('tbTour') || document.querySelector('.tb-upd-open')) return;
     clearInterval(t); askAudienceOnce();
-  }, 3000);
+  }, 4000);
 })();
 
 let showDonePlan = false;
@@ -8011,6 +8031,7 @@ function checkDailyWaterReminder() {
   const { n } = readWaterTodayData();
   const goal = waterCfg().goal;
   if (n >= goal) return;
+  if (window.tbQuiet && window.tbQuiet()) return;
   const hour = new Date().getHours();
   if (hour >= 16) {
     const lastRemDay = safeStorageGet(WATER_DAILY_REM_KEY);
@@ -9244,7 +9265,7 @@ function initExtras() {
   }
   setTimeout(() => {
     const st = backupState(), day = getTodayISO();
-    if (st.due && safeStorageGet('quran_platform_backup_nag_v1') !== day) {
+    if (st.due && !(window.tbQuiet && window.tbQuiet()) && safeStorageGet('quran_platform_backup_nag_v1') !== day) {
       safeStorageSet('quran_platform_backup_nag_v1', day);
       showActionPill(driveLinked() ? 'ارفع نسخة على Drive الآن' : 'احفظ نسخة احتياطية الآن', backupQuick, 15000);
     }
@@ -9398,12 +9419,15 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     };
     render();
   }
+  /* v170: أول يومين من الاستخدام بدون تنبيهات مزعجة (ماء / نسخة احتياطية) */
+  window.tbQuiet = () => { try { let t = Number(safeStorageGet('quran_platform_firstrun_v1')); if (!t) { t = window.__tbFresh ? Date.now() : 1; safeStorageSet('quran_platform_firstrun_v1', String(t)); } return Date.now() - t < 48 * 36e5; } catch (e) { return false; } };
   window.tbReplayTour = () => { if (!document.getElementById('tbTour')) show(steps, 'تمام', () => go('homeScreen')); };
   const markSeen = () => safeStorageSet(VER_KEY, TB_NEWS_ID);
   window.addEventListener('load', () => setTimeout(() => {
+    window.tbQuiet();
     if (window.__tbFresh && !safeStorageGet(TOUR_KEY)) {
-      markSeen();
-      show(steps, 'ابدأ الاستخدام', () => { safeStorageSet(TOUR_KEY, '1'); go('homeScreen'); });
+      /* v170: بدون جولة تلقائية — كارت «ابدأ من هنا» في الرئيسية فيه زر «جولة في التطبيق» لمن يريدها */
+      markSeen(); safeStorageSet(TOUR_KEY, '1');
     } else if (!window.__tbFresh && safeStorageGet(VER_KEY) !== TB_NEWS_ID) {
       /* مستخدم قديم فتح نسخة جديدة: يعرف الجديد مرة واحدة */
       markSeen();
@@ -12126,15 +12150,16 @@ function tbSnd(kind) {
 
 /* ===== v167: زجاجي + أورورا + ثيم حسب وقت اليوم ===== */
 (function () {
-  const K = { surf: 'quran_platform_mx_surf_v1', aur: 'quran_platform_mx_aur_v1', auto: 'quran_platform_mx_auto_v1' };
-  const DEF = { surf: 'flat', aur: 'off', auto: 'off' };
+  const K = { surf: 'quran_platform_mx_surf_v1', aur: 'quran_platform_mx_aur_v1', auto: 'quran_platform_mx_auto_v1', chars: 'quran_platform_mx_chars_v1' };
+  const DEF = { surf: 'flat', aur: 'off', auto: 'off', chars: 'auto' };
+  const LOW = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   const PH = {
     dawn:   { h: 258, s: 40, night: false, name: 'الفجر' },
     day:    { h: 166, s: 58, night: false, name: 'النهار' },
     sunset: { h: 22,  s: 72, night: false, name: 'الغروب' },
     night:  { h: 165, s: 60, night: true,  name: 'الليل' }
   };
-  const get = k => { const v = safeStorageGet(K[k]); return (v === 'on' || v === 'off' || v === 'glass' || v === 'flat') ? v : DEF[k]; };
+  const get = k => { const v = safeStorageGet(K[k]); return (v === 'on' || v === 'off' || v === 'glass' || v === 'flat' || v === 'auto') ? v : DEF[k]; };
   function phaseNow() {
     const now = new Date(), M = 6e4;
     try {
@@ -12165,6 +12190,9 @@ function tbSnd(kind) {
     const hint = document.getElementById('mxHint');
     if (hint) paintHint();
   }
+  /* تبديل الوضع الليلي يدويًا أثناء «حسب الوقت» يوقف التلقائي حتى لا يتعارض معه */
+  const tg = document.getElementById('btnToggleTheme');
+  if (tg) tg.addEventListener('click', () => { if (get('auto') === 'on') { safeStorageSet(K.auto, 'off'); document.body.removeAttribute('data-phase'); paint(); } }, true);
   const baseSetPalette = window.setPalette;
   window.setPalette = function (pal, notify) {
     if (get('auto') === 'on') { safeStorageSet(K.auto, 'off'); document.body.removeAttribute('data-phase'); paint(); }
@@ -12176,13 +12204,15 @@ function tbSnd(kind) {
     const h = document.getElementById('mxHint'); if (!h) return;
     const bits = [];
     if (get('auto') === 'on') bits.push('الوقت الحالي: ' + PH[phaseNow()].name + ' — الألوان تتغير تلقائيًا مع الفجر والنهار والغروب والليل حسب مواعيد صلاتك.');
-    if (get('aur') === 'on') bits.push('الأورورا تظهر أوضح مع النمط الزجاجي، وتقف لو الجهاز مفعّل تقليل الحركة.');
+    if (get('aur') === 'on') bits.push(LOW ? 'جهازك محدود الإمكانيات، فالأورورا تظهر ثابتة بدون حركة للحفاظ على السرعة والبطارية.' : 'الأورورا تظهر أوضح مع النمط الزجاجي، وتقف لو الجهاز مفعّل تقليل الحركة.');
     h.textContent = bits.join(' ');
   }
   function paint() {
     const b = document.body;
     b.setAttribute('data-surf', get('surf'));
     b.setAttribute('data-aur', get('aur'));
+    b.setAttribute('data-chars', get('chars') === 'on' ? 'on' : 'auto');
+    b.setAttribute('data-aur-lite', LOW ? '1' : '0');
     document.querySelectorAll('#mxRow [data-mx]').forEach(btn => {
       const [k, v] = btn.dataset.mx.split(':');
       btn.setAttribute('aria-checked', get(k) === v ? 'true' : 'false');
@@ -12192,6 +12222,7 @@ function tbSnd(kind) {
   function setOpt(k, v) {
     const was = get(k);
     safeStorageSet(K[k], v); paint();
+    if (k === 'chars') { try { refreshAllViews(); } catch (e) {} }
     if (k === 'auto' && was !== v) {
       if (v === 'on') applyPhase();
       else {
@@ -12205,6 +12236,11 @@ function tbSnd(kind) {
   if (get('auto') === 'on') applyPhase();
   setInterval(applyPhase, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) applyPhase(); });
+  /* v171: سؤال «فئة الطلاب» يظهر مباشرة بعد إضافة أول طالب بدل ظهوره في وقت عشوائي */
+  const addBtn = document.getElementById('btnAddRosterStudent');
+  if (addBtn) addBtn.addEventListener('click', () => setTimeout(() => {
+    try { if (!tbAudience() && allStudentNames().length && !document.querySelector('.modal-card')) askAudienceOnce(); } catch (e) {}
+  }, 500));
 })();
 </script>
 <script>
@@ -12474,6 +12510,26 @@ function tbSnd(kind) {
     });
     return box.innerHTML;
   };
+  const _l = pxLeadersView;
+  pxLeadersView = function (stu) {
+    const html = _l(stu); if (!T.on()) return html;
+    const box = document.createElement('div'); box.innerHTML = html; const all = [...stu.values()];
+    const av = (nm, sz) => { const l = lookOf(nm); return '<div class="tbk-av" style="width:' + sz + 'px;height:' + sz + 'px;--c:' + l.co + ';flex:none">' + T.char(l.av, 'happy', sz - 12) + '</div>'; };
+    box.querySelectorAll('.px-card > .px-row').forEach(row => {
+      const b = row.querySelector('.px-row-main > b'), rk = row.querySelector('.px-rank'); if (!b || !rk) return;
+      const s0 = all.find(x => x.name === b.textContent); if (!s0) return;
+      rk.insertAdjacentHTML('afterend', av(s0.name, 52));
+      const pill = '<span class="tbk-pill" style="margin-inline-start:6px">' + T.rankName(T.rankOf(s0.stage), gender(s0.name)) + '</span>';
+      b.insertAdjacentHTML('afterend', pill);
+    });
+    box.querySelectorAll('.px-card > .px-row > span:first-child').forEach(sp => {
+      if (sp.classList.contains('px-rank')) return;
+      const m = sp.textContent.match(/^(\d+)\.\s*(.+)$/); if (!m) return;
+      const s0 = all.find(x => x.name === m[2]); if (!s0) return;
+      sp.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px">' + av(s0.name, 44) + '<span>' + m[1] + '. ' + escapeHTML(s0.name) + '</span></span>';
+    });
+    return box.innerHTML;
+  };
   const _s = pxStudentsView;
   pxStudentsView = function (stu) {
     const html = _s(stu); if (!T.on()) return html;
@@ -12486,6 +12542,39 @@ function tbSnd(kind) {
     const head = '<div class="tbk-ranks">' + [0, 1, 2].map(i => '<div class="tbk-rk r' + i + '">' + T.stars(i + 1, 3, 20) + T.rankName(i, g) + '</div>').join('') + '</div><div class="tbk-gen"><button type="button" data-tbkg="f" class="' + (g === 'f' ? 'on' : '') + '">ألقاب للبنات</button><button type="button" data-tbkg="m" class="' + (g === 'm' ? 'on' : '') + '">ألقاب للأولاد</button></div>';
     return head + box.innerHTML;
   };
+  const _s2 = pxStudentsView;
+  pxStudentsView = function (stu) {
+    const h = _s2(stu); if (!stu.size) return h;
+    return '<div class="px-bar-top"><button type="button" id="tbBulkOpen" class="secondary" style="width:100%">🗺️ ضبط رحلة الحفظ للكل</button></div>' + h;
+  };
+  function juzOpts(cur) { return Array.from({ length: 31 }, (_, i) => '<option value="' + i + '"' + (i === cur ? ' selected' : '') + '>' + (i === 0 ? 'لم يبدأ' : i === 1 ? 'جزء واحد' : i === 2 ? 'جزءان' : i <= 10 ? toArNum(i) + ' أجزاء' : toArNum(i) + ' جزءًا') + '</option>').join(''); }
+  function openBulk() {
+    const list = [...pxCompute().values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+    if (!list.length) { showToast('لا يوجد طلاب بعد'); return; }
+    const rows = list.map(s => {
+      const cur = getStudentProfile(s.name).jz || 0, sg = tbJuzSuggest(s.name);
+      return '<div class="tbk-brow" data-n="' + escapeHTML(s.name) + '" data-cur="' + cur + '" data-sg="' + sg.juz + '"><span class="tbk-bn">' + escapeHTML(s.name) + '</span><select aria-label="الجزء المنجز لـ ' + escapeHTML(s.name) + '">' + juzOpts(cur) + '</select>' +
+        '<button type="button" class="secondary tbk-bsg" ' + (sg.juz > 0 ? '' : 'disabled ') + 'title="من حديقة الحفظ: ' + sg.surahs + ' سورة">' + (sg.juz > 0 ? 'اقتراح: ' + toArNum(sg.juz) : 'لا اقتراح') + '</button></div>';
+    }).join('');
+    const ov = pxDialog('ضبط رحلة الحفظ للكل',
+      '<p class="px-sub" style="margin:0 0 8px;line-height:1.8">اختر عدد الأجزاء التي أنجزها كل طالب فتقف خريطته عند المحطة التالية. زر «اقتراح» تقديري من السور المسمَّعة بإتقان في التطبيق، فراجعه قبل الحفظ.</p>' +
+      '<button type="button" class="secondary" id="tbBulkFill" style="width:100%;margin-bottom:8px">املأ الاقتراح لمن لم يبدأ فقط</button>' +
+      '<div class="tbk-bwrap" style="max-height:52vh;overflow:auto">' + rows + '</div>',
+      o => {
+        let n = 0;
+        o.querySelectorAll('.tbk-brow').forEach(r => {
+          const v = Number(r.querySelector('select').value), cur = Number(r.dataset.cur);
+          if (v !== cur) { setStudentSubscriptionDetails(r.dataset.n, { jz: v }, true); n++; }
+        });
+        showToast(n ? 'تم ضبط الرحلة لـ ' + toArNum(n) + ' طالب. أرسل لهم روابط جديدة ليروا الخريطة' : 'لم يتغير شيء');
+        try { renderPoints(); } catch (e) {}
+      }, 'حفظ');
+    ov.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('.tbk-bsg'); if (b && !b.disabled) { const r = b.closest('.tbk-brow'); r.querySelector('select').value = r.dataset.sg; return; }
+      if (e.target.closest && e.target.closest('#tbBulkFill')) ov.querySelectorAll('.tbk-brow').forEach(r => { const sel = r.querySelector('select'); if (Number(sel.value) === 0 && Number(r.dataset.sg) > 0) sel.value = r.dataset.sg; });
+    });
+  }
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#tbBulkOpen')) openBulk(); });
   function cardHtml(name, keepOpen) {
     const l = lookOf(name), s = pxCompute().get(studentKey(name)), rk = s ? T.rankOf(s.stage) : 0, g = gender(name);
     return '<div class="px-card tbk-my" id="tbkCard" data-n="' + escapeHTML(name) + '" style="--c:' + l.co + '"><div class="tbk-av" style="width:104px;height:104px;margin:auto;border-color:' + l.co + '">' + T.char(l.av, 'happy', 88) + '</div><h3>' + escapeHTML(fn(name)) + '</h3><span class="tbk-pill">' + T.stars(rk + 1, 3, 14) + ' ' + T.rankName(rk, g) + '</span>' + (s ? '<div class="tbk-meta"><span>' + s.balance + ' نقطة</span><span>' + s.done + ' حصة</span></div>' : '') + '<details class="tbk-cust"' + (keepOpen ? ' open' : '') + '><summary>تخصيص الشخصية</summary><div class="tbk-seg"><button type="button" data-tbkgs="f" class="' + (g === 'f' ? 'on' : '') + '">طالبة</button><button type="button" data-tbkgs="m" class="' + (g === 'm' ? 'on' : '') + '">طالب</button></div>' + T.picker(l.av, l.co) + '</details><div class="tbk-lbl">رحلة الحفظ</div>' + T.journey(getStudentProfile(name).jz, l.av, l.co, g) + '<div class="tbk-jc"><button type="button" data-tbkj="-1">− جزء</button><button type="button" data-tbkj="1">+ أنجزت جزءًا</button></div><label class="tbk-jsel">الجزء المنجز: <select data-tbkjs aria-label="عدد الأجزاء المنجزة">' + Array.from({ length: 31 }, (_, i) => '<option value="' + i + '"' + (i === getStudentProfile(name).jz ? ' selected' : '') + '>' + (i === 0 ? 'لم يبدأ بعد' : i === 1 ? 'جزء واحد' : i === 2 ? 'جزءان' : i <= 10 ? toArNum(i) + ' أجزاء' : toArNum(i) + ' جزءًا') + '</option>').join('') + '</select></label></div>';
