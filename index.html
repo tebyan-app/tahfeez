@@ -2163,6 +2163,68 @@ body[data-th="clouds"] .bn-item.active svg{background:var(--surface);box-shadow:
 
 @media print{.qa-menu,.qa-back{display:none !important}}
 </style>
+<style id="mgx-style">
+/* ===== MGX: ثيم «ليل زجاجي» + بطاقة الهجري + حركات الأيقونات ===== */
+body[data-th="midnightglass"]{background:radial-gradient(900px 520px at 85% -8%,rgba(47,195,168,.20),transparent 60%),radial-gradient(700px 480px at -5% 105%,rgba(230,201,135,.12),transparent 60%),linear-gradient(165deg,#071626,#0a2236 55%,#08202c) fixed!important;background-image:none,none,linear-gradient(165deg,#071626,#0a2236 55%,#08202c)!important}
+body[data-th="midnightglass"] .panel,body[data-th="midnightglass"] .hm-card,body[data-th="midnightglass"] .px-card,body[data-th="midnightglass"] .gm-tile,body[data-th="midnightglass"] .stat-pill,body[data-th="midnightglass"] .backup-card,body[data-th="midnightglass"] .modal-card{background-color:rgba(18,46,70,.52)!important;background-image:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(160,215,240,.18)!important;box-shadow:0 18px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10)}
+body[data-th="midnightglass"] .app-header{background:linear-gradient(135deg,rgba(6,20,36,.72),rgba(14,51,80,.62))!important;background-image:none!important;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(160,215,240,.16)}
+body[data-th="midnightglass"] .app-header::after{display:none}
+body[data-th="midnightglass"] .bottom-nav{background:rgba(12,34,54,.58)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(160,215,240,.22)!important;border-radius:30px!important;box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+body[data-th="midnightglass"] .bottom-nav::before,body[data-th="midnightglass"] .bottom-nav::after{display:none}
+body[data-th="midnightglass"] .bn-item.active{color:#9be8d9}
+body[data-th="midnightglass"] .bn-item.active::before{content:"";position:absolute;inset:2px 6px;border-radius:20px;background:rgba(47,195,168,.18);box-shadow:inset 0 0 0 1px rgba(155,232,217,.25),0 0 18px rgba(47,195,168,.25);z-index:0;background-image:none}
+body[data-th="midnightglass"] .bn-item svg,body[data-th="midnightglass"] .bn-item span{position:relative;z-index:1}
+body[data-th="midnightglass"] .bn-quick{background:linear-gradient(145deg,#2fc3a8,#17806f)!important;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 8px 22px rgba(47,195,168,.4)!important}
+/* بطاقة التاريخ الهجري */
+.hj-card{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius,28px);padding:18px 20px 16px;margin:0 0 14px;color:#eaf6fb;background:linear-gradient(145deg,#0c2b46,#0a1d30 58%,#0b3a46);border:1px solid rgba(120,200,225,.25);box-shadow:0 14px 34px rgba(4,20,34,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.hj-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(260px circle at var(--mx,30%) var(--my,20%),rgba(160,230,230,.16),transparent 60%);opacity:0;transition:opacity .3s}
+.hj-card:hover::after{opacity:1}
+.hj-ring{position:absolute;z-index:-1;border-radius:50%;border:1px solid rgba(160,215,235,.14);pointer-events:none}
+.hj-ring.a{width:150px;height:150px;top:-50px;left:-40px}.hj-ring.b{width:96px;height:96px;top:-22px;left:-12px}.hj-ring.c{width:120px;height:120px;bottom:-60px;right:-36px}
+.hj-top{display:flex;align-items:center;gap:16px}
+.hj-moon{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(130,205,195,.55),rgba(30,95,105,.3) 62%,rgba(30,95,105,0) 74%);box-shadow:0 0 28px rgba(80,190,180,.25)}
+.hj-moon svg{width:46px;height:46px;filter:drop-shadow(0 0 6px rgba(190,240,235,.55));animation:hjBreath 5s ease-in-out infinite}
+@keyframes hjBreath{50%{transform:scale(1.07);filter:drop-shadow(0 0 11px rgba(190,240,235,.8))}}
+.hj-txt small{display:block;font-size:12px;opacity:.7;letter-spacing:.3px}
+.hj-txt strong{display:block;font-size:clamp(24px,7.2vw,32px);white-space:nowrap;line-height:1.25;font-weight:800;color:#fff}
+.hj-txt span{display:block;font-size:14px;opacity:.75}
+.hj-line{display:block;height:1px;margin:14px 0 12px;background:linear-gradient(90deg,transparent,rgba(160,225,230,.5),transparent)}
+.hj-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hj-foot small{display:block;font-size:12px;opacity:.7}.hj-foot b{font-size:16px;font-weight:700;white-space:nowrap}
+.hj-actions{display:flex;gap:8px}
+.hj-actions button{font:inherit;font-size:13px;color:#d8f3ef;background:rgba(255,255,255,.08);border:1px solid rgba(160,225,230,.28);border-radius:14px;padding:7px 11px;cursor:pointer;min-height:36px;white-space:nowrap;transition:transform .18s,background .18s}
+.hj-actions button:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.hj-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hj-badges:empty{display:none}
+.hj-badges i{font-style:normal;font-size:12.5px;padding:5px 11px;border-radius:999px;color:#f3e2b3;background:rgba(230,201,135,.13);border:1px solid rgba(230,201,135,.35)}
+.hj-badges i.g{color:#a8efe1;background:rgba(47,195,168,.14);border-color:rgba(47,195,168,.4)}
+/* حركات الأيقونات والماوس (للأجهزة اللي فيها ماوس فقط) */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .bn-item,.icon-btn,.bn-quick{transition:transform .22s cubic-bezier(.2,.9,.3,1.3),background-color .2s,box-shadow .2s}
+ .bn-item svg *,.icon-btn svg *{transform-box:fill-box;transform-origin:center}
+ .icon-btn:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 8px 18px rgba(0,0,0,.25);background-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 65%)}
+ .bn-item:hover{transform:translateY(calc((var(--dock,1) - 1) * -20px - 3px)) scale(var(--dock,1.08))}
+ .bn-quick:hover{transform:translateY(-4px) scale(1.1) rotate(90deg);box-shadow:0 10px 24px rgba(47,195,168,.5)}
+ .bottom-nav.dock .bn-item:not(:hover){transform:translateY(calc((var(--dock,1) - 1) * -20px)) scale(var(--dock,1))}
+ .bn-item[data-go="homeScreen"]:hover svg{animation:mgHop .55s ease}
+ .bn-item[data-go="appointments"]:hover svg rect{animation:mgWob .6s ease}
+ .bn-item[data-go="appointments"]:hover svg path{animation:mgDrop .6s ease}
+ .bn-item[data-go="recitationPlan"]:hover svg path:last-child{animation:mgPage .7s ease}
+ .bn-item[data-go="studentsOverview"]:hover svg circle:first-child{animation:mgPop .5s ease}
+ .bn-item[data-go="studentsOverview"]:hover svg circle:nth-of-type(2){animation:mgPop .5s .12s ease}
+ #btnToggleTheme:hover .i-moon{animation:mgTilt .7s ease}
+ #btnToggleTheme:hover .i-sun{animation:mgSpin 1.2s linear}
+ #btnPalette:hover svg{animation:mgTilt .7s ease}
+ body[data-th="midnightglass"] .panel:hover,body[data-th="midnightglass"] .hm-card:hover{transform:translateY(-2px);background-image:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(160,230,235,.13),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%)!important}
+}
+@keyframes mgHop{30%{transform:translateY(-5px) scaleY(1.1)}55%{transform:translateY(0) scaleY(.9)}75%{transform:translateY(-2px)}}
+@keyframes mgWob{30%{transform:rotate(-7deg)}60%{transform:rotate(5deg)}}
+@keyframes mgDrop{30%{transform:translateY(-2px)}60%{transform:translateY(1px)}}
+@keyframes mgPage{40%{transform:skewY(-9deg) scaleX(.85)}}
+@keyframes mgPop{40%{transform:scale(1.35)}}
+@keyframes mgTilt{30%{transform:rotate(-22deg)}65%{transform:rotate(12deg)}}
+@keyframes mgSpin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
 
@@ -2291,6 +2353,15 @@ body[data-th="clouds"] .bn-item.active svg{background:var(--surface);box-shadow:
 
   <!-- v82: الرئيسية (موجز اليوم) -->
   <section id="homeScreen" class="panel active" role="tabpanel">
+  <section class="hj-card" id="hjCard" aria-label="التاريخ الهجري">
+    <i class="hj-ring a"></i><i class="hj-ring b"></i><i class="hj-ring c"></i>
+    <div class="hj-top"><div class="hj-moon" id="hjMoon" aria-hidden="true"></div>
+      <div class="hj-txt"><small>التاريخ الهجري</small><strong id="hjDate">—</strong><span id="hjYear"></span></div></div>
+    <i class="hj-line"></i>
+    <div class="hj-foot"><div><small>التاريخ الميلادي</small><b id="hjGreg"></b></div>
+      <div class="hj-actions"><button type="button" id="hjShare">مشاركة</button><button type="button" id="hjAdj" title="تعديل التاريخ الهجري بفارق يوم (حسب رؤية الهلال)">تعديل اليوم</button></div></div>
+    <div class="hj-badges" id="hjBadges"></div>
+  </section>
     <div class="hm-card hm-start" id="hmStart" hidden>
       <div class="hm-card-head"><span class="hm-card-title"><span>ابدأ من هنا</span></span></div>
       <p class="hm-start-txt">لم تضف أي طالب بعد. أضف أول طالب ثم سجّل تسميع اليوم.</p>
@@ -7286,6 +7357,9 @@ const THEMES = {
   islamic:{name:'إسلامي دافئ',h:168,s:62,dark:false,shape:{r:'22px',rs:'12px'},
     day:{'--primary':'#0f4a43','--primary-2':'#12695e','--accent':'#1a9a85','--accent-soft':'#eaf6f2','--gold':'#b98a3e','--gold-soft':'#f6efdd','--bg':'#f6f1e4','--surface':'#fffdf8','--surface-2':'#faf6ea','--border':'#e6dcc3','--border-strong':'#d3c6a4','--text':'#1c2a26','--muted':'#6a7a73','--th-bg':'#efe7d0','--th-text':'#0f4a43','--row-alt':'#fbf8ee','--btn2-bg':'#f1ead6','--btn2-border':'#ddd2b4','--hdr1':'#0d3b35','--hdr2':'#145348','--hero2':'#16665a','--toast-bg':'#10302b'},
     sw:['#0d3b35','#b98a3e','#f6f1e4']},
+  midnightglass:{name:'ليل زجاجي',h:200,s:60,dark:true,shape:{r:'28px',rs:'18px'},
+    night:{'--primary':'#7fe0cf','--primary-2':'#17806f','--accent':'#2fc3a8','--accent-soft':'rgba(47,195,168,.14)','--gold':'#e6c987','--gold-soft':'rgba(230,201,135,.12)','--bg':'#071626','--surface':'#0d2438','--surface-2':'#10293f','--border':'#1d3d57','--border-strong':'#2a5878','--text':'#e8f1f7','--muted':'#8fa9ba','--th-bg':'#12304a','--th-text':'#9be8d9','--row-alt':'#0f2a40','--btn2-bg':'#123049','--btn2-border':'#24506f','--hdr1':'#061424','--hdr2':'#0e3350','--hero2':'#14506a','--toast-bg':'#12384f'},
+    sw:['#071626','#2fc3a8','#e6c987']},
   emeraldnight:{name:'زمردي ليلي',h:165,s:60,dark:true,shape:{r:'20px',rs:'12px'},
     night:{'--primary':'#e6c987','--primary-2':'#12695e','--accent':'#2bb59b','--accent-soft':'rgba(43,181,155,.14)','--gold':'#e6c987','--gold-soft':'rgba(230,201,135,.13)','--bg':'#06211c','--surface':'#0d322b','--surface-2':'#113b33','--border':'#1b4a40','--border-strong':'#285e52','--text':'#f1ead6','--muted':'#9cb8ae','--th-bg':'#134037','--th-text':'#e6c987','--row-alt':'#0f372f','--btn2-bg':'#154239','--btn2-border':'#256053','--hdr1':'#041a16','--hdr2':'#0d3b33','--hero2':'#14524a','--toast-bg':'#12453c'},
     sw:['#06211c','#e6c987','#0d322b']},
@@ -12620,6 +12694,96 @@ function tbSnd(kind) {
     if (g) { const pi = groupPet(g, pxCompute()); o.q = { t: g.pet || 'chick', s: pi.stage, h: pi.hearts, z: pi.sad ? 1 : 0, p: pi.pct, n: g.name, c: challengeData(g, pxCompute()) }; }
     return o;
   };
+})();
+</script>
+<script id="mgx-js">
+/* MGX: بطاقة الهجري + مشاركة + تتبع الماوس + دوك */
+(function(){
+  var MONTHS=['محرّم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+  var K='tb_hj_off', off=0; try{off=parseInt(localStorage.getItem(K)||'0',10)||0}catch(e){}
+  function hij(d){
+    var p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d), o={};
+    p.forEach(function(x){o[x.type]=parseInt(x.value,10)}); return {d:o.day,m:o.month,y:o.year};
+  }
+  function moonPath(day){
+    var t=((day-1)%29.53)/29.53, wax=t<.5, u=wax?t:1-t, c=Math.cos(2*Math.PI*u), rx=Math.max(0.01,22*Math.abs(c));
+    var sw=c>=0?1:0, flip=wax?'':' transform="translate(48 0) scale(-1 1)"';
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="rgba(255,255,255,.08)"/><path'+flip+' fill="#d9f3ee" d="M24 2A22 22 0 0 0 24 46A'+rx.toFixed(2)+' 22 0 0 '+sw+' 24 2Z"/></svg>';
+  }
+  function badges(h,h2,dow){
+    var b=[],m=h.m,d=h.d;
+    if(h2.d===1) b.push(['الليلة أول ليلة من '+MONTHS[h2.m-1]+' بعد المغرب','g']);
+    if(d===1) b.push(['أول أيام '+MONTHS[m-1],'g']);
+    if([1,7,11,0].indexOf(m-1)>-1&&false){}
+    if(m===7||m===11||m===12||m===1) b.push(['من الأشهر الحُرُم','']);
+    if(d>=13&&d<=15&&m!==12) b.push(['الأيام البيض — صيامها مستحب','']);
+    if(dow===1||dow===4) b.push(['اليوم '+(dow===1?'الاثنين':'الخميس')+' — يُستحب صيامه','']);
+    if(dow===4) b.push(['ليلة الجمعة — أكثروا من الصلاة على النبي ﷺ','g']);
+    if(dow===5) b.push(['يوم الجمعة — سورة الكهف وساعة الإجابة','g']);
+    if(m===9) b.push(['رمضان — اليوم '+AR(d),'g']);
+    if(m===1&&(d===9||d===10)) b.push(['عاشوراء — صيام مستحب','']);
+    if(m===12&&d<=9) b.push(['العشر الأوائل من ذي الحجة'+(d===9?' — يوم عرفة':''),'g']);
+    if(m===8&&d===15) b.push(['ليلة النصف من شعبان','']);
+    return b.slice(0,4);
+  }
+  var cur=null;
+  function render(){
+    var el=document.getElementById('hjCard'); if(!el) return;
+    var now=new Date(); now.setDate(now.getDate()+off);
+    var tm=new Date(now); tm.setDate(tm.getDate()+1);
+    var h=hij(now),h2=hij(tm);
+    cur={h:h,g:now};
+    var g=now.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+    document.getElementById('hjMoon').innerHTML=moonPath(h.d);
+    document.getElementById('hjDate').textContent=AR(h.d)+' '+MONTHS[h.m-1];
+    document.getElementById('hjYear').textContent=AR(h.y)+' هـ';
+    document.getElementById('hjGreg').textContent=g;
+    var bd=document.getElementById('hjBadges'); bd.innerHTML='';
+    badges(h,h2,now.getDay()).forEach(function(x){var i=document.createElement('i');i.textContent=x[0];if(x[1])i.className=x[1];bd.appendChild(i)});
+    var a=document.getElementById('hjAdj'); a.textContent=off? (off>0?'زيادة يوم':'نقص يوم'):'تعديل اليوم';
+  }
+  function share(){
+    if(!cur) return;
+    var W=1080,H=1350,c=document.createElement('canvas'); c.width=W;c.height=H; var x=c.getContext('2d');
+    var ff=getComputedStyle(document.body).fontFamily||'sans-serif';
+    var gr=x.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#0c2b46');gr.addColorStop(.6,'#0a1d30');gr.addColorStop(1,'#0b3a46'); x.fillStyle=gr;x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(160,215,235,.14)';x.lineWidth=2;[[120,60,260],[120,60,380],[W-100,H-60,300]].forEach(function(r){x.beginPath();x.arc(r[0],r[1],r[2],0,7);x.stroke()});
+    var g2=x.createRadialGradient(W/2,430,20,W/2,430,230);g2.addColorStop(0,'rgba(130,205,195,.6)');g2.addColorStop(1,'rgba(30,95,105,0)');x.fillStyle=g2;x.beginPath();x.arc(W/2,430,230,0,7);x.fill();
+    var t=((cur.h.d-1)%29.53)/29.53,wax=t<.5,u=wax?t:1-t,cs=Math.cos(2*Math.PI*u),rx=Math.max(.5,120*Math.abs(cs));
+    x.save();x.translate(W/2,430);if(!wax)x.scale(-1,1);x.fillStyle='rgba(255,255,255,.1)';x.beginPath();x.arc(0,0,120,0,7);x.fill();
+    x.fillStyle='#d9f3ee';x.shadowColor='rgba(190,240,235,.8)';x.shadowBlur=30;x.beginPath();x.moveTo(0,-120);x.arc(0,0,120,-Math.PI/2,Math.PI/2,true);x.ellipse(0,0,rx,120,0,Math.PI/2,-Math.PI/2,cs<0);x.closePath();x.fill();x.restore();
+    x.direction='rtl';x.textAlign='center';x.shadowBlur=0;
+    x.fillStyle='rgba(234,246,251,.7)';x.font='500 40px '+ff;x.fillText('التاريخ الهجري',W/2,700);
+    x.fillStyle='#fff';x.font='800 120px '+ff;x.fillText(AR(cur.h.d)+' '+MONTHS[cur.h.m-1],W/2,840);
+    x.fillStyle='rgba(234,246,251,.75)';x.font='500 52px '+ff;x.fillText(AR(cur.h.y)+' هـ',W/2,920);
+    var l=x.createLinearGradient(160,0,W-160,0);l.addColorStop(0,'transparent');l.addColorStop(.5,'rgba(160,225,230,.6)');l.addColorStop(1,'transparent');x.fillStyle=l;x.fillRect(160,990,W-320,2);
+    x.fillStyle='rgba(234,246,251,.7)';x.font='500 36px '+ff;x.fillText('التاريخ الميلادي',W/2,1070);
+    x.fillStyle='#fff';x.font='700 56px '+ff;x.fillText(document.getElementById('hjGreg').textContent,W/2,1140);
+    x.fillStyle='rgba(230,201,135,.85)';x.font='600 36px '+ff;x.fillText('تِبيان',W/2,1270);
+    c.toBlob(function(b){
+      var f=new File([b],'hijri-date.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(function(){});
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hijri-date.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+    });
+  }
+  function init(){
+    render();
+    var a=document.getElementById('hjAdj'),s=document.getElementById('hjShare');
+    if(a) a.addEventListener('click',function(){off=off===0?-1:off===-1?1:0;try{localStorage.setItem(K,String(off))}catch(e){}render()});
+    if(s) s.addEventListener('click',share);
+    setInterval(render,60000);
+    document.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse') return;
+      var t=e.target.closest&&e.target.closest('.panel,.hm-card,.hj-card,.icon-btn,.bn-item');
+      if(t){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}
+      var nav=document.getElementById('bottomNav');
+      if(nav&&nav.contains(e.target)){nav.classList.add('dock');nav.querySelectorAll('.bn-item,.bn-quick').forEach(function(it){var r=it.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));it.style.setProperty('--dock',(1+.32*Math.exp(-Math.pow(d/70,2))).toFixed(3))})}
+    },{passive:true});
+    var nv=document.getElementById('bottomNav');
+    if(nv) nv.addEventListener('pointerleave',function(){nv.classList.remove('dock');nv.querySelectorAll('.bn-item,.bn-quick').forEach(function(it){it.style.removeProperty('--dock')})});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
 </body>
