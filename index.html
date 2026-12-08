@@ -2176,28 +2176,28 @@ body[data-th="midnightglass"] .bn-item.active::before{content:"";position:absolu
 body[data-th="midnightglass"] .bn-item svg,body[data-th="midnightglass"] .bn-item span{position:relative;z-index:1}
 body[data-th="midnightglass"] .bn-quick{background:linear-gradient(145deg,#2fc3a8,#17806f)!important;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 8px 22px rgba(47,195,168,.4)!important}
 /* بطاقة التاريخ الهجري */
-.hj-card{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius,28px);padding:18px 20px 16px;margin:0 0 14px;color:#eaf6fb;background:linear-gradient(145deg,#0c2b46,#0a1d30 58%,#0b3a46);border:1px solid rgba(120,200,225,.25);box-shadow:0 14px 34px rgba(4,20,34,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.hj-card{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius,28px);padding:18px 20px 16px;margin:0 0 14px;color:#fff;background:linear-gradient(145deg,var(--hdr1,#0c2b46),var(--hero2,#0b3a46));border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1)}
 .hj-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(260px circle at var(--mx,30%) var(--my,20%),rgba(160,230,230,.16),transparent 60%);opacity:0;transition:opacity .3s}
 .hj-card:hover::after{opacity:1}
 .hj-ring{position:absolute;z-index:-1;border-radius:50%;border:1px solid rgba(160,215,235,.14);pointer-events:none}
 .hj-ring.a{width:150px;height:150px;top:-50px;left:-40px}.hj-ring.b{width:96px;height:96px;top:-22px;left:-12px}.hj-ring.c{width:120px;height:120px;bottom:-60px;right:-36px}
 .hj-top{display:flex;align-items:center;gap:16px}
-.hj-moon{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(130,205,195,.55),rgba(30,95,105,.3) 62%,rgba(30,95,105,0) 74%);box-shadow:0 0 28px rgba(80,190,180,.25)}
-.hj-moon svg{width:46px;height:46px;filter:drop-shadow(0 0 6px rgba(190,240,235,.55));animation:hjBreath 5s ease-in-out infinite}
-@keyframes hjBreath{50%{transform:scale(1.07);filter:drop-shadow(0 0 11px rgba(190,240,235,.8))}}
+.hj-moon{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.34),rgba(255,255,255,.12) 62%,rgba(255,255,255,0) 74%);box-shadow:0 0 28px rgba(255,255,255,.14)}
+.hj-moon svg{width:46px;height:46px;filter:drop-shadow(0 0 6px rgba(255,255,255,.5));animation:hjBreath 5s ease-in-out infinite}
+@keyframes hjBreath{50%{transform:scale(1.07);filter:drop-shadow(0 0 11px rgba(255,255,255,.75))}}
 .hj-txt small{display:block;font-size:12px;opacity:.7;letter-spacing:.3px}
 .hj-txt strong{display:block;font-size:clamp(24px,7.2vw,32px);white-space:nowrap;line-height:1.25;font-weight:800;color:#fff}
 .hj-txt span{display:block;font-size:14px;opacity:.75}
-.hj-line{display:block;height:1px;margin:14px 0 12px;background:linear-gradient(90deg,transparent,rgba(160,225,230,.5),transparent)}
+.hj-line{display:block;height:1px;margin:14px 0 12px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
 .hj-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .hj-foot small{display:block;font-size:12px;opacity:.7}.hj-foot b{font-size:16px;font-weight:700;white-space:nowrap}
 .hj-actions{display:flex;gap:8px}
-.hj-actions button{font:inherit;font-size:13px;color:#d8f3ef;background:rgba(255,255,255,.08);border:1px solid rgba(160,225,230,.28);border-radius:14px;padding:7px 11px;cursor:pointer;min-height:36px;white-space:nowrap;transition:transform .18s,background .18s}
+.hj-actions button{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:7px 11px;cursor:pointer;min-height:36px;white-space:nowrap;transition:transform .18s,background .18s}
 .hj-actions button:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
 .hj-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .hj-badges:empty{display:none}
-.hj-badges i{font-style:normal;font-size:12.5px;padding:5px 11px;border-radius:999px;color:#f3e2b3;background:rgba(230,201,135,.13);border:1px solid rgba(230,201,135,.35)}
-.hj-badges i.g{color:#a8efe1;background:rgba(47,195,168,.14);border-color:rgba(47,195,168,.4)}
+.hj-badges i{font-style:normal;font-size:12.5px;padding:5px 11px;border-radius:999px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.hj-badges i.g{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.55)}
 /* حركات الأيقونات والماوس (للأجهزة اللي فيها ماوس فقط) */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .bn-item,.icon-btn,.bn-quick{transition:transform .22s cubic-bezier(.2,.9,.3,1.3),background-color .2s,box-shadow .2s}
@@ -2235,6 +2235,7 @@ body[data-th="midnightglass"] .water-fab{border-radius:50%!important;background:
 .hm-hero-top svg{width:19px;height:19px}
 .hm-hero-main{flex:1;min-width:0;font-size:15px!important;line-height:1.5!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-chips{display:none!important}
+@media (max-width:380px){.hm-hero-main{white-space:normal;font-size:14px!important;line-height:1.35!important}.hm-hero{border-radius:26px!important}}
 .hm-hero::after{content:"";flex:none;width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.7;margin-inline-start:2px}
 .hm-hero:focus-visible{outline:2px solid var(--accent,#1a9a85);outline-offset:2px}
 body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important;border:1px solid rgba(155,232,217,.35);box-shadow:0 8px 22px rgba(0,0,0,.28)}
@@ -12753,6 +12754,9 @@ function tbSnd(kind) {
   var cur=null;
   function render(){
     var el=document.getElementById('hjCard'); if(!el) return;
+    try{ renderInner(el) }catch(e){ el.hidden=true }
+  }
+  function renderInner(el){
     var now=new Date(); now.setDate(now.getDate()+off);
     var tm=new Date(now); tm.setDate(tm.getDate()+1);
     var h=hij(now),h2=hij(tm);
@@ -12770,9 +12774,10 @@ function tbSnd(kind) {
     if(!cur) return;
     var W=1080,H=1350,c=document.createElement('canvas'); c.width=W;c.height=H; var x=c.getContext('2d');
     var ff=getComputedStyle(document.body).fontFamily||'sans-serif';
-    var gr=x.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#0c2b46');gr.addColorStop(.6,'#0a1d30');gr.addColorStop(1,'#0b3a46'); x.fillStyle=gr;x.fillRect(0,0,W,H);
-    x.strokeStyle='rgba(160,215,235,.14)';x.lineWidth=2;[[120,60,260],[120,60,380],[W-100,H-60,300]].forEach(function(r){x.beginPath();x.arc(r[0],r[1],r[2],0,7);x.stroke()});
-    var g2=x.createRadialGradient(W/2,430,20,W/2,430,230);g2.addColorStop(0,'rgba(130,205,195,.6)');g2.addColorStop(1,'rgba(30,95,105,0)');x.fillStyle=g2;x.beginPath();x.arc(W/2,430,230,0,7);x.fill();
+    var cs0=getComputedStyle(document.body),c1=(cs0.getPropertyValue('--hdr1')||'').trim()||'#0c2b46',c2=(cs0.getPropertyValue('--hero2')||'').trim()||'#0b3a46';
+    var gr=x.createLinearGradient(0,0,W,H); gr.addColorStop(0,c1);gr.addColorStop(1,c2); x.fillStyle=gr;x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=2;[[120,60,260],[120,60,380],[W-100,H-60,300]].forEach(function(r){x.beginPath();x.arc(r[0],r[1],r[2],0,7);x.stroke()});
+    var g2=x.createRadialGradient(W/2,430,20,W/2,430,230);g2.addColorStop(0,'rgba(255,255,255,.35)');g2.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g2;x.beginPath();x.arc(W/2,430,230,0,7);x.fill();
     var t=((cur.h.d-1)%29.53)/29.53,wax=t<.5,u=wax?t:1-t,cs=Math.cos(2*Math.PI*u),rx=Math.max(.5,120*Math.abs(cs));
     x.save();x.translate(W/2,430);if(!wax)x.scale(-1,1);x.fillStyle='rgba(255,255,255,.1)';x.beginPath();x.arc(0,0,120,0,7);x.fill();
     x.fillStyle='#d9f3ee';x.shadowColor='rgba(190,240,235,.8)';x.shadowBlur=30;x.beginPath();x.moveTo(0,-120);x.arc(0,0,120,-Math.PI/2,Math.PI/2,true);x.ellipse(0,0,rx,120,0,Math.PI/2,-Math.PI/2,cs<0);x.closePath();x.fill();x.restore();
@@ -12780,13 +12785,13 @@ function tbSnd(kind) {
     x.fillStyle='rgba(234,246,251,.7)';x.font='500 40px '+ff;x.fillText('التاريخ الهجري',W/2,700);
     x.fillStyle='#fff';x.font='800 120px '+ff;x.fillText(AR(cur.h.d)+' '+MONTHS[cur.h.m-1],W/2,840);
     x.fillStyle='rgba(234,246,251,.75)';x.font='500 52px '+ff;x.fillText(AR(cur.h.y)+' هـ',W/2,920);
-    var l=x.createLinearGradient(160,0,W-160,0);l.addColorStop(0,'transparent');l.addColorStop(.5,'rgba(160,225,230,.6)');l.addColorStop(1,'transparent');x.fillStyle=l;x.fillRect(160,990,W-320,2);
+    var l=x.createLinearGradient(160,0,W-160,0);l.addColorStop(0,'transparent');l.addColorStop(.5,'rgba(255,255,255,.6)');l.addColorStop(1,'transparent');x.fillStyle=l;x.fillRect(160,990,W-320,2);
     x.fillStyle='rgba(234,246,251,.7)';x.font='500 36px '+ff;x.fillText('التاريخ الميلادي',W/2,1070);
     x.fillStyle='#fff';x.font='700 56px '+ff;x.fillText(document.getElementById('hjGreg').textContent,W/2,1140);
-    x.fillStyle='rgba(230,201,135,.85)';x.font='600 36px '+ff;x.fillText('تِبيان',W/2,1270);
+    x.fillStyle='rgba(255,255,255,.85)';x.font='600 36px '+ff;x.fillText('تِبيان',W/2,1270);
     c.toBlob(function(b){
-      var f=new File([b],'hijri-date.png',{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(function(){});
+      var f=null; try{f=new File([b],'hijri-date.png',{type:'image/png'})}catch(e){}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(function(){});
       else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hijri-date.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
     });
   }
