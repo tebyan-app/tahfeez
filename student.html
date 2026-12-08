@@ -1809,14 +1809,11 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .th-row{margin:10px 0 2px}
 /* لمسات الشكل لكل ثيم (ألوان فقط تتغير من المتغيرات، والباقي هنا) */
 body[data-th="mushaf"] .app-header{border-radius:0 0 26px 26px}
-body[data-th="material"] .seg-nav{border-radius:999px}
-body[data-th="material"] .seg-tab{border-radius:999px}
-body[data-th="material"] button,body[data-th="material"] .filebtn{border-radius:999px}
 body[data-th="games"] button:not([class]){box-shadow:0 3px 0 rgba(0,0,0,.22)}
 body[data-th="games"] button:not([class]):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 body[data-th="games"] .panel{border-width:2px}
-body[data-th="luxury"] .app-header,body[data-th="emeraldnight"] .app-header{border-bottom-color:rgba(228,194,106,.25)}
-body[data-th="luxury"] .panel,body[data-th="emeraldnight"] .panel{border-color:var(--border-strong)}
+body[data-th="emeraldnight"] .app-header{border-bottom-color:rgba(228,194,106,.25)}
+body[data-th="emeraldnight"] .panel{border-color:var(--border-strong)}
 
 /* ===== v107: هيدر أنحف + شريط سفلي كبسولة عايمة + زر سريع ===== */
 .brand-verse{display:none !important}
@@ -1840,7 +1837,6 @@ body[data-th="luxury"] .panel,body[data-th="emeraldnight"] .panel{border-color:v
 .bn-quick[aria-expanded="true"] svg{transform:rotate(45deg)}
 .bn-quick:hover{filter:none;transform:none}
 .bn-quick:active{transform:scale(.95)}
-body[data-th="luxury"] .bn-quick{color:#1a1405}
 .qa-back{position:fixed;inset:0;z-index:88;background:rgba(0,0,0,.28)}
 .qa-back[hidden],.qa-menu[hidden]{display:none}
 .qa-menu{position:fixed;z-index:91;inset-inline:0;margin-inline:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px));
@@ -1860,7 +1856,7 @@ body[data-th="luxury"] .bn-quick{color:#1a1405}
 .bn-sheet{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 body[data-th="games"] .bottom-nav{border-width:2px}
-body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{border-color:rgba(228,194,106,.35)}
+body[data-th="emeraldnight"] .bottom-nav{border-color:rgba(228,194,106,.35)}
 @media print{.qa-menu,.qa-back{display:none !important}}
 #stuMq{position:fixed;inset:0;z-index:300;overflow:auto;background:var(--bg);color:var(--text);padding:0 12px calc(40px + env(safe-area-inset-bottom,0px))}#stuMq[hidden]{display:none}.stu-mq-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px;background:var(--bg);max-width:640px;margin:0 auto}.stu-mq-bar button{padding:8px 14px;font-size:13px}
 .mq-a.sel{outline:2px dashed var(--primary);outline-offset:2px}
