@@ -2198,6 +2198,7 @@ body[data-th="midnightglass"] .bn-quick{background:linear-gradient(145deg,#2fc3a
 .hj-badges:empty{display:none}
 .hj-badges i{font-style:normal;font-size:12.5px;padding:5px 11px;border-radius:999px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
 .hj-badges i.g{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.55)}
+.hj-badges i.c{border-style:dashed;background:transparent}
 /* حركات الأيقونات والماوس (للأجهزة اللي فيها ماوس فقط) */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .bn-item,.icon-btn,.bn-quick{transition:transform .22s cubic-bezier(.2,.9,.3,1.3),background-color .2s,box-shadow .2s}
@@ -12726,8 +12727,10 @@ function tbSnd(kind) {
   var MONTHS=['محرّم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
   var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
   var K='tb_hj_off', off=0; try{off=parseInt(localStorage.getItem(K)||'0',10)||0}catch(e){}
+  var HF=null;
   function hij(d){
-    var p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d), o={};
+    if(!HF) HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});
+    var p=HF.formatToParts(d), o={};
     p.forEach(function(x){o[x.type]=parseInt(x.value,10)}); return {d:o.day,m:o.month,y:o.year};
   }
   function moonPath(day){
@@ -12751,6 +12754,19 @@ function tbSnd(kind) {
     if(m===8&&d===15) b.push(['ليلة النصف من شعبان','']);
     return b.slice(0,4);
   }
+  var OCC=[[9,1,'رمضان'],[10,1,'عيد الفطر'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى'],[1,1,'رأس السنة الهجرية'],[1,10,'عاشوراء']];
+  function nextOcc(base){
+    for(var i=1;i<=400;i++){
+      var dt=new Date(base); dt.setDate(dt.getDate()+i); var h=hij(dt);
+      for(var k=0;k<OCC.length;k++) if(OCC[k][0]===h.m&&OCC[k][1]===h.d) return {n:i,name:OCC[k][2]};
+    }
+    return null;
+  }
+  function daysTxt(n){
+    if(n===1) return 'غدًا';
+    if(n===2) return 'بعد يومين';
+    var a=n<=10?'أيام':'يومًا'; return 'باقي '+(n>3?'حوالي ':'')+AR(n)+' '+a+' على';
+  }
   var cur=null;
   function render(){
     var el=document.getElementById('hjCard'); if(!el) return;
@@ -12768,6 +12784,8 @@ function tbSnd(kind) {
     document.getElementById('hjGreg').textContent=g;
     var bd=document.getElementById('hjBadges'); bd.innerHTML='';
     badges(h,h2,now.getDay()).forEach(function(x){var i=document.createElement('i');i.textContent=x[0];if(x[1])i.className=x[1];bd.appendChild(i)});
+    var oc=nextOcc(now);
+    if(oc){var ci=document.createElement('i');ci.className='c';ci.textContent=oc.n<=2?oc.name+(oc.n===1?' غدًا':' بعد يومين'):daysTxt(oc.n)+' '+oc.name;bd.appendChild(ci)}
     var a=document.getElementById('hjAdj'); a.textContent=off? (off>0?'زيادة يوم':'نقص يوم'):'تعديل اليوم';
   }
   function share(){
