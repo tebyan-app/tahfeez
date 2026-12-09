@@ -2249,6 +2249,25 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
  .hm-hero::after{transition:transform .25s}
  .hm-hero:hover::after{transform:translateX(-5px) rotate(45deg);opacity:1}
 }
+
+/* ===== MGX: دمج الهجري + الصلاة القادمة في كارت واحد ===== */
+.hj-card .hj-line{margin:12px 0 10px}
+.hj-row{display:block}
+.hj-card .hm-hero{margin:0!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.26)!important;box-shadow:none!important;color:#fff}
+.hj-card .hm-hero:hover{transform:translateY(-1px) scale(1.01)}
+.hj-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.hj-bottom .hj-badges{margin:0;flex:1;min-width:0}
+.hj-tools{display:flex;gap:6px;flex:none}
+.hj-tools button{position:relative;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:13px}
+.hj-tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hj-tools button.on::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#ffd36b}
+.hj-card .hm-hero-main{white-space:normal!important;font-size:15px!important;line-height:1.4!important}
+.hj-tools button{font:inherit;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);cursor:pointer;transition:transform .18s,background .18s}
+.hj-tools button:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.hj-tools button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hj-txt{flex:1;min-width:0}
+.hj-txt span{white-space:nowrap;font-size:13px!important}
+@media (max-width:350px){.hj-txt strong{font-size:21px!important}.hj-moon{width:60px;height:60px}.hj-moon svg{width:36px;height:36px}.hj-top{gap:10px}}
 </style>
 </head>
 <body>
@@ -2383,9 +2402,12 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
     <div class="hj-top"><div class="hj-moon" id="hjMoon" aria-hidden="true"></div>
       <div class="hj-txt"><small>التاريخ الهجري</small><strong id="hjDate">—</strong><span id="hjYear"></span></div></div>
     <i class="hj-line"></i>
-    <div class="hj-foot"><div><small>التاريخ الميلادي</small><b id="hjGreg"></b></div>
-      <div class="hj-actions"><button type="button" id="hjShare">مشاركة</button><button type="button" id="hjAdj" title="تعديل التاريخ الهجري بفارق يوم (حسب رؤية الهلال)">تعديل اليوم</button></div></div>
-    <div class="hj-badges" id="hjBadges"></div>
+    <div class="hj-row" id="hjRow"></div>
+    <div class="hj-bottom"><div class="hj-badges" id="hjBadges"></div>
+      <div class="hj-tools"><span id="hjGreg" hidden></span>
+        <button type="button" id="hjShare" aria-label="مشاركة التاريخ كصورة" title="مشاركة كصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
+        <button type="button" id="hjAdj" aria-label="تعديل التاريخ الهجري بفارق يوم" title="تعديل التاريخ الهجري بفارق يوم"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15h6"/></svg></button>
+      </div></div>
   </section>
     <div class="hm-card hm-start" id="hmStart" hidden>
       <div class="hm-card-head"><span class="hm-card-title"><span>ابدأ من هنا</span></span></div>
@@ -12740,7 +12762,7 @@ function tbSnd(kind) {
   }
   function badges(h,h2,dow){
     var b=[],m=h.m,d=h.d;
-    if(h2.d===1) b.push(['الليلة أول ليلة من '+MONTHS[h2.m-1]+' بعد المغرب','g']);
+    if(h2.d===1) b.push(['الليلة أول ليلة من '+MONTHS[h2.m-1],'g']);
     if(d===1) b.push(['أول أيام '+MONTHS[m-1],'g']);
     if([1,7,11,0].indexOf(m-1)>-1&&false){}
     if(m===7||m===11||m===12||m===1) b.push(['من الأشهر الحُرُم','']);
@@ -12752,7 +12774,7 @@ function tbSnd(kind) {
     if(m===1&&(d===9||d===10)) b.push(['عاشوراء — صيام مستحب','']);
     if(m===12&&d<=9) b.push(['العشر الأوائل من ذي الحجة'+(d===9?' — يوم عرفة':''),'g']);
     if(m===8&&d===15) b.push(['ليلة النصف من شعبان','']);
-    return b.slice(0,4);
+    return b.slice(0,1);
   }
   var OCC=[[9,1,'رمضان'],[10,1,'عيد الفطر'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى'],[1,1,'رأس السنة الهجرية'],[1,10,'عاشوراء']];
   function nextOcc(base){
@@ -12780,13 +12802,13 @@ function tbSnd(kind) {
     var g=now.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
     document.getElementById('hjMoon').innerHTML=moonPath(h.d);
     document.getElementById('hjDate').textContent=AR(h.d)+' '+MONTHS[h.m-1];
-    document.getElementById('hjYear').textContent=AR(h.y)+' هـ';
+    document.getElementById('hjYear').innerHTML='<bdi>'+AR(h.y)+' هـ</bdi><em style="opacity:.5;font-style:normal"> &nbsp;|&nbsp; </em><bdi>'+g+'</bdi>';
     document.getElementById('hjGreg').textContent=g;
     var bd=document.getElementById('hjBadges'); bd.innerHTML='';
     badges(h,h2,now.getDay()).forEach(function(x){var i=document.createElement('i');i.textContent=x[0];if(x[1])i.className=x[1];bd.appendChild(i)});
     var oc=nextOcc(now);
     if(oc){var ci=document.createElement('i');ci.className='c';ci.textContent=oc.n<=2?oc.name+(oc.n===1?' غدًا':' بعد يومين'):daysTxt(oc.n)+' '+oc.name;bd.appendChild(ci)}
-    var a=document.getElementById('hjAdj'); a.textContent=off? (off>0?'زيادة يوم':'نقص يوم'):'تعديل اليوم';
+    var a=document.getElementById('hjAdj'); a.classList.toggle('on',off!==0); a.title=off?(off>0?'مزاد يوم — اضغط للتبديل':'منقوص يوم — اضغط للتبديل'):'تعديل التاريخ الهجري بفارق يوم';
   }
   function share(){
     if(!cur) return;
@@ -12814,6 +12836,7 @@ function tbSnd(kind) {
     });
   }
   function init(){
+    var hero=document.getElementById('hmHero'),row=document.getElementById('hjRow'); if(hero&&row) row.appendChild(hero);
     render();
     var a=document.getElementById('hjAdj'),s=document.getElementById('hjShare');
     if(a) a.addEventListener('click',function(){off=off===0?-1:off===-1?1:0;try{localStorage.setItem(K,String(off))}catch(e){}render()});
