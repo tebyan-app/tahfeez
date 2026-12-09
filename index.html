@@ -2166,8 +2166,8 @@ body[data-th="clouds"] .bn-item.active svg{background:var(--surface);box-shadow:
 <style id="mgx-style">
 /* ===== MGX: ثيم «ليل زجاجي» + بطاقة الهجري + حركات الأيقونات ===== */
 body[data-th="midnightglass"]{background:radial-gradient(900px 520px at 85% -8%,rgba(47,195,168,.20),transparent 60%),radial-gradient(700px 480px at -5% 105%,rgba(230,201,135,.12),transparent 60%),linear-gradient(165deg,#071626,#0a2236 55%,#08202c) fixed!important;background-image:none,none,linear-gradient(165deg,#071626,#0a2236 55%,#08202c)!important}
-body[data-th="midnightglass"] .panel,body[data-th="midnightglass"] .hm-card,body[data-th="midnightglass"] .px-card,body[data-th="midnightglass"] .gm-tile,body[data-th="midnightglass"] .stat-pill,body[data-th="midnightglass"] .backup-card,body[data-th="midnightglass"] .modal-card{background-color:rgba(18,46,70,.52)!important;background-image:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(160,215,240,.18)!important;box-shadow:0 18px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10)}
-body[data-th="midnightglass"] .app-header{background:linear-gradient(135deg,rgba(6,20,36,.72),rgba(14,51,80,.62))!important;background-image:none!important;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(160,215,240,.16)}
+body[data-th="midnightglass"] .panel,body[data-th="midnightglass"] .hm-card,body[data-th="midnightglass"] .px-card,body[data-th="midnightglass"] .gm-tile,body[data-th="midnightglass"] .stat-pill,body[data-th="midnightglass"] .backup-card,body[data-th="midnightglass"] .modal-card{background-color:rgba(16,42,64,.9)!important;background-image:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%)!important;border:1px solid rgba(160,215,240,.18)!important;box-shadow:0 18px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10)}
+body[data-th="midnightglass"] .app-header{background:linear-gradient(135deg,rgba(6,20,36,.96),rgba(14,51,80,.94))!important;background-image:none!important;border-bottom:1px solid rgba(160,215,240,.16)}
 body[data-th="midnightglass"] .app-header::after{display:none}
 body[data-th="midnightglass"] .bottom-nav{background:rgba(12,34,54,.58)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(160,215,240,.22)!important;border-radius:30px!important;box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 body[data-th="midnightglass"] .bottom-nav::before,body[data-th="midnightglass"] .bottom-nav::after{display:none}
@@ -2226,7 +2226,7 @@ body[data-th="midnightglass"] .bn-quick{background:linear-gradient(145deg,#2fc3a
 @keyframes mgTilt{30%{transform:rotate(-22deg)}65%{transform:rotate(12deg)}}
 @keyframes mgSpin{to{transform:rotate(360deg)}}
 
-body[data-th="midnightglass"] .water-fab{border-radius:50%!important;background:rgba(18,46,70,.88)!important;border:1px solid rgba(155,232,217,.45)!important;box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:.95}
+body[data-th="midnightglass"] .water-fab{border-radius:50%!important;background:rgba(18,46,70,.88)!important;border:1px solid rgba(155,232,217,.45)!important;box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)!important;opacity:.95}
 @media (hover:hover){body[data-th="midnightglass"] .water-fab:hover{box-shadow:0 12px 30px rgba(47,195,168,.35),inset 0 1px 0 rgba(255,255,255,.18)!important}}
 
 /* ===== MGX: بطاقة المواقيت في الرئيسية → كبسولة رفيعة (كل الثيمات) ===== */
@@ -2268,6 +2268,58 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 .hj-txt{flex:1;min-width:0}
 .hj-txt span{white-space:nowrap;font-size:13px!important}
 @media (max-width:350px){.hj-txt strong{font-size:21px!important}.hj-moon{width:60px;height:60px}.hj-moon svg{width:36px;height:36px}.hj-top{gap:10px}}
+.mg-lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.mg-lite body[data-th="midnightglass"] .bottom-nav{background:rgba(12,34,54,.97)!important}
+@media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}body[data-th="midnightglass"] .bottom-nav{background:rgba(12,34,54,.97)!important}}
+
+/* ===== MGX: تقويم شهري هجري/ميلادي ===== */
+.hj-top{cursor:pointer;border-radius:18px;position:relative}
+.hj-top:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.hj-top::after{content:"";position:absolute;left:2px;top:50%;width:8px;height:8px;margin-top:-4px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .25s,opacity .2s}
+@media (hover:hover){.hj-top:hover::after{opacity:1;transform:translateX(-4px) rotate(45deg)}}
+.cal-ov{position:fixed;inset:0;z-index:3000;background:rgba(3,10,18,.55);display:flex;align-items:flex-end;justify-content:center;direction:rtl}
+.cal-ov[hidden]{display:none}
+.cal-sheet{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border-strong,rgba(0,0,0,.15));border-radius:26px 26px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:calUp .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes calUp{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cal-sheet{animation:none}}
+@media (min-width:640px){.cal-ov{align-items:center}.cal-sheet{border-radius:26px}}
+.cal-bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-title{flex:1;min-width:0;text-align:center}
+.cal-title b{display:block;font-size:18px;font-weight:800}
+.cal-title small{display:block;font-size:12px;color:var(--muted,#777)}
+.cal-sheet button{font:inherit;cursor:pointer}
+.cal-nav,.cal-close,.cal-today{min-width:40px;height:40px;border-radius:14px;border:1px solid var(--border-strong,#ccc);background:var(--surface-2,transparent);color:var(--text,#111);display:grid;place-items:center;padding:0 10px;font-size:13px}
+.cal-nav svg,.cal-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cal-nav:hover,.cal-today:hover,.cal-close:hover{border-color:var(--accent,#1a9a85)}
+.cal-seg{display:flex;gap:4px;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--text,#000) 8%,transparent);margin-bottom:10px}
+.cal-seg button{flex:1;border:0;background:transparent;color:var(--muted,#666);border-radius:11px;padding:8px 0;font-size:13.5px;font-weight:700}
+.cal-seg button[aria-pressed="true"]{background:var(--accent,#1a9a85);color:#fff}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-dow{text-align:center;font-size:10.5px;white-space:nowrap;color:var(--muted,#777);padding:4px 0}
+.cal-dow.f{color:var(--accent,#1a9a85)}
+.cal-c{position:relative;border:1px solid transparent;border-radius:13px;background:color-mix(in srgb,var(--text,#000) 5%,transparent);color:inherit;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 0;line-height:1.15}
+.cal-c b{font-size:16px;font-weight:700}
+.cal-c i{font-style:normal;font-size:10px;opacity:.6}
+.cal-c.f b{color:var(--accent,#1a9a85)}
+.cal-c.t{background:var(--accent,#1a9a85);color:#fff}.cal-c.t b{color:#fff}
+.cal-c.sel{border-color:var(--accent,#1a9a85);box-shadow:0 0 0 1px var(--accent,#1a9a85)}
+.cal-c.o::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--gold,#e0a82e)}
+.cal-c.e{visibility:hidden}
+.cal-info{margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent,#1a9a85) 12%,transparent);font-size:13.5px;line-height:1.7}
+.cal-occ{margin-top:8px;font-size:12.5px;color:var(--muted,#777);line-height:1.8}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.cal-c{transition:transform .15s,background .15s}.cal-c:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent,#1a9a85) 18%,transparent)}.cal-c.t:hover{background:var(--accent,#1a9a85)}}
+.cal-c:focus-visible,.cal-sheet button:focus-visible{outline:2px solid var(--accent,#1a9a85);outline-offset:2px}
+.cal-adj{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;font-size:12.5px;color:var(--muted,#777)}
+.cal-adj[hidden]{display:none}
+.cal-adj>span{flex:none}.cal-seg2{flex:1;margin:0}.cal-seg2 button{font-size:12px!important;padding:7px 2px!important}
+.cal-seg2 button:disabled{opacity:.35;cursor:not-allowed}
+.cal-c.s::before{content:"";position:absolute;top:5px;left:6px;width:6px;height:6px;border-radius:50%;background:var(--accent,#1a9a85)}
+.cal-c.t.s::before{background:#fff}
+.cal-leg{display:flex;gap:14px;margin-top:10px;font-size:11.5px;color:var(--muted,#777)}
+.cal-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px;vertical-align:middle}
+.cal-leg .d1{background:var(--accent,#1a9a85)}.cal-leg .d2{background:var(--gold,#e0a82e)}
+.cal-sess{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--text,#000) 25%,transparent);display:flex;flex-direction:column;gap:3px}
+.cal-sess div{display:flex;gap:10px}.cal-sess div span:first-child{min-width:62px;color:var(--accent,#1a9a85);font-weight:700}
 </style>
 </head>
 <body>
@@ -2406,7 +2458,7 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
     <div class="hj-bottom"><div class="hj-badges" id="hjBadges"></div>
       <div class="hj-tools"><span id="hjGreg" hidden></span>
         <button type="button" id="hjShare" aria-label="مشاركة التاريخ كصورة" title="مشاركة كصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
-        <button type="button" id="hjAdj" aria-label="تعديل التاريخ الهجري بفارق يوم" title="تعديل التاريخ الهجري بفارق يوم"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15h6"/></svg></button>
+        <button type="button" id="hjAdj" aria-label="تعديل بداية الشهر الهجري" title="تعديل بداية الشهر الهجري"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15h6"/></svg></button>
       </div></div>
   </section>
     <div class="hm-card hm-start" id="hmStart" hidden>
@@ -12748,13 +12800,31 @@ function tbSnd(kind) {
 (function(){
   var MONTHS=['محرّم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
   var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
-  var K='tb_hj_off', off=0; try{off=parseInt(localStorage.getItem(K)||'0',10)||0}catch(e){}
-  var HF=null;
+  var AK='tb_hj_adj', adj={}; try{adj=JSON.parse(localStorage.getItem(AK)||'{}')||{}}catch(e){adj={}}
+  function saveAdj(){try{localStorage.setItem(AK,JSON.stringify(adj))}catch(e){}}
+  var HF=null, memo={};
   function hij(d){
     if(!HF) HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});
     var p=HF.formatToParts(d), o={};
     p.forEach(function(x){o[x.type]=parseInt(x.value,10)}); return {d:o.day,m:o.month,y:o.year};
   }
+  function nz(d){var x=new Date(d);x.setHours(12,0,0,0);return x}
+  function ad(d,n){var x=nz(d);x.setDate(x.getDate()+n);return x}
+  function diff(a,b){return Math.round((nz(a)-nz(b))/864e5)}
+  function baseH(d){var k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();return memo[k]||(memo[k]=hij(d))}
+  function baseStart(d){return ad(d,-(baseH(d).d-1))}
+  function baseNext(s){var t=ad(s,29);return baseH(t).d===1?t:ad(s,30)}
+  function mkey(h){return h.y+'-'+h.m}
+  function adjGet(k){return adj[k]||0}
+  function adjSet(k,v){if(v)adj[k]=v;else delete adj[k];saveAdj()}
+  function hijA(date){
+    var g=nz(date),h0=baseH(g),sM=ad(g,-(h0.d-1)),nM=baseNext(sM),hN=baseH(nM),pM=ad(sM,-1),hP=baseH(pM),sP=ad(pM,-(hP.d-1));
+    var eM=ad(sM,adjGet(mkey(h0))),eN=ad(nM,adjGet(mkey(hN))),eP=ad(sP,adjGet(mkey(hP)));
+    if(diff(g,eN)>=0) return {d:diff(g,eN)+1,m:hN.m,y:hN.y};
+    if(diff(g,eM)>=0) return {d:diff(g,eM)+1,m:h0.m,y:h0.y};
+    return {d:diff(g,eP)+1,m:hP.m,y:hP.y};
+  }
+  try{var oo=parseInt(localStorage.getItem('tb_hj_off')||'0',10);if(oo){var h00=baseH(new Date());adj[mkey(h00)]=oo;saveAdj()}localStorage.removeItem('tb_hj_off')}catch(e){}
   function moonPath(day){
     var t=((day-1)%29.53)/29.53, wax=t<.5, u=wax?t:1-t, c=Math.cos(2*Math.PI*u), rx=Math.max(0.01,22*Math.abs(c));
     var sw=c>=0?1:0, flip=wax?'':' transform="translate(48 0) scale(-1 1)"';
@@ -12779,7 +12849,7 @@ function tbSnd(kind) {
   var OCC=[[9,1,'رمضان'],[10,1,'عيد الفطر'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى'],[1,1,'رأس السنة الهجرية'],[1,10,'عاشوراء']];
   function nextOcc(base){
     for(var i=1;i<=400;i++){
-      var dt=new Date(base); dt.setDate(dt.getDate()+i); var h=hij(dt);
+      var dt=new Date(base); dt.setDate(dt.getDate()+i); var h=hijA(dt);
       for(var k=0;k<OCC.length;k++) if(OCC[k][0]===h.m&&OCC[k][1]===h.d) return {n:i,name:OCC[k][2]};
     }
     return null;
@@ -12790,14 +12860,15 @@ function tbSnd(kind) {
     var a=n<=10?'أيام':'يومًا'; return 'باقي '+(n>3?'حوالي ':'')+AR(n)+' '+a+' على';
   }
   var cur=null;
+  window.__mg={hijA:hijA,baseH:baseH,baseStart:baseStart,baseNext:baseNext,adjGet:adjGet,adjSet:adjSet,mkey:mkey,ad:ad,diff:diff,M:MONTHS,AR:AR,OCC:OCC,refresh:function(){render()}};
   function render(){
     var el=document.getElementById('hjCard'); if(!el) return;
     try{ renderInner(el) }catch(e){ el.hidden=true }
   }
   function renderInner(el){
-    var now=new Date(); now.setDate(now.getDate()+off);
+    var now=new Date();
     var tm=new Date(now); tm.setDate(tm.getDate()+1);
-    var h=hij(now),h2=hij(tm);
+    var h=hijA(now),h2=hijA(tm);
     cur={h:h,g:now};
     var g=now.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
     document.getElementById('hjMoon').innerHTML=moonPath(h.d);
@@ -12808,7 +12879,7 @@ function tbSnd(kind) {
     badges(h,h2,now.getDay()).forEach(function(x){var i=document.createElement('i');i.textContent=x[0];if(x[1])i.className=x[1];bd.appendChild(i)});
     var oc=nextOcc(now);
     if(oc){var ci=document.createElement('i');ci.className='c';ci.textContent=oc.n<=2?oc.name+(oc.n===1?' غدًا':' بعد يومين'):daysTxt(oc.n)+' '+oc.name;bd.appendChild(ci)}
-    var a=document.getElementById('hjAdj'); a.classList.toggle('on',off!==0); a.title=off?(off>0?'مزاد يوم — اضغط للتبديل':'منقوص يوم — اضغط للتبديل'):'تعديل التاريخ الهجري بفارق يوم';
+    var a=document.getElementById('hjAdj'); a.classList.toggle('on',adjGet(mkey(h))!==0); a.title=adjGet(mkey(h))?'بداية هذا الشهر معدّلة — اضغط للتعديل':'تعديل بداية الشهر الهجري';
   }
   function share(){
     if(!cur) return;
@@ -12839,7 +12910,7 @@ function tbSnd(kind) {
     var hero=document.getElementById('hmHero'),row=document.getElementById('hjRow'); if(hero&&row) row.appendChild(hero);
     render();
     var a=document.getElementById('hjAdj'),s=document.getElementById('hjShare');
-    if(a) a.addEventListener('click',function(){off=off===0?-1:off===-1?1:0;try{localStorage.setItem(K,String(off))}catch(e){}render()});
+    if(a) a.addEventListener('click',function(){if(window.__mgOpenCal)window.__mgOpenCal(a,true)});
     if(s) s.addEventListener('click',share);
     setInterval(render,60000);
     document.addEventListener('pointermove',function(e){
@@ -12851,6 +12922,130 @@ function tbSnd(kind) {
     },{passive:true});
     var nv=document.getElementById('bottomNav');
     if(nv) nv.addEventListener('pointerleave',function(){nv.classList.remove('dock');nv.querySelectorAll('.bn-item,.bn-quick').forEach(function(it){it.style.removeProperty('--dock')})});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<script id="mgx-lite">(function(){try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency;if((m&&m<=4)||(c&&c<=4))document.documentElement.classList.add('mg-lite')}catch(e){}})();</script>
+<script id="mgx-cal">
+/* MGX: تقويم شهري */
+(function(){
+  var X=window.__mg; if(!X) return;
+  var DOW=['سبت','أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة'], FULL=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var ov,sheet,mode='h',hc=null,gc=null,sel=null,cells=[],opener=null;
+  function noon(d){var x=new Date(d);x.setHours(12,0,0,0);return x}
+  function add(d,n){var x=noon(d);x.setDate(x.getDate()+n);return x}
+  function hj(d){return X.hijA(d)}
+  function gm(d){return d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}
+  function firstH(d){return add(d,-(hj(d).d-1))}
+  function nextFirst(f){for(var k=28;k<=32;k++){var t=add(f,k);if(hj(t).d===1)return t}return add(f,30)}
+  function prevFirst(f){return firstH(add(f,-1))}
+  function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
+  function build(){
+    var days=[],first;
+    if(mode==='h'){
+      first=hc; var f=first,m=hj(f).m;
+      while(hj(f).m===m){days.push(f);f=add(f,1)}
+    }else{
+      var n=new Date(gc.y,gc.m+1,0).getDate();
+      for(var i=1;i<=n;i++) days.push(noon(new Date(gc.y,gc.m,i)));
+      first=days[0];
+    }
+    cells=days.map(function(g){return {g:g,h:hj(g)}});
+  }
+  function render(){
+    build();
+    var f=cells[0],l=cells[cells.length-1], t,sub;
+    if(mode==='h'){t=X.M[f.h.m-1]+' '+X.AR(f.h.y)+' هـ';sub=gm(f.g)+(gm(l.g)!==gm(f.g)?' – '+gm(l.g):'')}
+    else{t=gm(f.g);var a=X.M[f.h.m-1]+' '+X.AR(f.h.y),b=X.M[l.h.m-1]+' '+X.AR(l.h.y);sub=(a!==b?a+' – '+b:a)+' هـ'}
+    var key=X.mkey(f.h),kc=X.adjGet(key);
+    if(mode==='h'&&kc) sub+=' · بداية الشهر معدّلة';
+    sheet.querySelector('.cal-title b').textContent=t; sheet.querySelector('.cal-title small').textContent=sub;
+    adjRow(f,kc);
+    sheet.querySelectorAll('.cal-seg:not(.cal-seg2) button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.m===mode))});
+    var g=sheet.querySelector('.cal-grid'); g.innerHTML='';
+    DOW.forEach(function(n,i){var d=document.createElement('div');d.className='cal-dow'+(i===6?' f':'');d.textContent=n;d.setAttribute('aria-hidden','true');g.appendChild(d)});
+    var pad=(f.g.getDay()+1)%7; for(var p=0;p<pad;p++){var e=document.createElement('div');e.className='cal-c e';e.setAttribute('aria-hidden','true');g.appendChild(e)}
+    var today=noon(new Date()), occ=[], sc={};
+    cells.forEach(function(c,i){
+      var b=document.createElement('button');b.type='button';b.dataset.i=i;
+      var isO=X.OCC.filter(function(o){return o[0]===c.h.m&&o[1]===c.h.d})[0];
+      var ns=sessionsOn(c.g,today,sc).length;
+      var cls='cal-c'+(c.g.getDay()===5?' f':'')+(sameDay(c.g,today)?' t':'')+(isO?' o':'')+(ns?' s':'')+(sel&&sameDay(sel,c.g)?' sel':'');
+      b.className=cls;
+      var big=mode==='h'?c.h.d:c.g.getDate(), small=mode==='h'?c.g.getDate():c.h.d;
+      b.innerHTML='<b>'+X.AR(big)+'</b><i>'+X.AR(small)+'</i>';
+      b.setAttribute('aria-label',FULL[c.g.getDay()]+' '+X.AR(c.h.d)+' '+X.M[c.h.m-1]+' الموافق '+c.g.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+(isO?' — '+isO[2]:'')+(ns?' — '+X.AR(ns)+' مواعيد':''));
+      b.setAttribute('aria-pressed',String(!!(sel&&sameDay(sel,c.g))));
+      g.appendChild(b); if(isO) occ.push(isO[2]+' — '+FULL[c.g.getDay()]+' '+c.g.toLocaleDateString('ar-EG',{day:'numeric',month:'long'}));
+    });
+    sheet.querySelector('.cal-occ').innerHTML=occ.length?'مناسبات الشهر: '+occ.join(' · '):'';
+    info();
+  }
+  var APPT_DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  function sessionsOn(g,today,cache){
+    if(typeof getSessionsForDay!=='function'||g<today&&!sameDay(g,today)) return [];
+    var k=g.getDay(); if(cache&&cache[k]) return cache[k];
+    var r=[]; try{r=getSessionsForDay(APPT_DAYS[k])||[]}catch(e){r=[]}
+    if(cache) cache[k]=r; return r;
+  }
+  function adjRow(f,kc){
+    var row=sheet.querySelector('.cal-adj'); row.hidden=mode!=='h'; if(mode!=='h') return;
+    var sM=X.ad(hc,-kc),nM=X.baseNext(sM),pd=X.ad(sM,-1),pH=X.baseH(pd),pS=X.baseStart(pd),nH=X.baseH(nM);
+    var kP=X.adjGet(X.mkey(pH)),kN=X.adjGet(X.mkey(nH));
+    function ok(k){var lp=X.diff(X.ad(sM,k),X.ad(pS,kP)),lm=X.diff(X.ad(nM,kN),X.ad(sM,k));return lp>=29&&lp<=30&&lm>=29&&lm<=30}
+    row.querySelectorAll('button').forEach(function(b){var k=parseInt(b.dataset.a,10);b.setAttribute('aria-pressed',String(k===kc));var v=k===kc||ok(k);b.disabled=!v;b.title=v?'':'غير ممكن: الشهر الهجري ٢٩ أو ٣٠ يومًا فقط'});
+  }
+  function info(){
+    var el=sheet.querySelector('.cal-info'); if(!sel){el.hidden=true;return} el.hidden=false;
+    var h=hj(sel);
+    el.innerHTML='<bdi>'+FULL[sel.getDay()]+' '+X.AR(h.d)+' '+X.M[h.m-1]+' '+X.AR(h.y)+' هـ</bdi><br><bdi>الموافق '+sel.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+' م</bdi>';
+    var ss=sessionsOn(sel,noon(new Date()),null);
+    if(ss.length){
+      var box=document.createElement('div');box.className='cal-sess';
+      var hd=document.createElement('b');hd.textContent='المواعيد ('+X.AR(ss.length)+')';box.appendChild(hd);
+      ss.slice(0,8).forEach(function(x){var r=document.createElement('div');var tm=document.createElement('span');tm.textContent=x.from&&typeof formatTime12Ar==='function'?formatTime12Ar(x.from):'—';var nm=document.createElement('span');nm.textContent=x.name;r.appendChild(tm);r.appendChild(nm);box.appendChild(r)});
+      if(ss.length>8){var mr=document.createElement('div');mr.textContent='+ '+X.AR(ss.length-8)+' مواعيد أخرى';box.appendChild(mr)}
+      el.appendChild(box);
+    }
+  }
+  function goToday(){var t=noon(new Date());sel=t;hc=firstH(t);gc={y:t.getFullYear(),m:t.getMonth()};render()}
+  function step(dir){
+    if(mode==='h') hc=dir>0?nextFirst(hc):prevFirst(hc);
+    else{var m=gc.m+dir;gc={y:gc.y+Math.floor(m/12),m:((m%12)+12)%12}}
+    render();
+  }
+  function open(from,hijri){
+    if(!ov) make(); opener=from||null; if(hijri) mode='h'; goToday(); ov.hidden=false; document.body.style.overflow='hidden';
+    sheet.querySelector('.cal-close').focus();
+  }
+  function close(){ov.hidden=true;document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}
+  function make(){
+    ov=document.createElement('div');ov.className='cal-ov';ov.hidden=true;
+    ov.innerHTML='<div class="cal-sheet" role="dialog" aria-modal="true" aria-label="التقويم"><div class="cal-bar"><button type="button" class="cal-nav" data-d="-1" aria-label="الشهر السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="cal-title" aria-live="polite"><b></b><small></small></div><button type="button" class="cal-nav" data-d="1" aria-label="الشهر التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="cal-bar" style="margin-top:-2px"><button type="button" class="cal-today">اليوم</button><span style="flex:1"></span><button type="button" class="cal-close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cal-seg" role="group" aria-label="نوع التقويم"><button type="button" data-m="h" aria-pressed="true">هجري</button><button type="button" data-m="g" aria-pressed="false">ميلادي</button></div><div class="cal-adj" hidden><span>بداية هذا الشهر:</span><div class="cal-seg cal-seg2" role="group" aria-label="تعديل بداية الشهر"><button type="button" data-a="-1">أبكر يوم</button><button type="button" data-a="0">حسب أم القرى</button><button type="button" data-a="1">أتأخر يوم</button></div></div><div class="cal-grid"></div><div class="cal-leg"><span><i class="d1"></i> مواعيد</span><span><i class="d2"></i> مناسبة</span></div><div class="cal-info" hidden></div><div class="cal-occ"></div></div>';
+    document.body.appendChild(ov); sheet=ov.firstChild;
+    ov.addEventListener('pointerdown',function(e){if(e.target===ov)close()});
+    sheet.addEventListener('click',function(e){
+      var t=e.target.closest('button'); if(!t) return;
+      if(t.classList.contains('cal-close')) close();
+      else if(t.classList.contains('cal-today')) goToday();
+      else if(t.dataset.d) step(parseInt(t.dataset.d,10));
+      else if(t.dataset.a!==undefined){var nk=parseInt(t.dataset.a,10),key=X.mkey(cells[0].h),ok=X.adjGet(key);if(nk!==ok){X.adjSet(key,nk);hc=X.ad(hc,nk-ok);render();X.refresh()}}
+      else if(t.dataset.m){if(mode!==t.dataset.m){var ref=sel||noon(new Date());mode=t.dataset.m;hc=firstH(ref);gc={y:ref.getFullYear(),m:ref.getMonth()};render()}}
+      else if(t.dataset.i!==undefined){sel=cells[parseInt(t.dataset.i,10)].g;render();var s=sheet.querySelector('.cal-c.sel');if(s)s.focus()}
+    });
+    document.addEventListener('keydown',function(e){
+      if(ov.hidden) return;
+      if(e.key==='Escape') close();
+      else if(e.key==='Tab'){var f=[].slice.call(sheet.querySelectorAll('button:not([disabled])')).filter(function(x){return x.offsetParent});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+    });
+  }
+  window.__mgOpenCal=open;
+  function init(){
+    var top=document.querySelector('#hjCard .hj-top'); if(!top) return;
+    top.setAttribute('role','button');top.setAttribute('tabindex','0');top.setAttribute('aria-label','فتح التقويم الشهري');
+    top.addEventListener('click',function(){open(top)});
+    top.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(top)}});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
