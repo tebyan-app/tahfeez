@@ -161,6 +161,40 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 /* v160: أزرار تحميل الصوت المخفية فعلاً */
 #mushafDlCancel[hidden],#mushafDlClear[hidden],#mushafDlBar[hidden]{display:none!important}
 .mq-row:has(>#mushafDlCancel[hidden]):has(>#mushafDlClear[hidden]){display:none!important}
+
+/* ===== v192: تطوير الهوية لشكل عصري (للألوان الأساسية والمخصصة فقط؛ الثيمات الجاهزة تحتفظ بتصميمها) ===== */
+body:not([data-th]){background:radial-gradient(120% 55% at 100% 0%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 62%),radial-gradient(90% 45% at 0% 100%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 66%),var(--bg);background-attachment:fixed}
+body:not([data-th]) .app-header{border-radius:0 0 26px 26px;border-bottom:0;box-shadow:0 14px 30px -10px color-mix(in srgb,var(--hdr1) 55%,transparent)}
+body:not([data-th]) .panel{border:0;border-radius:28px;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 88%,#fff),var(--surface));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px color-mix(in srgb,var(--primary) 10%,transparent),0 22px 44px -22px color-mix(in srgb,var(--primary) 38%,transparent)}
+body.night-mode:not([data-th]) .panel{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,#fff),var(--surface));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px -22px rgba(0,0,0,.7)}
+body:not([data-th]) .panel-top h2{font-size:19px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:10px}
+body:not([data-th]) .panel-top h2::after{display:none}
+body:not([data-th]) .panel-top h2 .ti{width:40px;height:40px;padding:10px;box-sizing:border-box;border-radius:14px;background:var(--accent-soft);color:var(--accent);flex:none}
+body:not([data-th]) .stat-pill{border-color:transparent;font-weight:700;padding:7px 13px;border-radius:999px}
+body:not([data-th]) .panel button:not(.secondary):not(.seg-tab):not(.hm-link):not(#hjShare):not(#hjAdj){background-image:linear-gradient(135deg,var(--primary-2),var(--primary));border:0;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 22px -10px color-mix(in srgb,var(--primary) 70%,transparent)}
+body:not([data-th]) .panel button.secondary{border-color:transparent;border-radius:16px}
+body:not([data-th]) .panel input,body:not([data-th]) .panel select,body:not([data-th]) .panel textarea{border-radius:16px;background:var(--surface-2);transition:box-shadow .15s,border-color .15s}
+body:not([data-th]) .panel input:focus-visible,body:not([data-th]) .panel select:focus-visible,body:not([data-th]) .panel textarea:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+body:not([data-th]) .bottom-nav{background:color-mix(in srgb,var(--surface) 76%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid color-mix(in srgb,var(--surface) 55%,transparent);box-shadow:0 20px 40px -14px color-mix(in srgb,var(--primary) 50%,transparent)}
+body:not([data-th]) .bottom-nav .bn-item.active{color:var(--primary);font-weight:800}
+@media (prefers-reduced-motion:no-preference){body:not([data-th]) .panel button{transition:transform .12s,box-shadow .12s}body:not([data-th]) .panel button:active{transform:scale(.97)}}
+/* ===== أشكال كاملة: محراب أنيق / عصري ملوّن / مرح للأطفال ===== */
+body[data-th="mihrab"] .app-header{border-bottom:3px double var(--gold);box-shadow:none}
+body[data-th="mihrab"] .panel{border:1px solid var(--border-strong);border-top:3px solid var(--gold);box-shadow:0 8px 22px rgba(11,61,54,.07)}
+body[data-th="mihrab"] .panel h2,body[data-th="mihrab"] .panel h3,body[data-th="mihrab"] .panel h4{font-family:"Amiri","Cairo",serif;color:var(--primary);letter-spacing:.2px}
+body[data-th="mihrab"] .bottom-nav{border-top:2px solid var(--gold);background:var(--surface)}
+body[data-th="modernpop"] .app-header{border:0;border-radius:0 0 30px 30px;box-shadow:0 12px 30px rgba(79,70,229,.28)}
+body[data-th="modernpop"] .panel{border:0;box-shadow:0 14px 34px rgba(79,70,229,.11)}
+body[data-th="modernpop"] .panel button:not(.secondary):not(.seg-tab){background-image:linear-gradient(135deg,var(--primary-2),var(--accent));border:0;color:#fff;box-shadow:0 8px 18px rgba(99,102,241,.32)}
+body[data-th="modernpop"] .bottom-nav{margin:0 10px calc(8px + env(safe-area-inset-bottom,0px));padding-bottom:6px;border:0;border-radius:28px;background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(79,70,229,.28)}
+body[data-th="kidsfun"] .app-header{border-radius:0 0 34px 34px;border-bottom:6px solid #ffe066;box-shadow:0 6px 0 rgba(255,107,107,.35)}
+body[data-th="kidsfun"] .panel{--pc:#ffc078;font-size:1.04em;border:3px solid var(--pc);box-shadow:0 6px 0 var(--pc)}
+body[data-th="kidsfun"] .panel:nth-of-type(3n+2){--pc:#74c0fc}
+body[data-th="kidsfun"] .panel:nth-of-type(3n+3){--pc:#8ce99a}
+body[data-th="kidsfun"] .panel button:not(.secondary):not(.seg-tab){border-radius:999px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .08s,box-shadow .08s}
+body[data-th="kidsfun"] .panel button:not(.secondary):not(.seg-tab):active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+body[data-th="kidsfun"] .bottom-nav{border-radius:30px 30px 0 0;border-top:5px solid #ffe066}
+@media (prefers-reduced-motion:reduce){body[data-th="kidsfun"] .panel button{transition:none}}
 </style>
 <style>
 
@@ -6198,14 +6232,53 @@ function initHisn() {
   document.getElementById('hisnQuickEvening')?.addEventListener('click', () => hisnOpen('evening'));
 }
 
+function orphanStudentRows() {
+  /* سجلات (مواعيد/تسميع) لطلاب اتحذفوا من الكشف وفضلت سجلاتهم القديمة */
+  const alive = new Set(readRosterStudents().map(x => studentKey(x.name)));
+  const gone = new Set(readHiddenRosterNames());
+  const by = {};
+  ['appt', 'plan'].forEach(kind => readRows(kind).forEach(r => {
+    const nm = normalizeStudentName(r[0]); if (!nm) return;
+    const k = studentKey(nm);
+    if (alive.has(k) || !gone.has(k)) return;
+    (by[k] = by[k] || { name: nm, appt: 0, plan: 0 })[kind]++;
+  }));
+  return Object.values(by);
+}
+
+async function purgeOrphanStudentRows() {
+  const list = orphanStudentRows();
+  if (!list.length) { showToast('لا توجد سجلات لطلاب محذوفين'); return; }
+  const n = list.reduce((a, x) => a + x.appt + x.plan, 0);
+  if (!(await tbConfirm('حذف ' + n + ' سجل (حضور/مواعيد/تسميع) لـ ' + list.length + ' طالب محذوف من الكشف؟ هتلاقيها في المحذوفات وتقدر تسترجعها.', 'تنظيف'))) return;
+  list.forEach(o => {
+    const key = studentKey(o.name);
+    const backup = { name: o.name, rosterItem: null, mapEntry: null, wasHidden: true, apptRows: [], planRows: [], groups: [] };
+    ['appt', 'plan'].forEach(kind => [...getTable(kind).tBodies[0].rows].forEach(tr => {
+      const vals = getRowControls(tr).map(c => c.value);
+      if (studentKey(vals[0]) !== key) return;
+      backup[kind + 'Rows'].push(vals); tr.remove();
+    }));
+    addToTrash('student', o.name, backup);
+  });
+  saveData('appt'); saveData('plan');
+  refreshAllViews();
+  showToast('تم تنظيف سجلات ' + list.length + ' طالب محذوف');
+}
+
 function updateBackupStats() {
   const el = document.getElementById('statsBackup');
   if (!el) return;
   const apptCnt = readRows('appt').filter(r => normalizeStudentName(r[0]).length > 0).length;
   const planCnt = readRows('plan').filter(r => normalizeStudentName(r[0]).length > 0).length;
+  const orphans = orphanStudentRows();
+  const on = orphans.reduce((a, x) => a + x.appt + x.plan, 0);
   el.innerHTML =
     `<span class="stat-pill">المواعيد المسجلة: ${apptCnt}</span>` +
-    `<span class="stat-pill ok">سجلات التسميع: ${planCnt}</span>`;
+    `<span class="stat-pill ok">سجلات التسميع: ${planCnt}</span>` +
+    (on ? `<button type="button" class="secondary" id="btnPurgeOrphans" style="flex-basis:100%">🧹 ${on} سجل لطلاب محذوفين — تنظيف</button>` : '');
+  const b = document.getElementById('btnPurgeOrphans');
+  if (b) b.addEventListener('click', purgeOrphanStudentRows);
 }
 
 function updateCount(kind) {
@@ -7462,6 +7535,15 @@ function applyPalette(pal){
    كل ثيم: لون أساسي (h,s) يُشتق منه الوضع المقابل تلقائيًا، و day/night تعديلات يدوية للوضع الأصلي،
    و dark=true يعني إن الثيم ليلي بطبيعته، و shape هي الحواف. */
 const THEMES = {
+  mihrab:{name:'محراب أنيق',h:165,s:55,dark:false,shape:{r:'16px',rs:'10px'},
+    day:{'--primary':'#0b3d36','--primary-2':'#0f5a4e','--accent':'#1a8a76','--accent-soft':'#e8f4ef','--gold':'#b98a3e','--gold-soft':'#f6efdd','--bg':'#f7f2e6','--surface':'#fffdf7','--surface-2':'#faf5e8','--border':'#e3d6b3','--border-strong':'#cdbb88','--text':'#1b2b26','--muted':'#6d7a6f','--th-bg':'#f1e8cf','--th-text':'#0b3d36','--row-alt':'#fcf8ec','--btn2-bg':'#f3ebd3','--btn2-border':'#dccb98','--hdr1':'#0b3d36','--hdr2':'#145348','--hero2':'#1a6b5c'},
+    sw:['#0b3d36','#c8a24a','#f7f2e6']},
+  modernpop:{name:'عصري ملوّن',h:255,s:75,dark:false,shape:{r:'28px',rs:'16px'},
+    day:{'--primary':'#4338ca','--primary-2':'#6366f1','--accent':'#7c3aed','--accent-soft':'#efeaff','--gold':'#f59e0b','--gold-soft':'#fef3c7','--bg':'#f4f3ff','--surface':'#ffffff','--surface-2':'#f8f7ff','--border':'#e4e1fb','--border-strong':'#cfcaf5','--text':'#1e1b3a','--muted':'#6b6a8a','--th-bg':'#ece9ff','--th-text':'#4338ca','--row-alt':'#faf9ff','--btn2-bg':'#eeebff','--btn2-border':'#d9d4fa','--hdr1':'#4338ca','--hdr2':'#7c3aed','--hero2':'#a855f7'},
+    sw:['#4338ca','#a855f7','#f59e0b']},
+  kidsfun:{name:'مرح للأطفال',h:20,s:90,dark:false,shape:{r:'30px',rs:'20px'},
+    day:{'--primary':'#c2410c','--primary-2':'#ea580c','--accent':'#2b7de9','--accent-soft':'#e3f0ff','--gold':'#f2b705','--gold-soft':'#fff3bf','--bg':'#fff8e6','--surface':'#ffffff','--surface-2':'#fffaf0','--border':'#ffd8a8','--border-strong':'#ffc078','--text':'#33210f','--muted':'#8a6a4a','--th-bg':'#fff0cc','--th-text':'#c2410c','--row-alt':'#fffaf0','--btn2-bg':'#fff0cc','--btn2-border':'#ffd8a8','--hdr1':'#ff922b','--hdr2':'#ff6b6b','--hero2':'#ffa94d'},
+    sw:['#ff922b','#2b7de9','#fcc419']},
   islamic:{name:'إسلامي دافئ',h:168,s:62,dark:false,shape:{r:'22px',rs:'12px'},
     day:{'--primary':'#0f4a43','--primary-2':'#12695e','--accent':'#1a9a85','--accent-soft':'#eaf6f2','--gold':'#b98a3e','--gold-soft':'#f6efdd','--bg':'#f6f1e4','--surface':'#fffdf8','--surface-2':'#faf6ea','--border':'#e6dcc3','--border-strong':'#d3c6a4','--text':'#1c2a26','--muted':'#6a7a73','--th-bg':'#efe7d0','--th-text':'#0f4a43','--row-alt':'#fbf8ee','--btn2-bg':'#f1ead6','--btn2-border':'#ddd2b4','--hdr1':'#0d3b35','--hdr2':'#145348','--hero2':'#16665a','--toast-bg':'#10302b'},
     sw:['#0d3b35','#b98a3e','#f6f1e4']},
