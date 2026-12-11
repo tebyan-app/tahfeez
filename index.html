@@ -2352,6 +2352,16 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 .cal-leg{display:flex;gap:14px;margin-top:10px;font-size:11.5px;color:var(--muted,#777)}
 .cal-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px;vertical-align:middle}
 .cal-leg .d1{background:var(--accent,#1a9a85)}.cal-leg .d2{background:var(--gold,#e0a82e)}
+.cal-leg{flex-wrap:wrap;gap:6px 14px}.cal-leg .d3{background:#2e9e5b}.cal-leg .d4{background:#c0392b}
+.cal-c .fd{position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;pointer-events:none}
+.cal-c .fd.fast{background:#2e9e5b}.cal-c .fd.ban{background:#c0392b}.cal-c .fd.fard{background:var(--gold,#e0a82e)}
+.cal-c.t .fd{background:#fff!important}
+.cal-ev{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--text,#000) 25%,transparent);display:flex;flex-direction:column;gap:9px}
+.cal-ev>div{display:flex;gap:8px;align-items:flex-start}
+.cal-ev p{margin:0;flex:1;min-width:0}.cal-ev p b{display:block;font-size:13.5px}.cal-ev p small{display:block;font-size:12.5px;line-height:1.7;opacity:.85}
+.cal-ev .tg{flex:none;min-width:62px;text-align:center;font-size:11px;font-weight:700;padding:2px 6px;border-radius:999px;margin-top:2px;background:color-mix(in srgb,var(--accent,#1a9a85) 22%,transparent);color:inherit}
+.cal-ev .tg.fast{background:rgba(46,158,91,.22)}.cal-ev .tg.ban{background:rgba(192,57,43,.25)}.cal-ev .tg.fard,.cal-ev .tg.occ,.cal-ev .tg.night{background:color-mix(in srgb,var(--gold,#e0a82e) 30%,transparent)}
+.cal-occ b{color:var(--text,#111)}
 .cal-sess{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--text,#000) 25%,transparent);display:flex;flex-direction:column;gap:3px}
 
 .cal-c.off{background:color-mix(in srgb,#c0392b 22%,transparent)!important;box-shadow:inset 0 0 0 1.5px #c0392b}
@@ -12957,23 +12967,61 @@ function tbSnd(kind) {
     var sw=c>=0?1:0, flip=wax?'':' transform="translate(48 0) scale(-1 1)"';
     return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="rgba(255,255,255,.08)"/><path'+flip+' fill="#d9f3ee" d="M24 2A22 22 0 0 0 24 46A'+rx.toFixed(2)+' 22 0 0 '+sw+' 24 2Z"/></svg>';
   }
-  function badges(h,h2,dow){
-    var b=[],m=h.m,d=h.d;
-    if(h2.d===1) b.push(['الليلة أول ليلة من '+MONTHS[h2.m-1],'g']);
-    if(d===1) b.push(['أول أيام '+MONTHS[m-1],'g']);
-    if([1,7,11,0].indexOf(m-1)>-1&&false){}
-    if(m===7||m===11||m===12||m===1) b.push(['من الأشهر الحُرُم','']);
-    if(d>=13&&d<=15&&m!==12) b.push(['الأيام البيض — صيامها مستحب','']);
-    if(dow===1||dow===4) b.push(['اليوم '+(dow===1?'الاثنين':'الخميس')+' — يُستحب صيامه','']);
-    if(dow===4) b.push(['ليلة الجمعة — أكثروا من الصلاة على النبي ﷺ','g']);
-    if(dow===5) b.push(['يوم الجمعة — سورة الكهف وساعة الإجابة','g']);
-    if(m===9) b.push(['رمضان — اليوم '+AR(d),'g']);
-    if(m===1&&(d===9||d===10)) b.push(['عاشوراء — صيام مستحب','']);
-    if(m===12&&d<=9) b.push(['العشر الأوائل من ذي الحجة'+(d===9?' — يوم عرفة':''),'g']);
-    if(m===8&&d===15) b.push(['ليلة النصف من شعبان','']);
-    return b.slice(0,1);
+  var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  /* أحداث اليوم الهجري: صيام فرض/مستحب/محرّم + المناسبات. k=النوع، w:1 أسبوعي، w:2 خلفية للشهر كله (بدون نقطة) */
+  function evs(h,g){
+    var m=h.m,d=h.d,dow=g.getDay(),o=[];
+    function P(k,t,x,w,s){o.push({k:k,t:t,x:x||'',w:w||0,s:s||t.split(' — ')[0]})}
+    if(m===10&&d===1) P('ban','عيد الفطر — يحرم صيامه','يوم عيد: لا يُصام. يُسنّ الغسل والتطيّب والتكبير وصلاة العيد، وتُخرج زكاة الفطر قبل الصلاة.');
+    if(m===12&&d===10) P('ban','عيد الأضحى — يحرم صيامه','يوم عيد: لا يُصام. الأضحية بعد صلاة العيد، والتكبير في هذه الأيام.');
+    if(m===12&&d>=11&&d<=13) P('ban','أيام التشريق — يحرم صيامها','أيام أكل وشرب وذكر لله. لا تُصام إلا للمتمتّع والقارن إذا لم يجد الهدي.');
+    if(m===9){
+      P('fard','رمضان — اليوم '+AR(d),'صيام الشهر فرض على كل مسلم بالغ عاقل قادر. أكثروا من القرآن والدعاء والصدقة.');
+      if(d===1) P('occ','أول أيام رمضان','تُصام من طلوع الفجر إلى غروب الشمس، ويُسنّ السحور وتعجيل الفطر.');
+      if(d===17) P('hist','غزوة بدر الكبرى','وقعت في ١٧ رمضان من السنة الثانية للهجرة، وهي «يوم الفرقان».');
+      if(d===20) P('hist','فتح مكة','كان في ٢٠ رمضان من السنة الثامنة للهجرة.');
+      if(d>=21) P('occ','العشر الأواخر من رمضان','يُسنّ الاعتكاف وإحياء الليل والاجتهاد في الدعاء، وفيها ليلة القدر.',2,'العشر الأواخر');
+      if(d>=21&&d%2===1) P('night','ليلة القدر تُلتمس في الوتر','الليلة التي تسبق هذا اليوم (من مغرب أمس) هي ليلة '+AR(d)+(d===27?'، وهي أرجى الليالي عند كثير من العلماء':'')+'. «اللهم إنك عفوٌّ تحب العفو فاعفُ عني».');
+    }
+    if(m===10&&d>=2) P('fast','ست من شوال — صيامها مستحب','من صام رمضان ثم أتبعه ستًّا من شوال فكأنما صام الدهر. تُصام متتابعة أو متفرقة.',2,'ست من شوال');
+    if(m===1){
+      if(d===1) P('occ','رأس السنة الهجرية','ذكرى هجرة النبي ﷺ من مكة إلى المدينة. ليس لليوم عبادة مخصوصة.');
+      P('fast','المحرّم — أفضل الصيام بعد رمضان','أفضل الصيام بعد رمضان شهر الله المحرّم (صحيح مسلم).',2,'شهر المحرّم');
+      if(d===9) P('fast','تاسوعاء — صيامه مستحب','يُستحب صيامه مع عاشوراء.');
+      if(d===10){P('occ','عاشوراء','نجّى الله فيه موسى وقومه.');P('fast','عاشوراء — صيامه مستحب','يكفّر السنة الماضية (صحيح مسلم). الأفضل صيام التاسع معه أو الحادي عشر.')}
+      if(d===11) P('fast','الحادي عشر من المحرّم','يجوز صيامه مع عاشوراء.');
+    }
+    if(m===3&&d===12) P('occ','المولد النبوي','ذكرى مولد النبي ﷺ على المشهور. والاحتفال به محل خلاف بين العلماء، وكان ﷺ يصوم الاثنين لأنه يوم وُلد فيه.');
+    if(m===7&&d===27) P('occ','الإسراء والمعراج','ذكرى الإسراء والمعراج على المشهور، وقد اختُلف في تاريخها، ولا يثبت تخصيص ليلتها أو يومها بعبادة معيّنة.');
+    if(m===8){
+      P('fast','شعبان — كان النبي ﷺ يكثر الصيام فيه','ما رُئي ﷺ أكثر صيامًا منه في شعبان (متفق عليه).',2,'شهر شعبان');
+      if(d===15) P('occ','ليلة النصف من شعبان','اختلف العلماء في فضل ليلتها، والمستحب صيام الأيام البيض.');
+      if(d>=29) P('note','تقدّم رمضان بالصيام','نُهي عن تقدّم رمضان بصوم يوم أو يومين، إلا لمن له عادة صيام توافقه (كالاثنين والخميس).');
+    }
+    if(m===12){
+      if(d===1) P('occ','بداية العشر من ذي الحجة','أفضل أيام الدنيا. يُستحب الإكثار من التكبير والتهليل والتحميد والعمل الصالح.');
+      if(d===8) P('occ','يوم التروية','أول أيام أعمال الحج، يتوجه الحجاج إلى منى.');
+      if(d<=8) P('fast','من العشر الأوائل — صيامها مستحب','ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام (رواه البخاري).',0,'العشر الأوائل');
+      if(d===9){P('occ','يوم عرفة','أعظم أيام الحج. يُكثر الناس فيه من الدعاء، ويبدأ التكبير المقيّد بعد الصلوات من فجره.');P('fast','يوم عرفة — صيامه مستحب لغير الحاج','يكفّر السنة التي قبله والتي بعده (صحيح مسلم). أما الحاج الواقف بعرفة فلا يصومه.')}
+    }
+    if(d>=13&&d<=15&&m!==12&&m!==9) P('fast','الأيام البيض — صيامها مستحب','يُستحب صيام ثلاثة أيام من كل شهر، والأفضل ١٣ و١٤ و١٥ هجريًّا.');
+    var ban=o.some(function(e){return e.k==='ban'});
+    if((dow===1||dow===4)&&m!==9&&!ban) P('fast',DN[dow]+' — يُستحب صيامه','تُعرض الأعمال يومي الاثنين والخميس فيُحب أن يُعرض عمله وهو صائم.',1,'الاثنين والخميس');
+    if(dow===5&&!ban) P('note','يوم الجمعة — سورة الكهف وساعة الإجابة','أكثروا من الصلاة على النبي ﷺ. ويُكره إفراد الجمعة بالصيام إلا أن يصوم قبله أو بعده.');
+    if([1,7,11,12].indexOf(m)>-1) P('occ','من الأشهر الحُرُم','محرّم ورجب وذو القعدة وذو الحجة؛ تعظّم فيها الحرمات ويشتد فيها إثم الظلم ويُرجى فيها مضاعفة العمل الصالح.',2,'من الأشهر الحُرُم');
+    return o;
   }
-  var OCC=[[9,1,'رمضان'],[10,1,'عيد الفطر'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى'],[1,1,'رأس السنة الهجرية'],[1,10,'عاشوراء']];
+  function badges(h,h2,dow,g){
+    var b=[];
+    if(h2.d===1) b.push(['الليلة أول ليلة من '+MONTHS[h2.m-1],'g']);
+    if(h2.m===9&&h2.d>=21&&h2.d%2===1) b.push(['الليلة ليلة '+AR(h2.d)+' — تُلتمس فيها ليلة القدر','g']);
+    if(h.d===1) b.push(['أول أيام '+MONTHS[h.m-1],'g']);
+    var rk={ban:0,occ:1,night:2,fard:3,fast:4,hist:5,note:6};
+    evs(h,g).filter(function(e,i,all){return e.w!==2&&!(e.k==='occ'&&all.some(function(f){return f.k==='fast'&&f.s===e.t}))}).sort(function(x,y){return rk[x.k]-rk[y.k]}).forEach(function(e){b.push([e.t,e.k==='fast'?'':'g'])});
+    if(dow===4) b.push(['ليلة الجمعة — أكثروا من الصلاة على النبي ﷺ','g']);
+    return b.slice(0,2);
+  }
+  var OCC=[[9,1,'رمضان'],[9,21,'العشر الأواخر من رمضان'],[9,27,'ليلة ٢٧ رمضان'],[10,1,'عيد الفطر'],[12,1,'العشر من ذي الحجة'],[12,8,'يوم التروية'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى'],[1,1,'رأس السنة الهجرية'],[1,9,'تاسوعاء'],[1,10,'عاشوراء'],[3,12,'المولد النبوي'],[7,27,'الإسراء والمعراج'],[8,15,'ليلة النصف من شعبان']];
   function nextOcc(base){
     for(var i=1;i<=400;i++){
       var dt=new Date(base); dt.setDate(dt.getDate()+i); var h=hijA(dt);
@@ -12987,7 +13035,7 @@ function tbSnd(kind) {
     var a=n<=10?'أيام':'يومًا'; return 'باقي '+(n>3?'حوالي ':'')+AR(n)+' '+a+' على';
   }
   var cur=null;
-  window.__mg={hijA:hijA,baseH:baseH,baseStart:baseStart,baseNext:baseNext,adjGet:adjGet,adjSet:adjSet,mkey:mkey,ad:ad,diff:diff,M:MONTHS,AR:AR,OCC:OCC,refresh:function(){render()}};
+  window.__mg={hijA:hijA,baseH:baseH,baseStart:baseStart,baseNext:baseNext,adjGet:adjGet,adjSet:adjSet,mkey:mkey,ad:ad,diff:diff,M:MONTHS,AR:AR,OCC:OCC,evs:evs,refresh:function(){render()}};
   function render(){
     var el=document.getElementById('hjCard'); if(!el) return;
     try{ renderInner(el) }catch(e){ el.hidden=true }
@@ -13003,7 +13051,7 @@ function tbSnd(kind) {
     document.getElementById('hjYear').innerHTML='<bdi>'+AR(h.y)+' هـ</bdi><em style="opacity:.5;font-style:normal"> &nbsp;|&nbsp; </em><bdi>'+g+'</bdi>';
     document.getElementById('hjGreg').textContent=g;
     var bd=document.getElementById('hjBadges'); bd.innerHTML='';
-    badges(h,h2,now.getDay()).forEach(function(x){var i=document.createElement('i');i.textContent=x[0];if(x[1])i.className=x[1];bd.appendChild(i)});
+    badges(h,h2,now.getDay(),now).forEach(function(x){var i=document.createElement('i');i.textContent=x[0];if(x[1])i.className=x[1];bd.appendChild(i)});
     var oc=nextOcc(now);
     if(oc){var ci=document.createElement('i');ci.className='c';ci.textContent=oc.n<=2?oc.name+(oc.n===1?' غدًا':' بعد يومين'):daysTxt(oc.n)+' '+oc.name;bd.appendChild(ci)}
     var a=document.getElementById('hjAdj'); a.classList.toggle('on',adjGet(mkey(h))!==0); a.title=adjGet(mkey(h))?'بداية هذا الشهر معدّلة — اضغط للتعديل':'تعديل بداية الشهر الهجري';
@@ -13097,17 +13145,33 @@ function tbSnd(kind) {
     cells.forEach(function(c,i){
       var b=document.createElement('button');b.type='button';b.dataset.i=i;
       var isO=X.OCC.filter(function(o){return o[0]===c.h.m&&o[1]===c.h.d})[0];
+      var cev=X.evs(c.h,c.g), fk=cev.some(function(e){return e.k==='ban'})?'ban':cev.some(function(e){return e.k==='fard'})?'fard':cev.some(function(e){return e.k==='fast'&&e.w!==2})?'fast':'';
+      var cev2=cev.filter(function(e){return e.w!==2&&e.k!=='note'}).slice(0,2).map(function(e){return e.t.split(' — ')[0]});
       var ns=sessionsOn(c.g,today,sc).length;
       var dI=window.tbDayInfo?tbDayInfo(getTodayISO(c.g)):{off:false,notes:[]};
       var cls='cal-c'+(dI.off?' off':'')+(dI.notes&&dI.notes.length?' nt':'')+(c.g.getDay()===5?' f':'')+(sameDay(c.g,today)?' t':'')+(isO?' o':'')+(ns?' s':'')+(sel&&sameDay(sel,c.g)?' sel':'');
       b.className=cls;
       var big=mode==='h'?c.h.d:c.g.getDate(), small=mode==='h'?c.g.getDate():c.h.d;
-      b.innerHTML='<b>'+X.AR(big)+'</b><i>'+X.AR(small)+'</i>';
-      b.setAttribute('aria-label',FULL[c.g.getDay()]+' '+X.AR(c.h.d)+' '+X.M[c.h.m-1]+' الموافق '+c.g.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+(isO?' — '+isO[2]:'')+(dI.off?' — يوم إجازة':'')+(ns?' — '+X.AR(ns)+' مواعيد':'')+(dI.notes&&dI.notes.length?' — '+X.AR(dI.notes.length)+' تذكير':''));
+      b.innerHTML='<b>'+X.AR(big)+'</b><i>'+X.AR(small)+'</i>'+(fk?'<u class="fd '+fk+'" aria-hidden="true"></u>':'');
+      b.setAttribute('aria-label',FULL[c.g.getDay()]+' '+X.AR(c.h.d)+' '+X.M[c.h.m-1]+' الموافق '+c.g.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+(cev2.length?' — '+cev2.join('، '):(isO?' — '+isO[2]:''))+(dI.off?' — يوم إجازة':'')+(ns?' — '+X.AR(ns)+' مواعيد':'')+(dI.notes&&dI.notes.length?' — '+X.AR(dI.notes.length)+' تذكير':''));
       b.setAttribute('aria-pressed',String(!!(sel&&sameDay(sel,c.g))));
       g.appendChild(b); if(isO) occ.push(isO[2]+' — '+FULL[c.g.getDay()]+' '+c.g.toLocaleDateString('ar-EG',{day:'numeric',month:'long'}));
     });
-    sheet.querySelector('.cal-occ').innerHTML=occ.length?'مناسبات الشهر: '+occ.join(' · '):'';
+    var grp={fast:{},ban:{},bg:{}},ord={fast:[],ban:[],bg:[]};
+    cells.forEach(function(c){
+      var dn=X.AR(mode==='h'?c.h.d:c.g.getDate());
+      X.evs(c.h,c.g).forEach(function(e){
+        var t=e.w===2?(e.k==='fast'?'bg':null):e.k==='fast'?'fast':e.k==='ban'?'ban':null; if(!t) return;
+        if(!grp[t][e.s]){grp[t][e.s]=[];ord[t].push(e.s)} grp[t][e.s].push(dn);
+      });
+    });
+    var rng=function(a){return a.length>1?a[0]+' – '+a[a.length-1]:a[0]};
+    var L=[];
+    if(occ.length) L.push('<b>مناسبات الشهر:</b> '+occ.join(' · '));
+    if(ord.bg.length) L.push('<b>الشهر:</b> '+ord.bg.map(function(k){return k+' ('+rng(grp.bg[k])+')'}).join(' · '));
+    if(ord.fast.length) L.push('<b>صيام مستحب:</b> '+ord.fast.map(function(k){return k+': '+grp.fast[k].join('، ')}).join(' · '));
+    if(ord.ban.length) L.push('<b>لا يُصام:</b> '+ord.ban.map(function(k){return k+': '+grp.ban[k].join('، ')}).join(' · '));
+    sheet.querySelector('.cal-occ').innerHTML=L.join('<br>');
     info();
   }
   var APPT_DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -13128,6 +13192,13 @@ function tbSnd(kind) {
     var el=sheet.querySelector('.cal-info'); if(!sel){el.hidden=true;return} el.hidden=false;
     var h=hj(sel);
     el.innerHTML='<bdi>'+FULL[sel.getDay()]+' '+X.AR(h.d)+' '+X.M[h.m-1]+' '+X.AR(h.y)+' هـ</bdi><br><bdi>الموافق '+sel.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+' م</bdi>';
+    var TG={fard:'فرض',fast:'صيام مستحب',ban:'لا يُصام',occ:'مناسبة',night:'ليلة',hist:'حدث',note:'تنبيه'};
+    var ee=X.evs(h,sel).map(function(e,i){return {e:e,i:i}}).sort(function(x,y){return ((x.e.w===2)-(y.e.w===2))||(x.i-y.i)}).map(function(x){return x.e});
+    if(ee.length){
+      var eb=document.createElement('div');eb.className='cal-ev';
+      ee.forEach(function(e){var r=document.createElement('div');var tg=document.createElement('span');tg.className='tg '+e.k;tg.textContent=TG[e.k]||'';var tx=document.createElement('p');var bb=document.createElement('b');bb.textContent=e.t;tx.appendChild(bb);if(e.x){var sm=document.createElement('small');sm.textContent=e.x;tx.appendChild(sm)}r.appendChild(tg);r.appendChild(tx);eb.appendChild(r)});
+      el.appendChild(eb);
+    }
     var ss=sessionsOn(sel,noon(new Date()),null);
     if(ss.length){
       var box=document.createElement('div');box.className='cal-sess';
@@ -13151,7 +13222,7 @@ function tbSnd(kind) {
   function close(){ov.hidden=true;document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}
   function make(){
     ov=document.createElement('div');ov.className='cal-ov';ov.hidden=true;
-    ov.innerHTML='<div class="cal-sheet" role="dialog" aria-modal="true" aria-label="التقويم"><div class="cal-bar"><button type="button" class="cal-nav" data-d="-1" aria-label="الشهر السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="cal-title" aria-live="polite"><b></b><small></small></div><button type="button" class="cal-nav" data-d="1" aria-label="الشهر التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="cal-bar" style="margin-top:-2px"><button type="button" class="cal-today">اليوم</button><span style="flex:1"></span><button type="button" class="cal-close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cal-seg" role="group" aria-label="نوع التقويم"><button type="button" data-m="h" aria-pressed="true">هجري</button><button type="button" data-m="g" aria-pressed="false">ميلادي</button></div><div class="cal-adj" hidden><span>بداية هذا الشهر:</span><div class="cal-seg cal-seg2" role="group" aria-label="تعديل بداية الشهر"><button type="button" data-a="-1">أبكر يوم</button><button type="button" data-a="0">حسب أم القرى</button><button type="button" data-a="1">أتأخر يوم</button></div></div><div class="cal-grid"></div><div class="cal-leg"><span><i class="d1"></i> مواعيد</span><span><i class="d2"></i> مناسبة</span></div><div class="cal-info" hidden></div><div class="cal-occ"></div></div>';
+    ov.innerHTML='<div class="cal-sheet" role="dialog" aria-modal="true" aria-label="التقويم"><div class="cal-bar"><button type="button" class="cal-nav" data-d="-1" aria-label="الشهر السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="cal-title" aria-live="polite"><b></b><small></small></div><button type="button" class="cal-nav" data-d="1" aria-label="الشهر التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="cal-bar" style="margin-top:-2px"><button type="button" class="cal-today">اليوم</button><span style="flex:1"></span><button type="button" class="cal-close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cal-seg" role="group" aria-label="نوع التقويم"><button type="button" data-m="h" aria-pressed="true">هجري</button><button type="button" data-m="g" aria-pressed="false">ميلادي</button></div><div class="cal-adj" hidden><span>بداية هذا الشهر:</span><div class="cal-seg cal-seg2" role="group" aria-label="تعديل بداية الشهر"><button type="button" data-a="-1">أبكر يوم</button><button type="button" data-a="0">حسب أم القرى</button><button type="button" data-a="1">أتأخر يوم</button></div></div><div class="cal-grid"></div><div class="cal-leg"><span><i class="d1"></i> مواعيد</span><span><i class="d2"></i> مناسبة</span><span><i class="d3"></i> صيام</span><span><i class="d4"></i> لا يُصام</span></div><div class="cal-info" hidden></div><div class="cal-occ"></div></div>';
     document.body.appendChild(ov); sheet=ov.firstChild;
     ov.addEventListener('pointerdown',function(e){if(e.target===ov)close()});
     sheet.addEventListener('click',function(e){
