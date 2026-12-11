@@ -2026,6 +2026,36 @@ body[data-th="jasmine"] .jd-row{display:block}
 .mx-btns{display:flex;gap:6px}
 .mx-btns button{flex:1 1 0;padding:8px 4px;font-size:12.5px}
 .mx-btns button[aria-checked="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+/* v195: المظهر المتقدم — صفوف مدمجة: اسم الخيار + مفتاح كبسولة صغير (بدل أزرار عريضة في صف لكل خيار) */
+#mxRow .mx-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:3px 2px;border-bottom:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
+#mxRow .mx-line:last-of-type{border-bottom:0}
+#mxRow .mx-lbl{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;color:var(--text)}
+#mxRow .mx-btns{flex:none;display:inline-flex;gap:2px;padding:3px;margin:0;background:var(--surface-2);border:1px solid var(--border);border-radius:999px}
+#mxRow .mx-btns button{flex:none;width:auto;min-width:0;min-height:30px;height:30px;margin:0;padding:0 12px;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;border:0;border-radius:999px;background:transparent;color:var(--muted);box-shadow:none;transform:none;transition:background .15s,color .15s}
+#mxRow .mx-btns button[aria-checked="true"]{background:var(--primary-2);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+#mxRow .mx-hint{margin:6px 2px 2px;padding:7px 10px;border-radius:10px;background:var(--surface-2);font-size:11.5px}
+#mxRow .mx-hint:empty{display:none}
+/* v195: اختيار الثيمات — كروت بمعاينة مصغّرة + اسم + علامة اختيار + تصنيفات */
+#thCats{display:flex;gap:6px;overflow-x:auto;margin:10px 0 2px;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#thCats::-webkit-scrollbar{display:none}
+#thCats .th-cat{flex:1 1 auto;min-height:32px;height:32px;margin:0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);box-shadow:none;transform:none}
+#thCats .th-cat[aria-pressed="true"]{background:var(--primary-2);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#thRow{grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0 4px}
+#thRow .th-chip{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:6px 6px 8px;border-radius:16px;border:2px solid var(--border);background:var(--surface-2);text-align:center;box-shadow:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+#thRow .th-chip:active{transform:scale(.97)}
+#thRow .th-chip.sel{border-color:var(--primary-2);background:var(--accent-soft);box-shadow:0 5px 14px color-mix(in srgb,var(--primary-2) 28%,transparent)}
+#thRow .th-chip.sel::after{content:"✓";position:absolute;top:-7px;inset-inline-start:-7px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:var(--primary-2);color:#fff;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#thRow .th-nm{display:block;font-size:12px;font-weight:800;line-height:1.3;color:var(--text);padding:0 2px}
+.th-pv{display:block;position:relative;height:64px;border-radius:10px;overflow:hidden;background:var(--pb);border:1px solid rgba(0,0,0,.14)}
+.th-pv .pv-h{position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(90deg,var(--p1),var(--p2))}
+.th-pv .pv-h::after{content:"";position:absolute;right:6px;top:5px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.75)}
+.th-pv .pv-h::before{content:"";position:absolute;left:6px;top:6px;width:18px;height:4px;border-radius:3px;background:rgba(255,255,255,.55)}
+.th-pv .pv-c{position:absolute;left:6px;right:6px;top:22px;height:24px;border-radius:7px;background:var(--ps);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.th-pv .pv-c::before,.th-pv .pv-c::after{content:"";position:absolute;right:6px;height:4px;border-radius:3px;background:var(--pt)}
+.th-pv .pv-c::before{top:6px;width:56%;opacity:.55}.th-pv .pv-c::after{top:14px;width:34%;opacity:.28}
+.th-pv .pv-b{position:absolute;left:8px;bottom:6px;width:38%;height:9px;border-radius:99px;background:var(--pa)}
+#thRow .th-pv .th-sw{position:absolute;right:6px;bottom:4px;left:auto;width:22px;height:22px;max-width:none;aspect-ratio:auto;border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.th-new{position:absolute;right:4px;bottom:4px;font-style:normal;font-size:9.5px;font-weight:900;line-height:1;padding:3px 6px;border-radius:99px;background:#f0b43c;color:#3a2600;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .mx-hint{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.6}
 body[data-surf="glass"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--accent) 52%,transparent),transparent 55%),
@@ -2479,6 +2509,7 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
         </div>
         <div data-pane="themes">
           <div class="th-cur" id="thCur" aria-live="polite"></div>
+          <div class="th-cats" id="thCats" role="group" aria-label="تصنيف الثيمات"></div>
           <div class="th-row" id="thRow" role="radiogroup" aria-label="تصاميم التطبيق"></div>
           <div class="jd-row" id="jdRow">
             <span>🌼 كثافة الياسمين</span>
@@ -2491,27 +2522,32 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
           </div>
           <details class="mx-row" id="mxRow">
             <summary>✨ مظهر متقدم</summary>
-            <div class="mx-btns" role="radiogroup" aria-label="نمط الأسطح">
-              <button type="button" class="secondary" data-mx="surf:flat" role="radio">عادي</button>
-              <button type="button" class="secondary" data-mx="surf:glass" role="radio">زجاجي</button>
-            </div>
-            <div class="mx-btns" role="radiogroup" aria-label="الخلفية" style="margin-top:6px">
-              <button type="button" class="secondary" data-mx="aur:off" role="radio">خلفية ثابتة</button>
-              <button type="button" class="secondary" data-mx="aur:on" role="radio">أورورا متحركة</button>
-            </div>
-            <div class="mx-btns" role="radiogroup" aria-label="المطر" style="margin-top:6px">
-              <button type="button" class="secondary" data-mx="rain:auto" role="radio">مطر مع ثيم الشتاء</button>
-              <button type="button" class="secondary" data-mx="rain:on" role="radio">مطر دائمًا 🌧</button>
-              <button type="button" class="secondary" data-mx="rain:off" role="radio">بدون مطر</button>
-            </div>
-            <div class="mx-btns" role="radiogroup" aria-label="ثيم حسب وقت اليوم" style="margin-top:6px">
-              <button type="button" class="secondary" data-mx="auto:off" role="radio">ثيم ثابت</button>
-              <button type="button" class="secondary" data-mx="auto:on" role="radio">حسب وقت اليوم</button>
-            </div>
-            <div class="mx-btns" role="radiogroup" aria-label="شخصيات الطلاب" style="margin-top:6px">
-              <button type="button" class="secondary" data-mx="chars:auto" role="radio">شخصيات حسب الثيم</button>
-              <button type="button" class="secondary" data-mx="chars:on" role="radio">شخصيات دائمًا 🐰</button>
-            </div>
+            <div class="mx-line"><span class="mx-lbl">شكل الأسطح</span>
+              <div class="mx-btns" role="radiogroup" aria-label="نمط الأسطح">
+                <button type="button" class="secondary" data-mx="surf:flat" role="radio">عادي</button>
+                <button type="button" class="secondary" data-mx="surf:glass" role="radio">زجاجي</button>
+              </div></div>
+            <div class="mx-line"><span class="mx-lbl">الخلفية</span>
+              <div class="mx-btns" role="radiogroup" aria-label="الخلفية">
+                <button type="button" class="secondary" data-mx="aur:off" role="radio">ثابتة</button>
+                <button type="button" class="secondary" data-mx="aur:on" role="radio">أورورا</button>
+              </div></div>
+            <div class="mx-line"><span class="mx-lbl">المطر 🌧</span>
+              <div class="mx-btns" role="radiogroup" aria-label="المطر (تلقائي مع ثيم الشتاء)">
+                <button type="button" class="secondary" data-mx="rain:auto" role="radio">تلقائي</button>
+                <button type="button" class="secondary" data-mx="rain:on" role="radio">دائمًا</button>
+                <button type="button" class="secondary" data-mx="rain:off" role="radio">بدون</button>
+              </div></div>
+            <div class="mx-line"><span class="mx-lbl">ألوان اليوم</span>
+              <div class="mx-btns" role="radiogroup" aria-label="ثيم حسب وقت اليوم">
+                <button type="button" class="secondary" data-mx="auto:off" role="radio">ثابتة</button>
+                <button type="button" class="secondary" data-mx="auto:on" role="radio">حسب الوقت</button>
+              </div></div>
+            <div class="mx-line"><span class="mx-lbl">الشخصيات 🐰</span>
+              <div class="mx-btns" role="radiogroup" aria-label="شخصيات الطلاب">
+                <button type="button" class="secondary" data-mx="chars:auto" role="radio">حسب الثيم</button>
+                <button type="button" class="secondary" data-mx="chars:on" role="radio">دائمًا</button>
+              </div></div>
             <small class="mx-hint" id="mxHint"></small>
           </details>
           <details class="pal-more">
@@ -7710,23 +7746,44 @@ function initPalette(){
       row.appendChild(b);
     });
   }
-  const tr=document.getElementById('thRow');
+  const tr=document.getElementById('thRow'), tcats=document.getElementById('thCats');
   if(tr){
-    tr.innerHTML='';
-    Object.keys(THEMES).forEach(k=>{
-      const T=THEMES[k];
-      const b=document.createElement('button');
-      b.type='button'; b.className='th-chip'; b.dataset.pal='th:'+k; b.setAttribute('role','radio'); b.setAttribute('aria-label',T.name); b.title=T.name;
-      b.innerHTML='<span class="th-sw" style="background:'+T.sw[2]+'"><i style="background:'+T.sw[0]+'"></i><i style="background:'+T.sw[1]+'"></i></span><span class="th-nm">'+T.name+'</span>';
-      b.addEventListener('click',()=>setPalette('th:'+k,true));
-      tr.appendChild(b);
-    });
+    const CAT={wintersun:'calm',mihrab:'calm',islamic:'calm',burgundy:'calm',skyblue:'calm',jasmine:'calm',midnightglass:'night',emeraldnight:'night',modernpop:'fun',kidsfun:'fun',butterfly:'soft',moonmint:'soft',notebook:'soft',kawaii:'soft',clouds:'soft'};
+    const CATS=[['all','الكل'],['calm','هادئة'],['night','ليلية'],['fun','مرحة'],['soft','ناعمة']];
+    const EMB={jasmine:1,butterfly:1,moonmint:1};
+    let curCat='all';
+    const pv=T=>{const o=T.day||T.night||{}, g=(k,f)=>o[k]||f;
+      return '--pb:'+g('--bg',T.sw[2])+';--p1:'+g('--hdr1',T.sw[0])+';--p2:'+g('--hdr2',T.sw[0])+';--ps:'+g('--surface','#fff')+';--pa:'+g('--primary-2',T.sw[0])+';--pt:'+g('--text','#222');};
+    const drawThemes=()=>{
+      tr.innerHTML='';
+      Object.keys(THEMES).forEach(k=>{
+        if(curCat!=='all' && CAT[k]!==curCat) return;
+        const T=THEMES[k];
+        const b=document.createElement('button');
+        b.type='button'; b.className='th-chip'; b.dataset.pal='th:'+k; b.setAttribute('role','radio'); b.setAttribute('aria-label',T.name); b.title=T.name;
+        b.innerHTML='<span class="th-pv" style="'+pv(T)+'"><i class="pv-h"></i><i class="pv-c"></i><i class="pv-b"></i>'+(EMB[k]?'<span class="th-sw"><i></i></span>':'')+(k==='wintersun'?'<em class="th-new">جديد</em>':'')+'</span><span class="th-nm">'+T.name+'</span>';
+        b.addEventListener('click',()=>setPalette('th:'+k,true));
+        tr.appendChild(b);
+      });
+      if(tcats) tcats.querySelectorAll('.th-cat').forEach(x=>x.setAttribute('aria-pressed', x.dataset.cat===curCat?'true':'false'));
+      if(window.__thReady) markPalette(safeStorageGet(palStorageKey()));
+    };
+    if(tcats){
+      tcats.innerHTML='';
+      CATS.forEach(([id,nm])=>{
+        const x=document.createElement('button'); x.type='button'; x.className='th-cat'; x.dataset.cat=id; x.textContent=nm; x.setAttribute('aria-pressed','false');
+        x.addEventListener('click',()=>{curCat=id; drawThemes();});
+        tcats.appendChild(x);
+      });
+    }
+    drawThemes();
   }
   const pc=document.getElementById('palCustom');
   if(pc) pc.addEventListener('change',()=>setPalette(pc.value,true));
   let saved=safeStorageGet(palStorageKey());
   if(!saved && window.__tbFresh){ saved='th:islamic'; safeStorageSet(palStorageKey(), saved); if(typeof applyTheme==='function') applyTheme('day', false); }
   applyPalette(saved || 'rose');
+  window.__thReady=true;
   if(saved && saved.startsWith('#') && pc) pc.value=saved;
 }
 
