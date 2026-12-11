@@ -2353,6 +2353,25 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 .cal-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px;vertical-align:middle}
 .cal-leg .d1{background:var(--accent,#1a9a85)}.cal-leg .d2{background:var(--gold,#e0a82e)}
 .cal-sess{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--text,#000) 25%,transparent);display:flex;flex-direction:column;gap:3px}
+
+.cal-c.off{background:color-mix(in srgb,#c0392b 22%,transparent)!important;box-shadow:inset 0 0 0 1.5px #c0392b}
+.cal-c.nt{box-shadow:inset 0 -3px 0 var(--gold,#c8a24a)}.cal-c.off.nt{box-shadow:inset 0 0 0 1.5px #c0392b,inset 0 -3px 0 var(--gold,#c8a24a)}
+.cal-day{margin-top:10px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--text,#000) 25%,transparent);display:flex;flex-direction:column;gap:10px}
+.cal-day button{min-height:44px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.cal-day .cd-off{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#c0392b 14%,transparent);border:1px solid color-mix(in srgb,#c0392b 55%,transparent);font-weight:700}
+.cal-day .cd-danger{border:1.5px solid #c0392b;background:transparent;color:#c0392b}
+.cal-day .cd-main{border:0;background:var(--accent,#1a9a85);color:#fff}
+.cal-day .cd-ghost{border:1px solid var(--border,#ccc);background:transparent;color:inherit}
+.cal-day .cd-form{display:none;flex-direction:column;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--border,#ccc)}
+.cal-day .cd-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cal-day .cd-chips button{min-height:40px;padding:0 12px;border:1px solid var(--border,#ccc);background:transparent;color:inherit}
+.cal-day .cd-chips button[aria-pressed=true]{background:var(--accent,#1a9a85);color:#fff;border-color:transparent}
+.cal-day input{min-height:44px;border-radius:12px;border:1px solid var(--border,#ccc);padding:0 12px;font-family:inherit;font-size:14px;background:transparent;color:inherit;box-sizing:border-box;width:100%}
+.cal-day .cd-row{display:flex;gap:8px}.cal-day .cd-row input[type=time]{width:130px;flex:none}
+.cal-day .cd-note{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.cal-day .cd-note b{color:var(--accent,#1a9a85);min-width:62px}.cal-day .cd-note span{flex:1}
+.cal-day .cd-note button{min-height:44px;min-width:44px;border:0;background:transparent;color:#c0392b;font-size:16px}
+.hm-note{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}.hm-note b{color:var(--accent,#1a9a85);min-width:62px}
 .cal-sess div{display:flex;gap:10px}.cal-sess div span:first-child{min-width:62px;color:var(--accent,#1a9a85);font-weight:700}
 </style>
 </head>
@@ -13079,11 +13098,12 @@ function tbSnd(kind) {
       var b=document.createElement('button');b.type='button';b.dataset.i=i;
       var isO=X.OCC.filter(function(o){return o[0]===c.h.m&&o[1]===c.h.d})[0];
       var ns=sessionsOn(c.g,today,sc).length;
-      var cls='cal-c'+(c.g.getDay()===5?' f':'')+(sameDay(c.g,today)?' t':'')+(isO?' o':'')+(ns?' s':'')+(sel&&sameDay(sel,c.g)?' sel':'');
+      var dI=window.tbDayInfo?tbDayInfo(getTodayISO(c.g)):{off:false,notes:[]};
+      var cls='cal-c'+(dI.off?' off':'')+(dI.notes&&dI.notes.length?' nt':'')+(c.g.getDay()===5?' f':'')+(sameDay(c.g,today)?' t':'')+(isO?' o':'')+(ns?' s':'')+(sel&&sameDay(sel,c.g)?' sel':'');
       b.className=cls;
       var big=mode==='h'?c.h.d:c.g.getDate(), small=mode==='h'?c.g.getDate():c.h.d;
       b.innerHTML='<b>'+X.AR(big)+'</b><i>'+X.AR(small)+'</i>';
-      b.setAttribute('aria-label',FULL[c.g.getDay()]+' '+X.AR(c.h.d)+' '+X.M[c.h.m-1]+' الموافق '+c.g.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+(isO?' — '+isO[2]:'')+(ns?' — '+X.AR(ns)+' مواعيد':''));
+      b.setAttribute('aria-label',FULL[c.g.getDay()]+' '+X.AR(c.h.d)+' '+X.M[c.h.m-1]+' الموافق '+c.g.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+(isO?' — '+isO[2]:'')+(dI.off?' — يوم إجازة':'')+(ns?' — '+X.AR(ns)+' مواعيد':'')+(dI.notes&&dI.notes.length?' — '+X.AR(dI.notes.length)+' تذكير':''));
       b.setAttribute('aria-pressed',String(!!(sel&&sameDay(sel,c.g))));
       g.appendChild(b); if(isO) occ.push(isO[2]+' — '+FULL[c.g.getDay()]+' '+c.g.toLocaleDateString('ar-EG',{day:'numeric',month:'long'}));
     });
@@ -13093,8 +13113,8 @@ function tbSnd(kind) {
   var APPT_DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   function sessionsOn(g,today,cache){
     if(typeof getSessionsForDay!=='function'||g<today&&!sameDay(g,today)) return [];
-    var k=g.getDay(); if(cache&&cache[k]) return cache[k];
-    var r=[]; try{r=getSessionsForDay(APPT_DAYS[k])||[]}catch(e){r=[]}
+    var k=getTodayISO(g); if(cache&&cache[k]) return cache[k];
+    var r=[]; try{r=getSessionsForDay(APPT_DAYS[g.getDay()],k)||[]}catch(e){r=[]}
     if(cache) cache[k]=r; return r;
   }
   function adjRow(f,kc){
@@ -13116,6 +13136,7 @@ function tbSnd(kind) {
       if(ss.length>8){var mr=document.createElement('div');mr.textContent='+ '+X.AR(ss.length-8)+' مواعيد أخرى';box.appendChild(mr)}
       el.appendChild(box);
     }
+    if(window.tbDayPanel){ try{ el.appendChild(window.tbDayPanel(sel,function(){render()})) }catch(e){} }
   }
   function goToday(){var t=noon(new Date());sel=t;hc=firstH(t);gc={y:t.getFullYear(),m:t.getMonth()};render()}
   function step(dir){
@@ -13234,6 +13255,134 @@ function tbSnd(kind) {
     setTimeout(auto,2500);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script id="tb-dayoff">
+/* v193: إجازة يوم كامل (إلغاء كل مواعيد التاريخ) + تذكيرات اليوم — داخل التقويم */
+(function(){
+  var KEY='quran_platform_day_notes_v1';
+  function read(){try{var o=JSON.parse(safeStorageGet(KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+  function write(o){
+    var cut=getTodayISO(new Date(Date.now()-120*864e5));
+    Object.keys(o).forEach(function(k){var v=o[k];if(k<cut||!v||(!v.off&&!(v.notes&&v.notes.length)))delete o[k]});
+    safeStorageSet(KEY,JSON.stringify(o));
+  }
+  function refresh(){try{refreshAllViews()}catch(e){} try{renderHome()}catch(e){}}
+  window.tbDayInfo=function(iso){var v=read()[iso]||{};return {off:!!v.off,reason:v.reason||'',notes:Array.isArray(v.notes)?v.notes:[],names:Array.isArray(v.names)?v.names:[]}};
+  window.tbIsDayOff=function(iso){return tbDayInfo(iso).off};
+  window.tbSetDayOff=function(iso,off,reason,names){var o=read();var v=o[iso]||{notes:[]};v.off=!!off;v.reason=off?(reason||''):'';v.names=off?(names||[]):[];o[iso]=v;write(o);refresh()};
+  window.tbAddNote=function(iso,text,time){var o=read();var v=o[iso]||{notes:[]};v.notes=v.notes||[];v.notes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:text,time:time||''});v.notes.sort(function(a,b){return (a.time||'99:99')<(b.time||'99:99')?-1:1});o[iso]=v;write(o);refresh()};
+  window.tbDelNote=function(iso,id){var o=read();var v=o[iso];if(!v)return;v.notes=(v.notes||[]).filter(function(n){return n.id!==id});write(o);refresh()};
+  /* الجلسات: التاريخ المعني = المُمرَّر أو أقرب تاريخ لاسم اليوم */
+  var orig=window.getSessionsForDay;
+  window.getSessionsForDay=function(dayName,iso){
+    try{var d=iso||getNextDateForDayName(dayName); if(d&&tbIsDayOff(d)) return [];}catch(e){}
+    return orig(dayName);
+  };
+  function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function fmt(t){return t&&typeof formatTime12Ar==='function'?formatTime12Ar(t):'—'}
+
+  var REN={'إجازة':'a day off','مناسبة':'an occasion','ظرف طارئ':'an unexpected circumstance','مرض':'illness','سفر':'travel'};
+  function msgFor(name,iso,di){
+    var pr={};try{pr=getStudentProfile(name)}catch(e){}
+    var first=String(name||'').trim().split(/\s+/)[0],day=getArabicDayName(iso);
+    if(pr.lang==='en'){var d=new Date(iso+'T12:00:00');var dn=d.toLocaleDateString('en-US',{weekday:'long'});
+      return 'Assalamu alaikum'+(first?' '+first:'')+', we would like to let you know that the class on '+dn+' ('+iso+') is cancelled'+(di.reason?' due to '+(REN[di.reason]||di.reason):'')+'. We will inform you about a make-up time, in sha Allah.'}
+    return 'السلام عليكم ورحمة الله وبركاته'+(first?' يا '+first:'')+'، نُحيطكم علمًا بإلغاء حلقة يوم '+day+' ('+iso+')'+(di.reason?' بسبب '+di.reason:'')+'، ونسأل الله أن يسهّل الأمور. وسنوافيكم بموعد التعويض إن شاء الله.';
+  }
+  window.tbNotifyDay=async function(iso){
+    var di=tbDayInfo(iso);if(!di.off||!di.names.length){showToast('لا يوجد طلاب لإبلاغهم');return}
+    var nodes=[],intro=h('div',null,'اضغط «واتساب» بجوار كل طالب لفتح رسالة جاهزة له، ويمكنك تعديلها قبل الإرسال.');intro.style.cssText='line-height:1.8';nodes.push(intro);
+    di.names.forEach(function(name){
+      var pr={};try{pr=getStudentProfile(name)}catch(e){}
+      var num=typeof tbPhoneDigits==='function'?tbPhoneDigits(pr.phone,pr.tz):'';var ok=typeof tbPhoneValid==='function'&&tbPhoneValid(num);
+      var row=h('div');row.style.cssText='display:flex;align-items:center;gap:8px;justify-content:space-between';
+      var nm=h('span',null,name);nm.style.cssText='flex:1;font-weight:700';
+      var wa=h('button','secondary',ok?'واتساب':'واتساب (بدون رقم)');wa.type='button';wa.style.cssText='min-height:44px;padding:0 14px';
+      wa.onclick=function(){var t=msgFor(name,iso,di);if(!ok)showToast('لا يوجد رقم واتساب لهذا الطالب. اختر جهة الاتصال من واتساب.');window.open('https://wa.me/'+(ok?num:'')+'?text='+encodeURIComponent(t),'_blank','noopener');wa.textContent='✓ '+(ok?'تم الفتح':'تم الفتح')};
+      row.appendChild(nm);row.appendChild(wa);nodes.push(row);
+    });
+    await tbDialog({title:'إبلاغ الطلاب بإلغاء حلقة '+getArabicDayName(iso),nodes:nodes,cancel:null,buttons:[
+      {label:'نسخ نص الرسالة',cls:'secondary',value:function(){try{navigator.clipboard.writeText(msgFor('',iso,di)).then(function(){showToast('تم نسخ الرسالة')})}catch(e){showToast('تعذّر النسخ')}return undefined}},
+      {label:'تم',value:function(){return true}}]});
+  };
+  var REASONS=['إجازة','مناسبة','ظرف طارئ','مرض','سفر'];
+  window.tbDayPanel=function(g,rerender){
+    var iso=getTodayISO(g),past=iso<getTodayISO(),di=tbDayInfo(iso),box=h('div','cal-day');
+    if(di.off){
+      box.appendChild(h('div','cd-off','🚫 يوم إجازة'+(di.reason?' — '+di.reason:'')+' · أُلغيت كل مواعيد هذا اليوم'));
+      var re=h('button','cd-ghost','إعادة تفعيل مواعيد هذا اليوم');re.type='button';
+      re.onclick=function(){tbSetDayOff(iso,false);showToast('تمت إعادة تفعيل مواعيد اليوم');rerender()};
+      if(di.names.length){var nb=h('button','cd-main','📨 إبلاغ الطلاب بالإلغاء ('+di.names.length+')');nb.type='button';nb.onclick=function(){tbNotifyDay(iso)};box.appendChild(nb);}
+      box.appendChild(re);
+    }else if(!past){
+      var b=h('button','cd-danger','🚫 إلغاء كل مواعيد هذا اليوم (مناسبة / ظرف)');b.type='button';
+      var f=h('div','cd-form'),chips=h('div','cd-chips'),reason=REASONS[0];
+      REASONS.forEach(function(r,i){var c=h('button',null,r);c.type='button';c.setAttribute('aria-pressed',String(i===0));c.onclick=function(){reason=r;chips.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===c))})};chips.appendChild(c)});
+      var ok=h('button','cd-main','تأكيد إلغاء مواعيد اليوم');ok.type='button';
+      ok.onclick=async function(){
+        var n=0,names=[];try{var ss=getSessionsForDay(getArabicDayName(iso),iso);n=ss.length;ss.forEach(function(x){if(names.indexOf(x.name)<0)names.push(x.name)})}catch(e){}
+        var msg='سيتم إلغاء '+(n?n+' موعد':'كل المواعيد')+' ليوم '+getArabicDayName(iso)+' ('+iso+') بسبب: '+reason+'. يمكنك التراجع في أي وقت.';
+        if(typeof tbConfirm==='function'&&!(await tbConfirm(msg,'إلغاء المواعيد')))return;
+        tbSetDayOff(iso,true,reason,names);showToast('تم إلغاء مواعيد اليوم — '+reason);rerender();
+        if(names.length)tbNotifyDay(iso);
+      };
+      f.appendChild(chips);f.appendChild(ok);
+      b.onclick=function(){f.style.display=f.style.display==='flex'?'none':'flex'};
+      box.appendChild(b);box.appendChild(f);
+    }
+    di.notes.forEach(function(n){
+      var r=h('div','cd-note');r.appendChild(h('b',null,n.time?fmt(n.time):'تذكير'));r.appendChild(h('span',null,n.t));
+      var d=h('button',null,'✕');d.type='button';d.setAttribute('aria-label','حذف التذكير');d.onclick=function(){tbDelNote(iso,n.id);rerender()};
+      if(!past)r.appendChild(d);box.appendChild(r);
+    });
+    if(!past){
+      var inp=h('input');inp.type='text';inp.placeholder='تذكير أو موعد خاص (مثال: اجتماع أولياء الأمور)';inp.setAttribute('aria-label','نص التذكير');
+      var tm=h('input');tm.type='time';tm.setAttribute('aria-label','وقت التذكير (اختياري)');
+      var add=h('button','cd-main','＋ إضافة');add.type='button';
+      add.onclick=function(){var t=inp.value.trim();if(!t){inp.focus();return}tbAddNote(iso,t,tm.value);showToast('تمت إضافة التذكير');rerender()};
+      var row=h('div','cd-row');row.appendChild(tm);row.appendChild(add);box.appendChild(inp);box.appendChild(row);
+    }
+    return box;
+  };
+  /* الرئيسية: إجازة + تذكيرات اليوم */
+  var oHome=window.renderHomeToday;
+  if(typeof oHome==='function') window.renderHomeToday=function(){
+    oHome();
+    try{
+      var box=document.getElementById('hmToday'),title=document.getElementById('hmTodayTitle');if(!box)return;
+      var di=tbDayInfo(getTodayISO());
+      if(di.off){ if(title)title.textContent='مواعيد اليوم — إجازة'; box.innerHTML='<div class="hm-empty">🚫 يوم إجازة'+(di.reason?' — '+escapeHTML(di.reason):'')+' · أُلغيت مواعيد اليوم</div>'; }
+      if(di.notes.length){ box.insertAdjacentHTML('beforeend',di.notes.map(function(n){return '<div class="hm-note"><b>'+(n.time?escapeHTML(fmt(n.time)):'تذكير')+'</b><span>'+escapeHTML(n.t)+'</span></div>'}).join('')); }
+    }catch(e){}
+  };
+  var oDs=window.renderDailySchedule;
+  if(typeof oDs==='function') window.renderDailySchedule=function(){
+    oDs();
+    try{var d=typeof dsSelectedDay!=='undefined'?dsSelectedDay:'';var iso=getNextDateForDayName(d);var di=tbDayInfo(iso);
+      var el=document.getElementById('dsSummary');if(el&&di.off)el.textContent='يوم '+d+' ('+iso+'): إجازة'+(di.reason?' — '+di.reason:'')+' · المواعيد ملغاة';}catch(e){}
+  };
+  /* منبّه التذكيرات */
+  function tick(){
+    try{
+      if(typeof alertsEnabled==='function'&&!alertsEnabled())return;
+      var now=new Date(),iso=getTodayISO(now),di=tbDayInfo(iso);if(!di.notes.length)return;
+      var nm=now.getHours()*60+now.getMinutes(),nk='tibyan_notified_note_'+iso,done=[];
+      try{done=JSON.parse(safeStorageGet(nk)||'[]')}catch(e){}
+      var ch=false;
+      di.notes.forEach(function(n){
+        var f=timeToMin(n.time);if(f===null||done.indexOf(n.id)>=0||nm<f||nm>f+10)return;
+        done.push(n.id);ch=true;var msg='تذكير: '+n.t+' ('+fmt(n.time)+')';
+        showApptAlertBanner(msg);showToast(msg);try{playAlertBeep()}catch(e){}
+        try{if('Notification' in window&&Notification.permission==='granted'){var o={body:msg,tag:nk+n.id,icon:'icon-192.png',dir:'rtl',lang:'ar'};
+          if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('تبيان — تذكير',o)}).catch(function(){new Notification('تبيان — تذكير',o)});else new Notification('تبيان — تذكير',o)}}catch(e){}
+      });
+      if(ch)safeStorageSet(nk,JSON.stringify(done));
+    }catch(e){}
+  }
+  setInterval(tick,30000);setTimeout(tick,4000);
+  setTimeout(function(){try{renderHome()}catch(e){}},0);
 })();
 </script>
 </body>
