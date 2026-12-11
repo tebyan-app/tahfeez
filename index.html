@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v160 — عالم الياسمين
+  تِبيان (Tibyan) — الإصدار v195 — شمس شتوية
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -2195,6 +2195,53 @@ body[data-th="clouds"] .bottom-nav{border:0;border-radius:999px;background:color
 body[data-th="clouds"] .bn-quick{box-shadow:0 0 0 3px var(--surface),0 0 0 4.5px #ffd3de,0 6px 14px rgba(255,143,169,.4)}
 body[data-th="clouds"] .bn-item.active svg{background:var(--surface);box-shadow:0 0 0 3px #ffd3de,0 6px 12px rgba(255,143,169,.35)}
 
+/* ===== v195 «شمس شتوية»: شتاء مصري — شمس دافية وغيم ومطر خفيف (طَشّ) وسكاي لاين مصري، وكوباية شاي بالنعناع تنزّل المطر ===== */
+body[data-th="wintersun"]{background:radial-gradient(circle at 90% -3%,rgba(255,206,120,.6) 0,rgba(255,206,120,.2) 22%,transparent 44%),linear-gradient(180deg,#f8f1e3 0,#efe6d2 100%) fixed}
+body[data-th="wintersun"].night-mode{background:radial-gradient(circle at 90% -3%,rgba(241,201,131,.16) 0,rgba(241,201,131,.05) 24%,transparent 44%),linear-gradient(180deg,#161d26 0,#0f151c 100%) fixed}
+body[data-th="wintersun"] .app-header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='30' viewBox='0 0 260 30'%3E%3Cg fill='%23fff' fill-opacity='.15'%3E%3Cpath d='M19.2 30C20 24 21 18 23 12L25 12.6C23 18 22 24 21.2 30Z'/%3E%3Cpath d='M24 12C16 6 8 8 4 14 10 10 16 10 24 12Z'/%3E%3Cpath d='M24 12C20 3 12 1 7 4 14 4 19 7 24 12Z'/%3E%3Cpath d='M24 12C28 3 36 2 40 6 33 6 28 8 24 12Z'/%3E%3Cpath d='M24 12C32 8 40 10 43 17 38 12 31 11 24 12Z'/%3E%3Crect x='68' y='9' width='4' height='21'/%3E%3Crect x='66' y='15' width='8' height='1.8'/%3E%3Cpath d='M68.4 9L70 1 71.6 9Z'/%3E%3Crect x='92' y='20' width='36' height='10'/%3E%3Cpath d='M96 20A14 12 0 0 1 124 20Z'/%3E%3Crect x='109.4' y='3.5' width='1.2' height='5'/%3E%3Ccircle cx='110' cy='3' r='1.5'/%3E%3Cpath d='M146 30L176 11 206 30Z'/%3E%3Cpath d='M192 30L210 19 228 30Z'/%3E%3Cpath d='M243.2 30C244 24 245 19 247 14L249 14.6C247 19 246 24 245.2 30Z'/%3E%3Cpath d='M248 14C241 9 234 11 231 16 236 13 242 13 248 14Z'/%3E%3Cpath d='M248 14C245 6 238 5 234 8 240 8 244 10 248 14Z'/%3E%3Cpath d='M248 14C251 6 258 5 262 9 256 8 252 10 248 14Z'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom/208px 24px,radial-gradient(ellipse 70% 90% at 84% 140%,rgba(255,206,120,.6) 0,rgba(255,206,120,.18) 46%,transparent 70%),linear-gradient(180deg,var(--hdr1),var(--hdr2));box-shadow:0 6px 18px rgba(35,70,95,.28)}
+body[data-th="wintersun"] .panel{border:1px solid var(--border);background-image:linear-gradient(180deg,rgba(255,247,226,.9),rgba(255,247,226,0) 46px);box-shadow:0 8px 22px rgba(110,90,50,.12)}
+body[data-th="wintersun"].night-mode .panel{background-image:linear-gradient(180deg,rgba(255,214,150,.06),rgba(255,214,150,0) 46px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+body[data-th="wintersun"] .stat-pill{background:var(--accent-soft);border-color:transparent;color:var(--th-text)}
+body[data-th="wintersun"] .bottom-nav{background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--border);box-shadow:0 8px 22px rgba(110,90,50,.18)}
+body[data-th="wintersun"] .bn-item.active svg{background:var(--gold-soft);border-radius:12px;box-shadow:0 0 0 4px var(--gold-soft)}
+/* المطر: ٣ طبقات خفيفة + طبقة «نوّة» تظهر عند الضغط على كوباية الشاي (transform فقط → خفيف) */
+#tbRain{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}
+body[data-rain="on"] #tbRain,body[data-th="wintersun"]:not([data-rain="off"]) #tbRain{display:block}
+#tbRain::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(70,95,115,.14),rgba(70,95,115,0) 55%);opacity:0;transition:opacity .9s}
+#tbRain.storm::before{opacity:1}
+#tbRain i{position:absolute;left:0;top:-520px;width:calc(100% + 130px);height:calc(100% + 520px);background-repeat:repeat;will-change:transform}
+#tbRain i:nth-child(1){background-size:80px 300px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='300' viewBox='0 0 80 300'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round'%3E%3Cline x1='62' y1='20' x2='54' y2='50'/%3E%3Cline x1='22' y1='135' x2='14' y2='165'/%3E%3Cline x1='46' y1='238' x2='38' y2='268'/%3E%3C/g%3E%3C/svg%3E")}
+body.night-mode #tbRain i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='300' viewBox='0 0 80 300'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round'%3E%3Cline x1='62' y1='20' x2='54' y2='50'/%3E%3Cline x1='22' y1='135' x2='14' y2='165'/%3E%3Cline x1='46' y1='238' x2='38' y2='268'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(2){background-size:120px 400px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='400' viewBox='0 0 120 400'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.3' stroke-linecap='round'%3E%3Cline x1='100' y1='40' x2='88' y2='80'/%3E%3Cline x1='36' y1='170' x2='24' y2='210'/%3E%3Cline x1='78' y1='310' x2='66' y2='350'/%3E%3C/g%3E%3C/svg%3E")}
+body.night-mode #tbRain i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='400' viewBox='0 0 120 400'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.3' stroke-linecap='round'%3E%3Cline x1='100' y1='40' x2='88' y2='80'/%3E%3Cline x1='36' y1='170' x2='24' y2='210'/%3E%3Cline x1='78' y1='310' x2='66' y2='350'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(3){background-size:130px 520px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='520' viewBox='0 0 130 520'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.7' stroke-linecap='round'%3E%3Cline x1='104' y1='60' x2='91' y2='112'/%3E%3Cline x1='40' y1='260' x2='27' y2='312'/%3E%3C/g%3E%3C/svg%3E")}
+body.night-mode #tbRain i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='520' viewBox='0 0 130 520'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.7' stroke-linecap='round'%3E%3Cline x1='104' y1='60' x2='91' y2='112'/%3E%3Cline x1='40' y1='260' x2='27' y2='312'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(4){background-size:60px 220px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='220' viewBox='0 0 60 220'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round'%3E%3Cline x1='50' y1='14' x2='43' y2='40'/%3E%3Cline x1='18' y1='70' x2='11' y2='96'/%3E%3Cline x1='38' y1='128' x2='31' y2='154'/%3E%3Cline x1='10' y1='180' x2='3' y2='206'/%3E%3C/g%3E%3C/svg%3E")}
+body.night-mode #tbRain i:nth-child(4){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='220' viewBox='0 0 60 220'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round'%3E%3Cline x1='50' y1='14' x2='43' y2='40'/%3E%3Cline x1='18' y1='70' x2='11' y2='96'/%3E%3Cline x1='38' y1='128' x2='31' y2='154'/%3E%3Cline x1='10' y1='180' x2='3' y2='206'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(1){animation:tbRainA 1.5s linear infinite}
+#tbRain i:nth-child(2){animation:tbRainB 1.9s linear infinite}
+#tbRain i:nth-child(3){animation:tbRainC 2.3s linear infinite}
+#tbRain i:nth-child(4){animation:tbRainD .65s linear infinite;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+#tbRain.storm i:nth-child(4){opacity:1;visibility:visible;transition:opacity .5s}
+@keyframes tbRainA{to{transform:translate3d(-80px,300px,0)}}
+@keyframes tbRainB{to{transform:translate3d(-120px,400px,0)}}
+@keyframes tbRainC{to{transform:translate3d(-130px,520px,0)}}
+@keyframes tbRainD{to{transform:translate3d(-60px,220px,0)}}
+@media (prefers-reduced-motion:reduce){#tbRain i{animation:none}}
+body[data-aur-lite="1"] #tbRain i:nth-child(3){display:none}
+/* كوباية الشاي بالنعناع: مكان شعار الكتاب لما المطر شغّال، وكل ضغطة بخار + مطر أشد */
+.brand #tbTea{display:none;flex:none;width:44px;height:48px;padding:0;margin:0;border:0;border-radius:12px;background:none;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform-origin:50% 95%;position:relative}
+.brand #tbTea svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+body[data-rain="on"] .brand #tbTea,body[data-th="wintersun"]:not([data-rain="off"]) .brand #tbTea{display:block}
+body[data-rain="on"] #tbTea~.brand-mark,body[data-th="wintersun"]:not([data-rain="off"]) #tbTea~.brand-mark{display:none}
+.brand #tbTea.pop{animation:tbTeaPop .45s ease-out}
+@keyframes tbTeaPop{0%{transform:scale(1)}30%{transform:scale(1.14,.9)}60%{transform:scale(.96,1.07)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){#tbTea .stm path{animation:tbSteam 2.8s ease-in-out infinite}#tbTea .stm path:nth-child(2){animation-delay:.7s}#tbTea .stm path:nth-child(3){animation-delay:1.4s}}
+@keyframes tbSteam{0%,100%{opacity:.25;transform:translateY(1px)}50%{opacity:.85;transform:translateY(-2px)}}
+#tbFx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#tbFx .tbs{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 72%);filter:blur(1.5px);will-change:transform,opacity}
+#tbFlash{position:fixed;inset:0;z-index:61;background:#fff;opacity:0;pointer-events:none}
+@media print{#tbRain,#tbFx,#tbFlash,#tbTea{display:none!important}}
 @media print{.qa-menu,.qa-back{display:none !important}}
 </style>
 <style id="mgx-style">
@@ -2400,6 +2447,7 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 <header class="app-header">
   <div class="app-header-inner">
     <div class="brand">
+      <button type="button" id="tbTea" aria-label="كوباية شاي بالنعناع — اضغط ليبدأ المطر" title="اضغط عليّ ☕"><svg viewBox="0 0 48 52" width="44" height="48" aria-hidden="true"><defs><linearGradient id="tbTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaa73f"/><stop offset="1" stop-color="#b4601a"/></linearGradient></defs><g class="stm" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M19 13c-3-3 3-5 0-9"/><path d="M26 14c-3-3 3-5 0-10"/><path d="M33 13c-3-3 3-5 0-8"/></g><ellipse cx="25" cy="47" rx="18" ry="4" fill="#f6f1e6" stroke="#c9b27a" stroke-width="1.2"/><ellipse cx="25" cy="46" rx="11" ry="2.1" fill="#e2d8bf"/><path d="M13 19h24l-2.6 25a3 3 0 0 1-3 2.4H18.6a3 3 0 0 1-3-2.4z" fill="rgba(255,255,255,.38)" stroke="#eef5f8" stroke-width="1.4"/><path d="M14.4 24h21.2l-2 19.2a2.3 2.3 0 0 1-2.3 2H18.7a2.3 2.3 0 0 1-2.3-2z" fill="url(#tbTg)"/><path d="M18 27l1.4 13" stroke="rgba(255,255,255,.75)" stroke-width="1.7" stroke-linecap="round"/><path d="M30 21c2-5 6-6.5 8.5-5.2-1 4.2-4.4 6.2-8.5 5.2z" fill="#46a862"/><path d="M27 22c0-5-3-7.4-6.4-7.2 0 4 2.2 7.2 6.4 7.2z" fill="#5cc27a"/></svg></button>
       <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M12 6.6C10.5 5.4 8.3 4.8 5 4.8v12.4c3.3 0 5.5.6 7 1.8 1.5-1.2 3.7-1.8 7-1.8V4.8c-3.3 0-5.5.6-7 1.8z"/><path d="M12 6.6V19"/></svg>
       </div>
@@ -2450,6 +2498,11 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
             <div class="mx-btns" role="radiogroup" aria-label="الخلفية" style="margin-top:6px">
               <button type="button" class="secondary" data-mx="aur:off" role="radio">خلفية ثابتة</button>
               <button type="button" class="secondary" data-mx="aur:on" role="radio">أورورا متحركة</button>
+            </div>
+            <div class="mx-btns" role="radiogroup" aria-label="المطر" style="margin-top:6px">
+              <button type="button" class="secondary" data-mx="rain:auto" role="radio">مطر مع ثيم الشتاء</button>
+              <button type="button" class="secondary" data-mx="rain:on" role="radio">مطر دائمًا 🌧</button>
+              <button type="button" class="secondary" data-mx="rain:off" role="radio">بدون مطر</button>
             </div>
             <div class="mx-btns" role="radiogroup" aria-label="ثيم حسب وقت اليوم" style="margin-top:6px">
               <button type="button" class="secondary" data-mx="auto:off" role="radio">ثيم ثابت</button>
@@ -7564,6 +7617,10 @@ function applyPalette(pal){
    كل ثيم: لون أساسي (h,s) يُشتق منه الوضع المقابل تلقائيًا، و day/night تعديلات يدوية للوضع الأصلي،
    و dark=true يعني إن الثيم ليلي بطبيعته، و shape هي الحواف. */
 const THEMES = {
+  wintersun:{name:'شمس شتوية',h:32,s:42,dark:false,shape:{r:'26px',rs:'15px'},
+    day:{'--primary':'#2b4f63','--primary-2':'#3a6a84','--accent':'#3a6a84','--accent-soft':'#fbefd6','--gold':'#d99a2b','--gold-soft':'#fcefcf','--bg':'#f6efe1','--surface':'#fffdf8','--surface-2':'#faf4e6','--border':'#e8dcc3','--border-strong':'#d6c59f','--text':'#2b2a26','--muted':'#7a705e','--th-bg':'#f0e6cd','--th-text':'#2b4f63','--row-alt':'#faf5e8','--btn2-bg':'#f3ead3','--btn2-border':'#dfd0aa','--hdr1':'#2f5468','--hdr2':'#5f8ca3','--hero2':'#4a7890','--toast-bg':'#263a46'},
+    night:{'--primary':'#f1c983','--primary-2':'#3c6a86','--accent':'#4c8fb5','--accent-soft':'rgba(76,143,181,.16)','--gold':'#f1c983','--gold-soft':'rgba(241,201,131,.13)','--bg':'#141a22','--surface':'#1b232d','--surface-2':'#202a36','--border':'#2b3745','--border-strong':'#3a4a5c','--text':'#efe9dc','--muted':'#9aa3ad','--th-bg':'#222d3a','--th-text':'#f1c983','--row-alt':'#18202a','--btn2-bg':'#222d3a','--btn2-border':'#334355','--hdr1':'#1a2733','--hdr2':'#2d4a63','--hero2':'#2b4a63','--toast-bg':'#0a0e13'},
+    sw:['#2f5468','#d99a2b','#f6efe1']},
   mihrab:{name:'محراب أنيق',h:165,s:55,dark:false,shape:{r:'16px',rs:'10px'},
     day:{'--primary':'#0b3d36','--primary-2':'#0f5a4e','--accent':'#1a8a76','--accent-soft':'#e8f4ef','--gold':'#b98a3e','--gold-soft':'#f6efdd','--bg':'#f7f2e6','--surface':'#fffdf7','--surface-2':'#faf5e8','--border':'#e3d6b3','--border-strong':'#cdbb88','--text':'#1b2b26','--muted':'#6d7a6f','--th-bg':'#f1e8cf','--th-text':'#0b3d36','--row-alt':'#fcf8ec','--btn2-bg':'#f3ebd3','--btn2-border':'#dccb98','--hdr1':'#0b3d36','--hdr2':'#145348','--hero2':'#1a6b5c'},
     sw:['#0b3d36','#c8a24a','#f7f2e6']},
@@ -12361,7 +12418,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v160', REL = 'عالم الياسمين';
+  const VER = 'v195', REL = 'شمس شتوية';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -12460,8 +12517,8 @@ function tbSnd(kind) {
 
 /* ===== v167: زجاجي + أورورا + ثيم حسب وقت اليوم ===== */
 (function () {
-  const K = { surf: 'quran_platform_mx_surf_v1', aur: 'quran_platform_mx_aur_v1', auto: 'quran_platform_mx_auto_v1', chars: 'quran_platform_mx_chars_v1' };
-  const DEF = { surf: 'flat', aur: 'off', auto: 'off', chars: 'auto' };
+  const K = { surf: 'quran_platform_mx_surf_v1', aur: 'quran_platform_mx_aur_v1', auto: 'quran_platform_mx_auto_v1', chars: 'quran_platform_mx_chars_v1', rain: 'quran_platform_mx_rain_v1' };
+  const DEF = { surf: 'flat', aur: 'off', auto: 'off', chars: 'auto', rain: 'auto' };
   const LOW = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   const PH = {
     dawn:   { h: 258, s: 40, night: false, name: 'الفجر' },
@@ -12523,6 +12580,8 @@ function tbSnd(kind) {
     b.setAttribute('data-aur', get('aur'));
     b.setAttribute('data-chars', get('chars') === 'on' ? 'on' : 'auto');
     b.setAttribute('data-aur-lite', LOW ? '1' : '0');
+    b.setAttribute('data-rain', get('rain'));
+    if (!document.getElementById('tbRain')) { const rn = document.createElement('div'); rn.id = 'tbRain'; rn.setAttribute('aria-hidden', 'true'); rn.innerHTML = '<i></i><i></i><i></i><i></i>'; b.appendChild(rn); }
     document.querySelectorAll('#mxRow [data-mx]').forEach(btn => {
       const [k, v] = btn.dataset.mx.split(':');
       btn.setAttribute('aria-checked', get(k) === v ? 'true' : 'false');
@@ -12543,6 +12602,14 @@ function tbSnd(kind) {
   }
   document.querySelectorAll('#mxRow [data-mx]').forEach(btn => btn.addEventListener('click', () => { const [k, v] = btn.dataset.mx.split(':'); setOpt(k, v); }));
   paint();
+  /* تلميحة شتوية مرة واحدة (ديسمبر–فبراير) لمن لم يجرّب الثيم */
+  try {
+    const mo = new Date().getMonth();
+    if ((mo === 11 || mo <= 1) && !safeStorageGet('quran_platform_winter_hint_v1') && document.body.getAttribute('data-th') !== 'wintersun') {
+      safeStorageSet('quran_platform_winter_hint_v1', '1');
+      setTimeout(() => { if (typeof showToast === 'function') showToast('☁ جرّب ثيم «شمس شتوية» (شتاء مصري) من الثيمات'); }, 5000);
+    }
+  } catch (e) {}
   if (get('auto') === 'on') applyPhase();
   setInterval(applyPhase, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) applyPhase(); });
@@ -12551,6 +12618,67 @@ function tbSnd(kind) {
   if (addBtn) addBtn.addEventListener('click', () => setTimeout(() => {
     try { if (!tbAudience() && allStudentNames().length && !document.querySelector('.modal-card')) askAudienceOnce(); } catch (e) {}
   }, 500));
+})();
+</script>
+<script>
+/* ===== v195: كوباية الشاي — كل ضغطة بخار + مطر أشد (وأحيانًا برق ونوّة) ومقولة الشهر القبطي ===== */
+(function () {
+  const btn = document.getElementById('tbTea'); if (!btn) return;
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LOW = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+  const fx = document.createElement('div'); fx.id = 'tbFx'; fx.setAttribute('aria-hidden', 'true'); document.body.appendChild(fx);
+  const fl = document.createElement('div'); fl.id = 'tbFlash'; fl.setAttribute('aria-hidden', 'true'); document.body.appendChild(fl);
+  const R = Math.random, MAX = LOW ? 14 : 28;
+  let taps = 0, idle = 0, storm = 0, active = 0, rmToast = false;
+  /* مقولات الأشهر القبطية (التواريخ تقريبية ±يوم) */
+  function copt() {
+    const d = new Date(), m = d.getMonth() + 1, k = d.getDate();
+    if ((m === 11 && k >= 10) || (m === 12 && k <= 9)) return ['هاتور', 'هاتور أبو الدهب المنثور'];
+    if ((m === 12 && k >= 10) || (m === 1 && k <= 8)) return ['كيهك', 'كيهك صباحك مساك'];
+    if ((m === 1 && k >= 9) || (m === 2 && k <= 7)) return ['طوبة', 'طوبة تخلي الصبية كركوبة'];
+    if ((m === 2 && k >= 8) || (m === 3 && k <= 9)) return ['أمشير', 'أمشير أبو الزعابير الكتيرة'];
+    return null;
+  }
+  const LINES = ['☕ كوباية شاي بالنعناع تظبّط الدنيا', '🧣 البس تقيل، الجو برد بالليل', '🌧 مطر خفيف.. افتكر الشمسية', '🍠 ريحة البطاطا في الجو'];
+  function say() {
+    if (typeof showToast !== 'function') return;
+    const c = copt();
+    if (taps === 1 && c) showToast('📅 شهر ' + c[0] + ' — «' + c[1] + '»');
+    else if (taps % 6 === 0) showToast(LINES[Math.floor(R() * LINES.length)]);
+  }
+  function steam() {
+    const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .3, n = LOW ? 4 : 8;
+    for (let i = 0; i < n && active < MAX; i++) {
+      const e = document.createElement('span'), sz = 10 + R() * 12, sw = (R() - .5) * 34;
+      e.className = 'tbs'; e.style.width = e.style.height = sz + 'px'; fx.appendChild(e); active++;
+      const x = cx - sz / 2 + (R() - .5) * 10;
+      const a = e.animate([
+        { transform: `translate(${x}px,${cy}px) scale(.4)`, opacity: 0 },
+        { transform: `translate(${x + sw * .3}px,${cy - 22}px) scale(1)`, opacity: .9, offset: .22 },
+        { transform: `translate(${x + sw}px,${cy - 70 - R() * 50}px) scale(2)`, opacity: 0 }
+      ], { duration: 1300 + R() * 900, delay: i * 85, easing: 'ease-out', fill: 'both' });
+      a.onfinish = a.oncancel = () => { e.remove(); active = Math.max(0, active - 1); };
+    }
+  }
+  function rainUp() {
+    const rn = document.getElementById('tbRain'); if (!rn) return;
+    rn.classList.add('storm'); clearTimeout(storm);
+    storm = setTimeout(() => rn.classList.remove('storm'), 4200);
+  }
+  function lightning() {
+    fl.animate([{ opacity: 0 }, { opacity: .42 }, { opacity: 0 }, { opacity: .24 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+    try { if (navigator.vibrate) navigator.vibrate([18, 50, 18]); } catch (e) {}
+    if (typeof showToast === 'function') showToast('⛈ نوّة جاية! خد الشمسية');
+  }
+  btn.addEventListener('click', () => {
+    taps++; clearTimeout(idle); idle = setTimeout(() => { taps = 0; }, 9000);
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+    if (RM) { if (!rmToast && typeof showToast === 'function') { rmToast = true; showToast('تقليل الحركة مفعّل في جهازك، فالمطر والبخار المتحرك متوقفين'); } return; }
+    btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+    setTimeout(() => btn.classList.remove('pop'), 480);
+    steam(); rainUp();
+    if (taps % 7 === 0) lightning(); else say();
+  });
 })();
 </script>
 <script>
