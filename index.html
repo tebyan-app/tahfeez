@@ -1093,6 +1093,78 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
 @media (max-width:560px){.pt-next{font-size:28px}.pt-count{font-size:30px}.pt-arc{width:150px;opacity:.7}.pt-list{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.pt-bar i,.pt-row{transition:none}}
 
+/* ===== v195: «مواقيت أحسن» — قرص اليوم + هيرو العدّ + صفوف مدمجة + أذان لكل صلاة ===== */
+.pt-hero{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
+.pt-head{flex:1 1 0;min-width:0;gap:4px;padding-top:0}
+.pt-next{font-size:40px;line-height:1.1}
+.pt-big{font-size:30px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.pt-big small{font-size:16px;font-weight:500;margin-inline-start:4px}
+.pt-pill{display:inline-block;align-self:flex-start;margin-top:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);font-size:14px;font-weight:800;color:#fff}
+.pt-at{color:rgba(255,255,255,.82);margin-top:4px}
+.pt-hijri{color:rgba(255,255,255,.7)}
+.pt-hero .pt-bar{flex:0 0 100%}
+.tb-dial{direction:ltr;flex:none;overflow:visible}
+#ptDial{width:132px;height:132px}
+.hj-moonwrap{position:relative;flex:none}
+.tb-ring{position:absolute;inset:-14px;width:104px;height:104px;pointer-events:none}
+@media (max-width:350px){#ptDial{width:124px;height:124px}.tb-ring{inset:-11px;width:82px;height:82px}}
+#ptList{display:flex;flex-direction:column;gap:0;margin-bottom:12px}
+#ptList .pt-row{height:52px;padding:0 14px 0 2px;border:1.5px solid transparent;background:none;border-radius:999px;box-shadow:none;transform:none;gap:0}
+#ptList .pt-row.next{background:var(--gold-soft);border-color:var(--primary-2)}
+#ptList .pt-row.now{background:none;border-color:transparent;box-shadow:none;transform:none}
+#ptList .pt-row.now .pt-name{color:var(--primary)}
+#ptList .pt-row.now .pt-time{color:var(--text)}
+#ptList .pt-row.now .pt-name::after{content:"الآن";font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--primary);margin-inline-start:8px}
+#ptList .pt-row.past{opacity:.5}
+#ptList .pt-name{flex:1;font-size:17px;padding-inline-start:6px}
+.pt-name em{font-style:normal;font-size:12px;font-weight:500;color:var(--muted);margin-inline-start:8px}
+#ptList .pt-time{font-size:17px;white-space:nowrap}
+.pt-time b{font-weight:800}
+.pt-time small{font-size:13px;font-weight:500;color:var(--muted);margin-inline-start:4px}
+.pt-row.mute .pt-name,.pt-row.mute .pt-time{color:var(--muted)}
+.pt-snd{flex:none;width:44px;height:44px;margin:0;padding:10px;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--primary-2);cursor:pointer;min-height:0}
+.pt-snd svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pt-snd.off{color:var(--muted)}
+.pt-snd.dis{opacity:.55;cursor:default}
+#ptList.gnoff .pt-snd:not(.dis){opacity:.5}
+.pt-sep{border-top:2px dashed var(--border-strong,var(--border));margin:6px 18px 8px}
+.hj-card .hm-hero-main{display:flex!important;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.hm-pn{font-size:18px;font-weight:800}
+.hm-pt{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.hm-pl{font-style:normal;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
+
+@media (min-width:900px){
+#tbRain i:nth-child(1){background-size:136px 510px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='510' viewBox='0 0 136 510'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.38' stroke-linecap='round'%3E%3Cline x1='105' y1='34' x2='91' y2='85'/%3E%3Cline x1='37' y1='230' x2='23' y2='281'/%3E%3Cline x1='78' y1='405' x2='64' y2='456'/%3E%3C/g%3E%3C/svg%3E");animation-name:tbRainDeskLayer1}
+body.night-mode #tbRain i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='510' viewBox='0 0 136 510'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.38' stroke-linecap='round'%3E%3Cline x1='105' y1='34' x2='91' y2='85'/%3E%3Cline x1='37' y1='230' x2='23' y2='281'/%3E%3Cline x1='78' y1='405' x2='64' y2='456'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(2){background-size:204px 680px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='204' height='680' viewBox='0 0 204 680'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.62' stroke-linecap='round'%3E%3Cline x1='170' y1='68' x2='150' y2='136'/%3E%3Cline x1='61' y1='289' x2='41' y2='357'/%3E%3Cline x1='133' y1='527' x2='113' y2='595'/%3E%3C/g%3E%3C/svg%3E");animation-name:tbRainDeskLayer2}
+body.night-mode #tbRain i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='204' height='680' viewBox='0 0 204 680'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.62' stroke-linecap='round'%3E%3Cline x1='170' y1='68' x2='150' y2='136'/%3E%3Cline x1='61' y1='289' x2='41' y2='357'/%3E%3Cline x1='133' y1='527' x2='113' y2='595'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(3){background-size:221px 884px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='221' height='884' viewBox='0 0 221 884'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='2.12' stroke-linecap='round'%3E%3Cline x1='177' y1='102' x2='155' y2='190'/%3E%3Cline x1='68' y1='442' x2='46' y2='530'/%3E%3C/g%3E%3C/svg%3E");animation-name:tbRainDeskLayer3}
+body.night-mode #tbRain i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='221' height='884' viewBox='0 0 221 884'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='2.12' stroke-linecap='round'%3E%3Cline x1='177' y1='102' x2='155' y2='190'/%3E%3Cline x1='68' y1='442' x2='46' y2='530'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(4){background-size:102px 374px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='102' height='374' viewBox='0 0 102 374'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cline x1='85' y1='24' x2='73' y2='68'/%3E%3Cline x1='31' y1='119' x2='19' y2='163'/%3E%3Cline x1='65' y1='218' x2='53' y2='262'/%3E%3Cline x1='17' y1='306' x2='5' y2='350'/%3E%3C/g%3E%3C/svg%3E");animation-name:tbRainDeskLayer4}
+body.night-mode #tbRain i:nth-child(4){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='102' height='374' viewBox='0 0 102 374'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cline x1='85' y1='24' x2='73' y2='68'/%3E%3Cline x1='31' y1='119' x2='19' y2='163'/%3E%3Cline x1='65' y1='218' x2='53' y2='262'/%3E%3Cline x1='17' y1='306' x2='5' y2='350'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i{left:0;top:-900px;width:calc(100% + 230px);height:calc(100% + 900px)}
+}
+@keyframes tbRainDeskLayer1{to{transform:translate3d(-136px,510px,0)}}
+@keyframes tbRainDeskLayer2{to{transform:translate3d(-204px,680px,0)}}
+@keyframes tbRainDeskLayer3{to{transform:translate3d(-221px,884px,0)}}
+@keyframes tbRainDeskLayer4{to{transform:translate3d(-102px,374px,0)}}
+@media (min-width:900px){
+#homeScreen.active{display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:0 22px;align-items:start}
+#homeScreen.active>*{grid-column:2}
+#homeScreen.active>.hj-card{grid-column:1;grid-row:1/span 10;position:sticky;top:76px;margin:0}
+body .pal-pop{width:min(480px,calc(100vw - 20px))}
+body #thRow{grid-template-columns:repeat(4,1fr)}
+#prayerTimes.active{display:grid;grid-template-columns:minmax(360px,1fr) minmax(420px,560px);gap:8px 28px;align-items:start}
+#prayerTimes.active>*{grid-column:1/-1}
+#prayerTimes.active>.pt-hero{grid-column:1;grid-row:2;flex-direction:column;justify-content:center;text-align:center;padding:32px 24px 26px;gap:12px}
+#prayerTimes.active>#ptList{grid-column:2;grid-row:2;margin-bottom:0}
+#prayerTimes .pt-head{align-items:center;flex:none}
+#prayerTimes .pt-pill{align-self:center}
+#prayerTimes .pt-next{font-size:50px}
+#prayerTimes .pt-big{font-size:38px}
+#ptDial{order:-1;width:240px;height:240px}
+#prayerTimes .pt-hero .pt-bar{flex:none;width:100%}
+}
 /* أيقونة الماء العائمة: دايمًا ظاهرة، وتنبّه كل ساعة */
 .water-fab{display:inline-flex;width:64px;height:64px;border-radius:20px;opacity:.85;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:opacity .3s ease,width .3s ease,height .3s ease;animation:none}
 .water-fab:active{cursor:grabbing}
@@ -2236,7 +2308,7 @@ body[data-th="wintersun"] .bottom-nav{background:color-mix(in srgb,var(--surface
 body[data-th="wintersun"] .bn-item.active svg{background:var(--gold-soft);border-radius:12px;box-shadow:0 0 0 4px var(--gold-soft)}
 /* المطر: ٣ طبقات خفيفة + طبقة «نوّة» تظهر عند الضغط على كوباية الشاي (transform فقط → خفيف) */
 #tbRain{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}
-body[data-rain="on"] #tbRain,body[data-th="wintersun"]:not([data-rain="off"]) #tbRain{display:block}
+body[data-rain="on"] #tbRain,body[data-th="wintersun"][data-rain="auto"][data-wx="rain"] #tbRain,#tbRain.show{display:block}
 #tbRain::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(70,95,115,.14),rgba(70,95,115,0) 55%);opacity:0;transition:opacity .9s}
 #tbRain.storm::before{opacity:1}
 #tbRain i{position:absolute;left:0;top:-520px;width:calc(100% + 130px);height:calc(100% + 520px);background-repeat:repeat;will-change:transform}
@@ -2533,8 +2605,8 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
                 <button type="button" class="secondary" data-mx="aur:on" role="radio">أورورا</button>
               </div></div>
             <div class="mx-line"><span class="mx-lbl">المطر 🌧</span>
-              <div class="mx-btns" role="radiogroup" aria-label="المطر (تلقائي مع ثيم الشتاء)">
-                <button type="button" class="secondary" data-mx="rain:auto" role="radio">تلقائي</button>
+              <div class="mx-btns" role="radiogroup" aria-label="المطر (حسب الطقس الفعلي مع ثيم الشتاء)">
+                <button type="button" class="secondary" data-mx="rain:auto" role="radio">حسب الطقس</button>
                 <button type="button" class="secondary" data-mx="rain:on" role="radio">دائمًا</button>
                 <button type="button" class="secondary" data-mx="rain:off" role="radio">بدون</button>
               </div></div>
@@ -2603,7 +2675,7 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
   <section id="homeScreen" class="panel active" role="tabpanel">
   <section class="hj-card" id="hjCard" aria-label="التاريخ الهجري">
     <i class="hj-ring a"></i><i class="hj-ring b"></i><i class="hj-ring c"></i>
-    <div class="hj-top"><div class="hj-moon" id="hjMoon" aria-hidden="true"></div>
+    <div class="hj-top"><div class="hj-moonwrap"><div class="hj-moon" id="hjMoon" aria-hidden="true"></div><svg class="tb-dial tb-ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><path class="d-arc" fill="none" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/><g class="d-dots"></g><circle class="d-now" r="7" fill="#fff" stroke="#d99a2b" stroke-width="3"/></svg></div>
       <div class="hj-txt"><small>التاريخ الهجري</small><strong id="hjDate">—</strong><span id="hjYear"></span></div></div>
     <i class="hj-line"></i>
     <div class="hj-row" id="hjRow"></div>
@@ -3046,9 +3118,9 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
   <section id="prayerTimes" class="panel" role="tabpanel">
     <div class="panel-top"><h2>🕌 مواقيت الصلاة</h2></div>
     <div class="pt-hero">
-      <svg class="pt-arc" viewBox="-14 -10 228 116" aria-hidden="true"><path d="M10 84 A90 80 0 0 1 190 84" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="3 5"/><line x1="0" y1="84" x2="200" y2="84" stroke="rgba(255,255,255,.18)"/><circle id="ptSun" r="7" cx="190" cy="84" fill="#f3dfa8"/><circle id="ptSunGlow" r="13" cx="190" cy="84" fill="#f3dfa8" opacity=".22"/></svg>
-      <div class="pt-head"><span class="pt-label" id="ptLabel">الصلاة القادمة</span><span class="pt-next" id="ptNext">—</span><span class="pt-at" id="ptAt"></span><span class="pt-hijri" id="ptHijri"></span></div>
-      <div class="pt-count" id="ptCount">--:--:--</div>
+      <div class="pt-head"><span class="pt-label" id="ptLabel">الصلاة الجاية</span><span class="pt-next" id="ptNext">—</span><span class="pt-big" id="ptBig"></span><span class="pt-pill" id="ptPill">—</span><span class="pt-at" id="ptAt"></span><span class="pt-hijri" id="ptHijri"></span></div>
+      <svg class="tb-dial" id="ptDial" viewBox="0 0 160 160" role="img" aria-label="قرص اليوم: الشروق والغروب ومواقيت الصلاة وطور القمر"><circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/><path class="d-arc" fill="none" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/><g class="d-dots"></g><circle cx="80" cy="80" r="31" fill="#1f3a4b" opacity=".6"/><g transform="translate(80 80) rotate(-25)"><path class="d-lit" fill="#eaf3f8"/></g><circle class="d-now" r="6.5" fill="#fff" stroke="#d99a2b" stroke-width="2.5"/></svg>
+      <div class="pt-count" id="ptCount" hidden>--:--:--</div>
       <div class="pt-bar"><i id="ptBar"></i></div>
     </div>
     <div class="pt-list" id="ptList"></div>
@@ -6617,6 +6689,7 @@ function buildStudentLink(name) {
   try { d.g = tbGardenFor(name); } catch (e) {}
   if (safeStorageGet('tb_board') !== '0') { try { const bd = tbBoardFor(name); if (bd && bd.r.length) d.b = bd; } catch (e) {} }
   const tw = safeStorageGet(TB_TEACHER_WA_KEY) || ''; if (tw) d.w = tw;
+  try { const L = ptLoc(); if (L && isFinite(L.lat) && isFinite(L.lng)) d.x = [Math.round(L.lat * 10) / 10, Math.round(L.lng * 10) / 10]; } catch (e) {}
   return location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, '') + 'student.html#d=' + tbB64url(d);
 }
 async function shareStudentLink(name) {
@@ -9211,13 +9284,82 @@ window.addEventListener('online', () => { ptDays = null; ptTick(); });
 const ptAr = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const ptFmt = d => { const tz = ptLoc().tz; return tz === PT_EG ? new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' }).format(ptShift(+d)) : new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: tz }).format(d); };
 
+function ptDow() { const q = ptDateStr(Date.now(), ptLoc().tz).split('-').map(Number); return new Date(Date.UTC(q[0], q[1] - 1, q[2])).getUTCDay(); }
+function ptIsFri() { return ptDow() === 5; }
+function ptName(k) { return k === 'dhuhr' && ptIsFri() ? 'الجمعة' : PT_ROWS.find(r => r[0] === k)[1]; }
+function ptHrs(ms) {
+  const tz = ptLoc().tz;
+  if (tz === PT_EG) { const t = ptShift(ms); return t.getUTCHours() + t.getUTCMinutes() / 60; }
+  const q = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(ms)).forEach(x => { q[x.type] = +x.value; });
+  return q.hour + q.minute / 60;
+}
+function ptTimeHtml(d) {
+  const f = ptFmt(d), m = /^(.+?)[\s\u00a0\u202f]*([صم])$/.exec(f);
+  return m ? '<b>' + m[1] + '</b><small>' + m[2] + '</small>' : '<b>' + f + '</b>';
+}
+function tbMoonAge() { const jd = Date.now() / 864e5 + 2440587.5; const a = ((jd - 2451550.1) / 29.530588853) % 1; return a < 0 ? a + 1 : a; }
+function tbMoonPath(p, R) {
+  const rx = Math.abs(Math.cos(2 * Math.PI * p)) * R, right = p < .5, cres = p < .25 || p > .75;
+  return 'M0 ' + (-R) + ' A' + R + ' ' + R + ' 0 0 ' + (right ? 1 : 0) + ' 0 ' + R + ' A' + rx.toFixed(2) + ' ' + R + ' 0 0 ' + (right ? (cres ? 0 : 1) : (cres ? 1 : 0)) + ' 0 ' + (-R) + 'Z';
+}
+function tbDialDraw() {
+  const svgs = document.querySelectorAll('svg.tb-dial'); if (!svgs.length || !ptDays) return;
+  const now = Date.now(), t = ptDays.t, R = 70, f = n => n.toFixed(1);
+  const XY = h => { const a = (h - 12) * Math.PI / 12; return [80 + R * Math.sin(a), 80 - R * Math.cos(a)]; };
+  const rise = ptHrs(+t.sunrise), set = ptHrs(+t.maghrib), nh = ptHrs(now);
+  const keys = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  const hit = keys.find(k => +t[k] > now), nk = hit || 'fajr';
+  const [rx, ry] = XY(rise), [px, py] = XY(nh);
+  let arc = '';
+  if (nh > rise) { const eh = Math.min(nh, set), [ex, ey] = XY(eh); arc = 'M' + f(rx) + ' ' + f(ry) + ' A70 70 0 ' + ((eh - rise) * 15 > 180 ? 1 : 0) + ' 1 ' + f(ex) + ' ' + f(ey); }
+  const sig = ptBuiltDay + '|' + nk + '|' + (+t.fajr);
+  const lit = tbMoonPath(tbMoonAge(), 30);
+  svgs.forEach(svg => {
+    if (svg.dataset.sig !== sig) {
+      svg.dataset.sig = sig;
+      svg.querySelector('.d-dots').innerHTML = keys.map(k => { const [x, y] = XY(ptHrs(+t[k])); return k === nk ? '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="4.5" fill="#ffd98a"/>' : '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="3.5" fill="rgba(255,255,255,.75)"/>'; }).join('') + '<circle cx="' + f(rx) + '" cy="' + f(ry) + '" r="5" fill="#fcefcf"/>';
+    }
+    svg.querySelector('.d-arc').setAttribute('d', arc);
+    const dn = svg.querySelector('.d-now'); dn.setAttribute('cx', f(px)); dn.setAttribute('cy', f(py));
+    const lp = svg.querySelector('.d-lit'); if (lp) lp.setAttribute('d', lit);
+  });
+}
 function ptBuild() {
   ptFetchOnline();
   ptDays = { y: ptDay(-1), t: ptDay(0), n: ptDay(1) };
   ptBuiltDay = ptDateStr(Date.now(), ptLoc().tz);
-  document.getElementById('ptList').innerHTML = PT_ROWS.map(([k, n]) =>
-    `<div class="pt-row" data-k="${k}"><span class="pt-name">${n}</span><span class="pt-time">${ptFmt(ptDays.t[k])}</span></div>`).join('');
+  const t = ptDays.t, n = ptDays.n, fri = ptIsFri();
+  const ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 010 7"/></svg>';
+  const OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h12l-2-3V10a4 4 0 00-8 0v4zM4 4l16 16"/></svg>';
+  const row = (k, label, sub, d, snd, rk) => {
+    const on = snd && ptPrayerEnabled(k);
+    const btn = snd
+      ? '<button type="button" class="pt-snd' + (on ? '' : ' off') + '" data-snd="' + k + '" aria-pressed="' + on + '" aria-label="' + (on ? 'كتم أذان ' : 'تشغيل أذان ') + label + '">' + (on ? ON : OFF) + '</button>'
+      : '<button type="button" class="pt-snd off dis" data-none="1" aria-label="' + label + ': بدون أذان">' + OFF + '</button>';
+    return '<div class="pt-row' + (snd ? '' : ' mute') + '" data-k="' + (rk || k) + '" data-ts="' + (+d) + '">' + btn + '<span class="pt-name">' + label + (sub ? '<em>' + sub + '</em>' : '') + '</span><span class="pt-time">' + ptTimeHtml(d) + '</span></div>';
+  };
+  const qiyam = new Date(+n.fajr - (+n.fajr - +t.maghrib) / 3);
+  const list = document.getElementById('ptList');
+  list.classList.toggle('gnoff', !ptState.notify);
+  list.innerHTML =
+    row('fajr', 'الفجر', '', t.fajr, true) + row('sunrise', 'الشروق', '', t.sunrise, false) +
+    row('dhuhr', fri ? 'الجمعة' : 'الظهر', fri ? 'بدل الظهر' : '', t.dhuhr, true) +
+    row('asr', 'العصر', '', t.asr, true) + row('maghrib', 'المغرب', '', t.maghrib, true) + row('isha', 'العشاء', '', t.isha, true) +
+    '<div class="pt-sep" aria-hidden="true"></div>' +
+    row('qiyam', 'القيام', 'ثلث الليل الأخير', qiyam, false) + row('fajr', 'فجر بكرة', '', n.fajr, true, 'fajr-next');
 }
+(function ptSndInit() {
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#ptList .pt-snd'); if (!b) return;
+    if (b.dataset.none) { showToast('الشروق والقيام بدون أذان'); return; }
+    const k = b.dataset.snd; if (!k) return;
+    if (!ptState.prayers) ptState.prayers = { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true };
+    ptState.prayers[k] = !ptPrayerEnabled(k);
+    const cb = document.querySelector('#ptPerPrayerBox input[data-pt-key="' + k + '"]'); if (cb) cb.checked = ptState.prayers[k];
+    ptSave();
+    showToast((ptState.prayers[k] ? 'تم تشغيل أذان ' : 'تم كتم أذان ') + ptName(k) + (ptState.notify ? '' : ' — الأذان متوقف عامةً من الإعدادات'));
+  });
+})();
 
 function ptTick() {
   const list = document.getElementById('ptList');
@@ -9228,22 +9370,23 @@ function ptTick() {
   const seq = [['isha', ptDays.y.isha], ['fajr', t.fajr], ['dhuhr', t.dhuhr], ['asr', t.asr], ['maghrib', t.maghrib], ['isha', t.isha], ['fajr', ptDays.n.fajr]];
   let i = seq.findIndex((x, idx) => idx < seq.length - 1 && now >= +x[1] && now < +seq[idx + 1][1]);
   if (i < 0) { ptDays = null; return; }
-  const prev = seq[i], next = seq[i + 1], name = k => PT_ROWS.find(r => r[0] === k)[1];
+  const prev = seq[i], next = seq[i + 1], name = k => ptName(k);
   const left = Math.max(0, Math.floor((+next[1] - now) / 1000));
   const hh = Math.floor(left / 3600), mm = Math.floor(left % 3600 / 60), ss = left % 60;
   document.getElementById('ptNext').textContent = name(next[0]);
-  document.getElementById('ptAt').textContent = 'الساعة ' + ptFmt(next[1]) + ' · الحالية: ' + name(prev[0]);
+  const big = document.getElementById('ptBig'); if (big) big.innerHTML = ptTimeHtml(next[1]);
+  document.getElementById('ptAt').textContent = 'الحالية: ' + name(prev[0]);
+  const pill = document.getElementById('ptPill'); if (pill) pill.textContent = hmFmtLeft(left * 1000);
   document.getElementById('ptCount').textContent = ptAr([hh, mm, ss].map(x => String(x).padStart(2, '0')).join(':'));
   document.getElementById('ptBar').style.width = (100 * (now - +prev[1]) / (+next[1] - +prev[1])).toFixed(2) + '%';
-  const riseT = +t.sunrise, setT = +t.maghrib, f = Math.min(1, Math.max(0, (now - riseT) / (setT - riseT)));
-  const night = now < riseT || now > setT, sx = 100 + 90 * Math.cos(Math.PI * f), sy = 84 - 80 * Math.sin(Math.PI * f);
-  ['ptSun', 'ptSunGlow'].forEach(id => { const c = document.getElementById(id); c.setAttribute('cx', sx); c.setAttribute('cy', sy); c.style.opacity = night ? '.35' : ''; });
+  const nowKey = i === 0 ? '' : prev[0], nextKey = i === 5 ? 'fajr-next' : next[0];
   list.querySelectorAll('.pt-row').forEach(row => {
     const k = row.dataset.k;
-    row.classList.toggle('now', k === prev[0]);
-    row.classList.toggle('next', k === next[0] && i < 5);
-    row.classList.toggle('past', +t[k] < now && k !== prev[0]);
+    row.classList.toggle('now', k === nowKey);
+    row.classList.toggle('next', k === nextKey);
+    row.classList.toggle('past', +row.dataset.ts < now && k !== nowKey);
   });
+  tbDialDraw();
   const hj = document.getElementById('ptHijri');
   if (hj) hj.textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
   let ck = document.getElementById('ptClock');
@@ -10468,9 +10611,10 @@ function renderHomePrayer() {
   const main = document.getElementById('hmNext'), chips = document.getElementById('hmChips');
   if (!main || !chips) return;
   const nx = hmNextPrayer();
-  const names = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+  const names = { fajr: 'الفجر', dhuhr: ptIsFri() ? 'الجمعة' : 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
   if (!nx) { main.textContent = 'مواقيت الصلاة'; return; }
-  main.textContent = names[nx.key] + ' — ' + hmFmtLeft(nx.left);
+  const hh = '<b class="hm-pn">' + names[nx.key] + '</b><span class="hm-pt">' + ptFmt(nx.at) + '</span><em class="hm-pl">' + hmFmtLeft(nx.left) + '</em>';
+  if (main.dataset.h !== hh) { main.innerHTML = hh; main.dataset.h = hh; }
   const html = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].map(k => '<span class="hm-chip-p' + (k === nx.key ? ' next' : '') + '">' + names[k] + '</span>').join('');
   if (chips.dataset.k !== nx.key) { chips.innerHTML = html; chips.dataset.k = nx.key; }
 }
@@ -12701,6 +12845,7 @@ function tbSnd(kind) {
     if (typeof showToast !== 'function') return;
     const c = copt();
     if (taps === 1 && c) showToast('📅 شهر ' + c[0] + ' — «' + c[1] + '»');
+    else if (taps === 3 && window.__tbWx) showToast('الطقس عندك الآن: ' + window.__tbWx.temp + '° ' + (window.__tbWx.rain ? '· فيه مطر فعلًا ☔' : '· مفيش مطر'));
     else if (taps % 6 === 0) showToast(LINES[Math.floor(R() * LINES.length)]);
   }
   function steam() {
@@ -12719,8 +12864,8 @@ function tbSnd(kind) {
   }
   function rainUp() {
     const rn = document.getElementById('tbRain'); if (!rn) return;
-    rn.classList.add('storm'); clearTimeout(storm);
-    storm = setTimeout(() => rn.classList.remove('storm'), 4200);
+    rn.classList.add('show', 'storm'); clearTimeout(storm);
+    storm = setTimeout(() => { rn.classList.remove('show'); if (!window.__tbHeavy) rn.classList.remove('storm'); }, 6000);
   }
   function lightning() {
     fl.animate([{ opacity: 0 }, { opacity: .42 }, { opacity: 0 }, { opacity: .24 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
@@ -12736,6 +12881,42 @@ function tbSnd(kind) {
     steam(); rainUp();
     if (taps % 7 === 0) lightning(); else say();
   });
+})();
+</script>
+<script>
+/* ===== v195: المطر «حسب الطقس» — يقرأ الطقس الفعلي لمدينة المواقيت (Open-Meteo) ===== */
+(function () {
+  const KEY = 'quran_platform_wx_v1', b = document.body;
+  let busy = false, t0 = 0;
+  const isRain = (c, p) => (c >= 51 && c <= 57) || (c >= 61 && c <= 67) || (c >= 80 && c <= 82) || c >= 95 || p > 0.1;
+  const isHeavy = (c, p) => c === 65 || c === 67 || c === 82 || c >= 95 || p >= 2.5;
+  function apply(w) {
+    const c = w.weather_code | 0, p = (+w.rain || 0) + (+w.showers || 0) || (+w.precipitation || 0), r = isRain(c, p), h = r && isHeavy(c, p);
+    b.setAttribute('data-wx', r ? 'rain' : 'dry');
+    window.__tbHeavy = h; window.__tbWx = { code: c, temp: Math.round(+w.temperature_2m), rain: r, heavy: h };
+    const rn = document.getElementById('tbRain'); if (rn && !rn.classList.contains('show')) rn.classList.toggle('storm', h);
+  }
+  const wanted = () => b.getAttribute('data-th') === 'wintersun' && b.getAttribute('data-rain') === 'auto';
+  async function load(force) {
+    if (!wanted() || busy) return;
+    let L; try { L = ptLoc(); } catch (e) { return; }
+    const key = L.lat.toFixed(1) + ',' + L.lng.toFixed(1);
+    let cached = null; try { cached = JSON.parse(safeStorageGet(KEY) || 'null'); } catch (e) {}
+    if (cached && cached.k === key) { apply(cached.w); if (!force && Date.now() - cached.t < 30 * 60 * 1000) return; }
+    busy = true;
+    try {
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000);
+      const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + L.lat + '&longitude=' + L.lng + '&current=temperature_2m,precipitation,rain,showers,weather_code,is_day&timezone=auto', { signal: ac.signal });
+      clearTimeout(to); if (!r.ok) throw 0;
+      const j = await r.json(); if (!j || !j.current) throw 0;
+      apply(j.current); safeStorageSet(KEY, JSON.stringify({ k: key, t: Date.now(), w: j.current }));
+    } catch (e) { if (!cached) b.setAttribute('data-wx', 'dry'); }
+    busy = false;
+  }
+  new MutationObserver(() => { clearTimeout(t0); t0 = setTimeout(() => load(false), 300); }).observe(b, { attributes: true, attributeFilter: ['data-th', 'data-rain'] });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(false); });
+  setInterval(() => { if (!document.hidden) load(false); }, 15 * 60 * 1000);
+  setTimeout(() => load(false), 800);
 })();
 </script>
 <script>

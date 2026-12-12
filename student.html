@@ -1884,6 +1884,65 @@ body[data-th="emeraldnight"] .bottom-nav{border-color:rgba(228,194,106,.35)}
 .gr-st.w{color:#8d6e63}
 .st-card{cursor:pointer}.st-wrap{display:flex;align-items:center;gap:10px}.st-svg{width:84px;flex:none;overflow:visible}.st-bub{flex:1;line-height:1.9;font-weight:600}.st-body{transform-origin:60px 62px;animation:stT 3s ease-in-out infinite}.st-sp{animation:stS 2.2s ease-in-out infinite}@keyframes stT{50%{transform:scale(1.05)}}@keyframes stS{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.st-body,.st-sp{animation:none}}
 </style>
+<style id="stu-winter">
+/* v195 «شمس شتوية» — ركن الطالب: الشكل الشتوي المصري + مطر حسب الطقس الفعلي */
+body[data-winter="on"]{background:radial-gradient(circle at 92% -3%,rgba(255,206,120,.6) 0,rgba(255,206,120,.2) 22%,transparent 44%),linear-gradient(180deg,#f8f1e3 0,#efe6d2 100%) fixed!important}
+body[data-winter="on"].night-mode{background:radial-gradient(circle at 92% -3%,rgba(241,201,131,.16) 0,rgba(241,201,131,.05) 24%,transparent 44%),linear-gradient(180deg,#161d26 0,#0f151c 100%) fixed!important}
+.stu-wx{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;overflow:hidden;margin:0 0 12px;padding:12px 14px 32px;min-height:88px;border-radius:24px;color:#fff}
+body[data-winter="on"] .stu-wx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='30' viewBox='0 0 260 30'%3E%3Cg fill='%23fff' fill-opacity='.15'%3E%3Cpath d='M19.2 30C20 24 21 18 23 12L25 12.6C23 18 22 24 21.2 30Z'/%3E%3Cpath d='M24 12C16 6 8 8 4 14 10 10 16 10 24 12Z'/%3E%3Cpath d='M24 12C20 3 12 1 7 4 14 4 19 7 24 12Z'/%3E%3Cpath d='M24 12C28 3 36 2 40 6 33 6 28 8 24 12Z'/%3E%3Cpath d='M24 12C32 8 40 10 43 17 38 12 31 11 24 12Z'/%3E%3Crect x='68' y='9' width='4' height='21'/%3E%3Crect x='66' y='15' width='8' height='1.8'/%3E%3Cpath d='M68.4 9L70 1 71.6 9Z'/%3E%3Crect x='92' y='20' width='36' height='10'/%3E%3Cpath d='M96 20A14 12 0 0 1 124 20Z'/%3E%3Crect x='109.4' y='3.5' width='1.2' height='5'/%3E%3Ccircle cx='110' cy='3' r='1.5'/%3E%3Cpath d='M146 30L176 11 206 30Z'/%3E%3Cpath d='M192 30L210 19 228 30Z'/%3E%3Cpath d='M243.2 30C244 24 245 19 247 14L249 14.6C247 19 246 24 245.2 30Z'/%3E%3Cpath d='M248 14C241 9 234 11 231 16 236 13 242 13 248 14Z'/%3E%3Cpath d='M248 14C245 6 238 5 234 8 240 8 244 10 248 14Z'/%3E%3Cpath d='M248 14C251 6 258 5 262 9 256 8 252 10 248 14Z'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom/208px 24px,radial-gradient(ellipse 70% 100% at 85% 140%,rgba(255,206,120,.6) 0,rgba(255,206,120,.18) 46%,transparent 70%),linear-gradient(180deg,var(--hdr1),var(--hdr2));box-shadow:0 8px 20px rgba(35,70,95,.25)}
+body[data-winter="off"] .stu-wx{min-height:0;padding:0;background:none;box-shadow:none;justify-content:flex-start}
+body[data-winter="off"] .wx-main{display:none}
+.wx-main{display:flex;align-items:center;gap:10px;min-width:0}
+.wx-ic{font-size:32px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.wx-t{display:block;font-size:19px;font-weight:800;line-height:1.3}
+.wx-s{display:block;font-size:12.5px;line-height:1.5;opacity:.95}
+.wx-tg{flex:none;min-height:32px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.2;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);box-shadow:none;cursor:pointer}
+body[data-winter="off"] .wx-tg{background:var(--accent-soft);color:var(--primary);border-color:var(--border)}
+body[data-winter="on"] #stuTop .px-card,body[data-winter="on"] #stuWins .px-card,body[data-winter="on"] #pointsZone .px-card{border:3px solid var(--border)!important;box-shadow:0 8px 22px rgba(110,90,50,.12)!important}
+body[data-winter="on"] #stuTop .px-card b,body[data-winter="on"] #stuTop h3{color:var(--primary-2)}
+#tbRain{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}
+body[data-winter="on"][data-wx="rain"] #tbRain{display:block}
+#tbRain::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(70,95,115,.14),rgba(70,95,115,0) 55%);opacity:0;transition:opacity .9s}
+#tbRain.storm::before{opacity:1}
+#tbRain i{position:absolute;left:0;top:-520px;width:calc(100% + 130px);height:calc(100% + 520px);background-repeat:repeat;will-change:transform}
+#tbRain i:nth-child(1){background-size:80px 300px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='300' viewBox='0 0 80 300'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round'%3E%3Cline x1='62' y1='20' x2='54' y2='50'/%3E%3Cline x1='22' y1='135' x2='14' y2='165'/%3E%3Cline x1='46' y1='238' x2='38' y2='268'/%3E%3C/g%3E%3C/svg%3E")}
+body.night-mode #tbRain i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='300' viewBox='0 0 80 300'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round'%3E%3Cline x1='62' y1='20' x2='54' y2='50'/%3E%3Cline x1='22' y1='135' x2='14' y2='165'/%3E%3Cline x1='46' y1='238' x2='38' y2='268'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(2){background-size:120px 400px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='400' viewBox='0 0 120 400'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.3' stroke-linecap='round'%3E%3Cline x1='100' y1='40' x2='88' y2='80'/%3E%3Cline x1='36' y1='170' x2='24' y2='210'/%3E%3Cline x1='78' y1='310' x2='66' y2='350'/%3E%3C/g%3E%3C/svg%3E")}
+body.night-mode #tbRain i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='400' viewBox='0 0 120 400'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.3' stroke-linecap='round'%3E%3Cline x1='100' y1='40' x2='88' y2='80'/%3E%3Cline x1='36' y1='170' x2='24' y2='210'/%3E%3Cline x1='78' y1='310' x2='66' y2='350'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(3){background-size:130px 520px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='520' viewBox='0 0 130 520'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.7' stroke-linecap='round'%3E%3Cline x1='104' y1='60' x2='91' y2='112'/%3E%3Cline x1='40' y1='260' x2='27' y2='312'/%3E%3C/g%3E%3C/svg%3E")}
+body.night-mode #tbRain i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='520' viewBox='0 0 130 520'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.7' stroke-linecap='round'%3E%3Cline x1='104' y1='60' x2='91' y2='112'/%3E%3Cline x1='40' y1='260' x2='27' y2='312'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(4){background-size:60px 220px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='220' viewBox='0 0 60 220'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round'%3E%3Cline x1='50' y1='14' x2='43' y2='40'/%3E%3Cline x1='18' y1='70' x2='11' y2='96'/%3E%3Cline x1='38' y1='128' x2='31' y2='154'/%3E%3Cline x1='10' y1='180' x2='3' y2='206'/%3E%3C/g%3E%3C/svg%3E")}
+body.night-mode #tbRain i:nth-child(4){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='220' viewBox='0 0 60 220'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round'%3E%3Cline x1='50' y1='14' x2='43' y2='40'/%3E%3Cline x1='18' y1='70' x2='11' y2='96'/%3E%3Cline x1='38' y1='128' x2='31' y2='154'/%3E%3Cline x1='10' y1='180' x2='3' y2='206'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(1){animation:tbRainA 1.5s linear infinite}
+#tbRain i:nth-child(2){animation:tbRainB 1.9s linear infinite}
+#tbRain i:nth-child(3){animation:tbRainC 2.3s linear infinite}
+#tbRain i:nth-child(4){animation:tbRainD .65s linear infinite;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+#tbRain.storm i:nth-child(4){opacity:1;visibility:visible;transition:opacity .5s}
+@keyframes tbRainA{to{transform:translate3d(-80px,300px,0)}}
+@keyframes tbRainB{to{transform:translate3d(-120px,400px,0)}}
+@keyframes tbRainC{to{transform:translate3d(-130px,520px,0)}}
+@keyframes tbRainD{to{transform:translate3d(-60px,220px,0)}}
+@media (prefers-reduced-motion:reduce){#tbRain i{animation:none}}
+body[data-lite="1"] #tbRain i:nth-child(3){display:none}
+@media (min-width:900px){
+#tbRain i:nth-child(1){background-size:136px 510px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='510' viewBox='0 0 136 510'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.38' stroke-linecap='round'%3E%3Cline x1='105' y1='34' x2='91' y2='85'/%3E%3Cline x1='37' y1='230' x2='23' y2='281'/%3E%3Cline x1='78' y1='405' x2='64' y2='456'/%3E%3C/g%3E%3C/svg%3E");animation-name:tbRainDeskLayer1}
+body.night-mode #tbRain i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='510' viewBox='0 0 136 510'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.38' stroke-linecap='round'%3E%3Cline x1='105' y1='34' x2='91' y2='85'/%3E%3Cline x1='37' y1='230' x2='23' y2='281'/%3E%3Cline x1='78' y1='405' x2='64' y2='456'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(2){background-size:204px 680px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='204' height='680' viewBox='0 0 204 680'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.62' stroke-linecap='round'%3E%3Cline x1='170' y1='68' x2='150' y2='136'/%3E%3Cline x1='61' y1='289' x2='41' y2='357'/%3E%3Cline x1='133' y1='527' x2='113' y2='595'/%3E%3C/g%3E%3C/svg%3E");animation-name:tbRainDeskLayer2}
+body.night-mode #tbRain i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='204' height='680' viewBox='0 0 204 680'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.62' stroke-linecap='round'%3E%3Cline x1='170' y1='68' x2='150' y2='136'/%3E%3Cline x1='61' y1='289' x2='41' y2='357'/%3E%3Cline x1='133' y1='527' x2='113' y2='595'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(3){background-size:221px 884px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='221' height='884' viewBox='0 0 221 884'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='2.12' stroke-linecap='round'%3E%3Cline x1='177' y1='102' x2='155' y2='190'/%3E%3Cline x1='68' y1='442' x2='46' y2='530'/%3E%3C/g%3E%3C/svg%3E");animation-name:tbRainDeskLayer3}
+body.night-mode #tbRain i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='221' height='884' viewBox='0 0 221 884'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='2.12' stroke-linecap='round'%3E%3Cline x1='177' y1='102' x2='155' y2='190'/%3E%3Cline x1='68' y1='442' x2='46' y2='530'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i:nth-child(4){background-size:102px 374px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='102' height='374' viewBox='0 0 102 374'%3E%3Cg stroke='%234c7893' stroke-opacity='.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cline x1='85' y1='24' x2='73' y2='68'/%3E%3Cline x1='31' y1='119' x2='19' y2='163'/%3E%3Cline x1='65' y1='218' x2='53' y2='262'/%3E%3Cline x1='17' y1='306' x2='5' y2='350'/%3E%3C/g%3E%3C/svg%3E");animation-name:tbRainDeskLayer4}
+body.night-mode #tbRain i:nth-child(4){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='102' height='374' viewBox='0 0 102 374'%3E%3Cg stroke='%23d3e6f5' stroke-opacity='.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cline x1='85' y1='24' x2='73' y2='68'/%3E%3Cline x1='31' y1='119' x2='19' y2='163'/%3E%3Cline x1='65' y1='218' x2='53' y2='262'/%3E%3Cline x1='17' y1='306' x2='5' y2='350'/%3E%3C/g%3E%3C/svg%3E")}
+#tbRain i{left:0;top:-900px;width:calc(100% + 230px);height:calc(100% + 900px)}
+}
+@keyframes tbRainDeskLayer1{to{transform:translate3d(-136px,510px,0)}}
+@keyframes tbRainDeskLayer2{to{transform:translate3d(-204px,680px,0)}}
+@keyframes tbRainDeskLayer3{to{transform:translate3d(-221px,884px,0)}}
+@keyframes tbRainDeskLayer4{to{transform:translate3d(-102px,374px,0)}}
+body[data-winter="on"] .tbk-jcard{background:var(--surface)}
+body[data-winter="on"] .px-card.tbk-my{background:var(--surface)!important}
+@media print{#tbRain,.stu-wx{display:none!important}}
+</style>
 </head>
 <body>
 <main style="max-width:640px;margin:0 auto;padding:14px 12px 40px">
@@ -3450,7 +3509,7 @@ function loadStudent(){
   if(!d){try{d=JSON.parse(localStorage.getItem('tbs:last')||'null');}catch(e){}}
   if(d&&typeof d==='object'){
     STU.name=String(d.n||'').slice(0,40)||STU.name; STU.hw=String(d.h||'').slice(0,400);
-    STU.at=String(d.a||''); STU.p=(d.p==null?null:Number(d.p)); STU.w=String(d.w||'').replace(/\D/g,'').slice(0,20); STU.u=String(d.u||''); STU.m=String(d.m||'').slice(0,140); STU.k=Math.min(63,Math.max(0,d.k|0)); STU.b=(d.b&&Array.isArray(d.b.r))?{r:d.b.r.slice(0,5).map(x=>[String(x[0]).slice(0,20),Number(x[1])|0]),me:Number(d.b.me)|0,c:Number(d.b.c)|0,mn:Number(d.b.mn)|0,nx:Array.isArray(d.b.nx)?[String(d.b.nx[0]).slice(0,20),Number(d.b.nx[1])|0]:null}:null; STU.t=Array.isArray(d.t)?d.t.slice(0,5).map(x=>String(x).slice(0,40)).filter(Boolean):[]; STU.s=String(d.s||'').slice(0,10); STU.i=String(d.i||'').slice(0,12);
+    STU.at=String(d.a||''); STU.p=(d.p==null?null:Number(d.p)); STU.w=String(d.w||'').replace(/\D/g,'').slice(0,20); STU.u=String(d.u||''); STU.m=String(d.m||'').slice(0,140); STU.k=Math.min(63,Math.max(0,d.k|0)); STU.b=(d.b&&Array.isArray(d.b.r))?{r:d.b.r.slice(0,5).map(x=>[String(x[0]).slice(0,20),Number(x[1])|0]),me:Number(d.b.me)|0,c:Number(d.b.c)|0,mn:Number(d.b.mn)|0,nx:Array.isArray(d.b.nx)?[String(d.b.nx[0]).slice(0,20),Number(d.b.nx[1])|0]:null}:null; STU.t=Array.isArray(d.t)?d.t.slice(0,5).map(x=>String(x).slice(0,40)).filter(Boolean):[]; STU.x=(Array.isArray(d.x)&&isFinite(d.x[0])&&isFinite(d.x[1])&&Math.abs(d.x[0])<=90&&Math.abs(d.x[1])<=180)?[+d.x[0],+d.x[1]]:null; STU.s=String(d.s||'').slice(0,10); STU.i=String(d.i||'').slice(0,12);
     STU.g=Array.isArray(d.g)?d.g.slice(0,60).filter(x=>Array.isArray(x)&&x[0]>=1&&x[0]<=114).map(x=>[x[0]|0,Math.min(3,Math.max(0,x[1]|0)),Number(x[2])||0]):[]; STU.key=STU.name; STU.ag=d.ag?1:0; STU.v=Array.isArray(d.v)?d.v:null; STU.r=d.r|0; STU.e=Number(d.e)||0; STU.gn=d.gn==='m'?'m':'f'; STU.j=Math.min(30,Math.max(0,d.j|0)); STU.rp=Number(d.rp)||0; STU.rt=String(d.rt||'').slice(0,80); STU.q=(d.q&&typeof d.q==='object')?d.q:null;
   }
   return !!d;
@@ -3885,6 +3944,78 @@ document.addEventListener('click', e => {
   try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js');}catch(e){}
 })();
 
+</script>
+<script>
+/* v195: ركن الطالب — الشكل الشتوي + طقس فعلي (Open-Meteo) يحرّك المطر */
+(function(){
+  const KEY='tbs:winter',WKEY='tbs:wx';
+  const night=document.body.classList.contains('night-mode');
+  const LOW=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2);
+  document.body.setAttribute('data-lite',LOW?'1':'0');
+  const WIN={
+    day:{'--primary':'#2b4f63','--primary-2':'#3a6a84','--accent':'#3a6a84','--accent-soft':'#fbefd6','--gold':'#d99a2b','--gold-soft':'#fcefcf','--bg':'#f6efe1','--surface':'#fffdf8','--surface-2':'#faf4e6','--border':'#e8dcc3','--border-strong':'#d6c59f','--text':'#2b2a26','--muted':'#7a705e','--th-bg':'#f0e6cd','--th-text':'#2b4f63','--row-alt':'#faf5e8','--btn2-bg':'#f3ead3','--btn2-border':'#dfd0aa','--hdr1':'#2f5468','--hdr2':'#5f8ca3','--hero2':'#4a7890','--toast-bg':'#263a46'},
+    night:{'--primary':'#f1c983','--primary-2':'#3c6a86','--accent':'#4c8fb5','--accent-soft':'rgba(76,143,181,.16)','--gold':'#f1c983','--gold-soft':'rgba(241,201,131,.13)','--bg':'#141a22','--surface':'#1b232d','--surface-2':'#202a36','--border':'#2b3745','--border-strong':'#3a4a5c','--text':'#efe9dc','--muted':'#9aa3ad','--th-bg':'#222d3a','--th-text':'#f1c983','--row-alt':'#18202a','--btn2-bg':'#222d3a','--btn2-border':'#334355','--hdr1':'#1a2733','--hdr2':'#2d4a63','--hero2':'#2b4a63','--toast-bg':'#0a0e13'}
+  };
+  const base=(typeof paletteVars==='function')?paletteVars(338,62,night):{};
+  const st=document.body.style, meta=document.querySelector('meta[name="theme-color"]'), baseMeta=meta&&meta.getAttribute('content');
+  const ar=n=>(typeof toArNum==='function')?toArNum(n):String(n);
+  const d=new Date(), mo=d.getMonth(), dy=d.getDate();
+  const season=mo===11||mo<=1||(mo===10&&dy>=15)||(mo===2&&dy<=10);
+  let pref=null; try{pref=localStorage.getItem(KEY);}catch(e){}
+  let on=pref?pref==='on':season;
+  if(!season&&!pref){document.body.setAttribute('data-winter','off');return;}   // خارج موسم الشتاء: لا شيء يتغير
+  /* ---- المظهر ---- */
+  function applyLook(){
+    const w=WIN[night?'night':'day'];
+    Object.keys(w).forEach(k=>{ if(on) st.setProperty(k,w[k]); else if(base[k]!=null) st.setProperty(k,base[k]); else st.removeProperty(k); });
+    document.body.setAttribute('data-winter',on?'on':'off');
+    if(meta) meta.setAttribute('content',on?w['--hdr1']:baseMeta);
+    const bt=document.getElementById('stuWinterBtn');
+    if(bt){bt.setAttribute('aria-pressed',on?'true':'false');bt.textContent=on?'❄ الشكل الشتوي':'☁ شكل شتوي';}
+  }
+  /* ---- العناصر ---- */
+  const rain=document.createElement('div'); rain.id='tbRain'; rain.setAttribute('aria-hidden','true'); rain.innerHTML='<i></i><i></i><i></i><i></i>'; document.body.appendChild(rain);
+  const bn=document.createElement('div'); bn.id='stuWx'; bn.className='stu-wx'; bn.setAttribute('role','status'); bn.setAttribute('aria-live','polite');
+  bn.innerHTML='<div class="wx-main"><span class="wx-ic" id="wxIc" aria-hidden="true">🧣</span><div><b class="wx-t" id="wxT">الشتاء المصري</b><small class="wx-s" id="wxS">جارٍ معرفة الطقس…</small></div></div><button type="button" class="wx-tg" id="stuWinterBtn">❄ الشكل الشتوي</button>';
+  const main=document.querySelector('main'); if(main) main.insertBefore(bn,main.firstChild);
+  document.getElementById('stuWinterBtn').addEventListener('click',()=>{on=!on;try{localStorage.setItem(KEY,on?'on':'off');}catch(e){} applyLook();});
+  applyLook();
+  /* ---- الطقس ---- */
+  const LABEL=c=>c===0?'صافي':c===1?'صافي غالبًا':c===2?'غائم جزئيًا':c===3?'غائم':(c===45||c===48)?'ضباب':(c>=51&&c<=55)?'طَشّ':(c===56||c===57)?'طَشّ بارد':c===61?'مطر خفيف':c===63?'مطر':c===65?'مطر غزير':(c===66||c===67)?'مطر بارد':c===80?'زخات مطر خفيفة':c===81?'زخات مطر':c===82?'زخات مطر غزيرة':c>=95?'عاصفة رعدية':'طقس بارد';
+  const ICON=(c,day)=>c===0||c===1?(day?'☀️':'🌙'):c===2?(day?'⛅':'☁️'):c===3?'☁️':(c===45||c===48)?'🌫️':c>=95?'⛈️':(c>=51&&c<=67)||(c>=80&&c<=82)?(c>=61?'🌧️':'🌦️'):'🧣';
+  const isRain=(c,p)=>(c>=51&&c<=57)||(c>=61&&c<=67)||(c>=80&&c<=82)||c>=95||p>0.1;
+  const isHeavy=(c,p)=>c===65||c===67||c===82||c>=95||p>=2.5;
+  function paint(w){
+    const c=w.weather_code|0, p=(+w.rain||0)+(+w.showers||0)||(+w.precipitation||0), day=w.is_day!==0, t=Math.round(+w.temperature_2m);
+    const rainy=isRain(c,p), heavy=rainy&&isHeavy(c,p);
+    document.body.setAttribute('data-wx',rainy?'rain':'dry'); rain.classList.toggle('storm',heavy);
+    document.getElementById('wxIc').textContent=ICON(c,day);
+    document.getElementById('wxT').textContent=(isFinite(t)?ar(t)+'° · ':'')+LABEL(c);
+    document.getElementById('wxS').textContent=rainy?'☂ خد الشمسية معاك':t<=15?'🧣 الجو بارد، البس تقيل':t<=21?'🧥 جو شتوي لطيف، خد جاكتك':'☀️ جو دافي';
+  }
+  const loc=()=>{
+    if(typeof STU!=='undefined'&&STU.x) return {lat:STU.x[0],lng:STU.x[1]};
+    try{const s=JSON.parse(localStorage.getItem('quran_platform_prayer_v1')||'null'); if(s&&s.geo&&s.city==='geo') return {lat:+s.geo.lat,lng:+s.geo.lng};}catch(e){}
+    return {lat:30.04,lng:31.24};   // القاهرة افتراضيًا
+  };
+  async function load(force){
+    const L=loc(), key=L.lat.toFixed(1)+','+L.lng.toFixed(1);
+    let cached=null; try{cached=JSON.parse(localStorage.getItem(WKEY)||'null');}catch(e){}
+    if(cached&&cached.k===key){ paint(cached.w); if(!force&&Date.now()-cached.t<30*60*1000) return; }
+    try{
+      const ac=new AbortController(), to=setTimeout(()=>ac.abort(),9000);
+      const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+L.lat+'&longitude='+L.lng+'&current=temperature_2m,precipitation,rain,showers,weather_code,is_day&timezone=auto',{signal:ac.signal});
+      clearTimeout(to); if(!r.ok) throw 0;
+      const j=await r.json(); if(!j||!j.current) throw 0;
+      paint(j.current); try{localStorage.setItem(WKEY,JSON.stringify({k:key,t:Date.now(),w:j.current}));}catch(e){}
+    }catch(e){
+      if(!cached){ document.getElementById('wxS').textContent='تعذّر معرفة الطقس الآن'; document.body.setAttribute('data-wx','dry'); }
+    }
+  }
+  load(false);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(false); });
+  setInterval(()=>{ if(!document.hidden) load(false); },15*60*1000);
+})();
 </script>
 </body>
 </html>
