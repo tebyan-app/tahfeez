@@ -179,6 +179,8 @@ body:not([data-th]) .bottom-nav{background:color-mix(in srgb,var(--surface) 76%,
 body:not([data-th]) .bottom-nav .bn-item.active{color:var(--primary);font-weight:800}
 @media (prefers-reduced-motion:no-preference){body:not([data-th]) .panel button{transition:transform .12s,box-shadow .12s}body:not([data-th]) .panel button:active{transform:scale(.97)}}
 /* ===== أشكال كاملة: محراب أنيق / عصري ملوّن / مرح للأطفال ===== */
+body[data-th="goldendawn"].night-mode{background:radial-gradient(120% 60% at 80% 0%,#4a2a55 0%,rgba(74,42,85,0) 60%),linear-gradient(180deg,#1b1233,#241633 55%,#2f1a30) fixed}
+body[data-th="goldendawn"].night-mode #bnQuick,body[data-th="goldendawn"].night-mode #hmStartAdd{background:linear-gradient(135deg,#ffc777,#ee8d3f);color:#2a1406}
 body[data-th="mihrab"] .app-header{border-bottom:3px double var(--gold);box-shadow:none}
 body[data-th="mihrab"] .panel{border:1px solid var(--border-strong);border-top:3px solid var(--gold);box-shadow:0 8px 22px rgba(11,61,54,.07)}
 body[data-th="mihrab"] .panel h2,body[data-th="mihrab"] .panel h3,body[data-th="mihrab"] .panel h4{font-family:"Amiri","Cairo",serif;color:var(--primary);letter-spacing:.2px}
@@ -2713,6 +2715,7 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
       <p class="hm-backup-txt" id="hmBackupTxt"></p>
     </div>
 
+    <a href="stories.html" class="st-banner" style="display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:16px;border-radius:22px;background:linear-gradient(135deg,#0d5c4e,#1b8a72);border:3px solid #f2c14e;color:#fff;text-decoration:none;text-align:right;box-shadow:0 8px 20px rgba(13,92,78,.3)"><span style="font-size:46px;line-height:1">📚</span><span style="flex:1"><b style="display:block;font-size:20px">قصص جزء عم <em style="font-style:normal;font-size:12px;background:#f2c14e;color:#3a2a05;border-radius:20px;padding:2px 9px">جديد</em></b><small style="display:block;font-size:13px;opacity:.9">١٣ قصة مصوَّرة للأطفال</small></span><span style="background:#f2c14e;color:#3a2a05;border-radius:20px;padding:8px 16px;font-weight:800">افتح</span></a><a href="card.html" style="display:block;text-align:center;padding:14px;margin:0 0 10px;border:1px solid var(--border,#ddd);border-radius:18px;background:var(--surface,#fff);color:var(--primary,#12604f);font-weight:800;text-decoration:none">🏅 بطاقة إنجاز</a>
     <div class="hm-grid">
       <div class="hm-card hm-mini">
         <div class="hm-card-head"><span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="hmAdhkarTitle">أذكار المساء</span></span></div>
@@ -7726,6 +7729,10 @@ function applyPalette(pal){
    كل ثيم: لون أساسي (h,s) يُشتق منه الوضع المقابل تلقائيًا، و day/night تعديلات يدوية للوضع الأصلي،
    و dark=true يعني إن الثيم ليلي بطبيعته، و shape هي الحواف. */
 const THEMES = {
+  goldendawn:{name:'فجر ذهبي',h:270,s:35,dark:true,shape:{r:'26px',rs:'16px'},
+    day:{'--primary':'#4a2a55','--primary-2':'#6b3f73','--accent':'#b45f1e','--accent-soft':'#fdebd5','--gold':'#b7791f','--gold-soft':'#fcefd2','--bg':'#fbf5ee','--surface':'#fffdf9','--surface-2':'#f8efe4','--border':'#eadbc8','--border-strong':'#d8c2a4','--text':'#2a1b35','--muted':'#6f5f7a','--th-bg':'#f3e6d6','--th-text':'#4a2a55','--row-alt':'#faf3ea','--btn2-bg':'#f6eadb','--btn2-border':'#e2cdb0','--hdr1':'#2a1a40','--hdr2':'#5a3560','--hero2':'#6b3f55','--toast-bg':'#241633'},
+    night:{'--primary':'#ffc777','--primary-2':'#8a4f2e','--accent':'#f5a44f','--accent-soft':'rgba(245,164,79,.16)','--gold':'#f2c06b','--gold-soft':'rgba(242,192,107,.13)','--bg':'#1b1233','--surface':'#2c1f42','--surface-2':'#35264c','--border':'#4a3658','--border-strong':'#66496f','--text':'#fbf3e6','--muted':'#cfc0d6','--th-bg':'#38284d','--th-text':'#ffc777','--row-alt':'#261a3b','--btn2-bg':'#3a2a4c','--btn2-border':'#5c4366','--hdr1':'#241839','--hdr2':'#4a2a55','--hero2':'#5a3352','--toast-bg':'#120b22'},
+    sw:['#241633','#f5b455','#1b1233']},
   wintersun:{name:'شمس شتوية',h:32,s:42,dark:false,shape:{r:'26px',rs:'15px'},
     day:{'--primary':'#2b4f63','--primary-2':'#3a6a84','--accent':'#3a6a84','--accent-soft':'#fbefd6','--gold':'#d99a2b','--gold-soft':'#fcefcf','--bg':'#f6efe1','--surface':'#fffdf8','--surface-2':'#faf4e6','--border':'#e8dcc3','--border-strong':'#d6c59f','--text':'#2b2a26','--muted':'#7a705e','--th-bg':'#f0e6cd','--th-text':'#2b4f63','--row-alt':'#faf5e8','--btn2-bg':'#f3ead3','--btn2-border':'#dfd0aa','--hdr1':'#2f5468','--hdr2':'#5f8ca3','--hero2':'#4a7890','--toast-bg':'#263a46'},
     night:{'--primary':'#f1c983','--primary-2':'#3c6a86','--accent':'#4c8fb5','--accent-soft':'rgba(76,143,181,.16)','--gold':'#f1c983','--gold-soft':'rgba(241,201,131,.13)','--bg':'#141a22','--surface':'#1b232d','--surface-2':'#202a36','--border':'#2b3745','--border-strong':'#3a4a5c','--text':'#efe9dc','--muted':'#9aa3ad','--th-bg':'#222d3a','--th-text':'#f1c983','--row-alt':'#18202a','--btn2-bg':'#222d3a','--btn2-border':'#334355','--hdr1':'#1a2733','--hdr2':'#2d4a63','--hero2':'#2b4a63','--toast-bg':'#0a0e13'},
@@ -7803,7 +7810,7 @@ function markPalette(pal){
 function setPalette(pal, notify){
   safeStorageSet(palStorageKey(), pal);
   const T = pal && pal.indexOf('th:')===0 ? THEMES[pal.slice(3)] : null;
-  if(T) applyTheme(T.dark ? 'night' : 'day', false); else applyPalette(pal);
+  if(T) applyTheme(T.dark || document.body.classList.contains('night-mode') ? 'night' : 'day', false); else applyPalette(pal);
   if(notify) showToast(T ? 'ثيم «'+T.name+'»' : 'تم تغيير الثيم');
 }
 function initPalette(){
@@ -7821,7 +7828,7 @@ function initPalette(){
   }
   const tr=document.getElementById('thRow'), tcats=document.getElementById('thCats');
   if(tr){
-    const CAT={wintersun:'calm',mihrab:'calm',islamic:'calm',burgundy:'calm',skyblue:'calm',jasmine:'calm',midnightglass:'night',emeraldnight:'night',modernpop:'fun',kidsfun:'fun',butterfly:'soft',moonmint:'soft',notebook:'soft',kawaii:'soft',clouds:'soft'};
+    const CAT={goldendawn:'night',wintersun:'calm',mihrab:'calm',islamic:'calm',burgundy:'calm',skyblue:'calm',jasmine:'calm',midnightglass:'night',emeraldnight:'night',modernpop:'fun',kidsfun:'fun',butterfly:'soft',moonmint:'soft',notebook:'soft',kawaii:'soft',clouds:'soft'};
     const CATS=[['all','الكل'],['calm','هادئة'],['night','ليلية'],['fun','مرحة'],['soft','ناعمة']];
     const EMB={jasmine:1,butterfly:1,moonmint:1};
     let curCat='all';
@@ -7834,7 +7841,7 @@ function initPalette(){
         const T=THEMES[k];
         const b=document.createElement('button');
         b.type='button'; b.className='th-chip'; b.dataset.pal='th:'+k; b.setAttribute('role','radio'); b.setAttribute('aria-label',T.name); b.title=T.name;
-        b.innerHTML='<span class="th-pv" style="'+pv(T)+'"><i class="pv-h"></i><i class="pv-c"></i><i class="pv-b"></i>'+(EMB[k]?'<span class="th-sw"><i></i></span>':'')+(k==='wintersun'?'<em class="th-new">جديد</em>':'')+'</span><span class="th-nm">'+T.name+'</span>';
+        b.innerHTML='<span class="th-pv" style="'+pv(T)+'"><i class="pv-h"></i><i class="pv-c"></i><i class="pv-b"></i>'+(EMB[k]?'<span class="th-sw"><i></i></span>':'')+(k==='goldendawn'?'<em class="th-new">جديد</em>':'')+'</span><span class="th-nm">'+T.name+'</span>';
         b.addEventListener('click',()=>setPalette('th:'+k,true));
         tr.appendChild(b);
       });

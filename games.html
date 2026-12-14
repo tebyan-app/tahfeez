@@ -1,0 +1,32 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ألعاب جديدة</title>
+<style>@font-face{font-family:T;src:url(fonts/Tajawal-Regular.woff)}@font-face{font-family:C;src:url(fonts/Cairo-ExtraBold.woff)}
+body{margin:0 auto;max-width:430px;padding:12px;font-family:T,sans-serif;background:#fffaf0;color:#24324a;text-align:center}
+h1,h2{font-family:C,sans-serif;font-size:22px;margin:10px 0}button,a{touch-action:manipulation;font:inherit;font-size:18px;border:2px solid #126a5c;border-radius:22px;padding:12px;background:#fff;color:#12604f;text-decoration:none}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p{background:#126a5c;color:#fff}.w{width:100%;margin:6px 0}.ok{background:#1b9e5a;color:#fff}.no{background:#d9534f;color:#fff}
+.half{height:calc(50vh - 40px);display:flex;flex-direction:column;justify-content:center;gap:8px}.top{transform:rotate(180deg)}
+@media (prefers-color-scheme:dark){body{background:#141a22;color:#efe9dc}button,a{background:#1b232d;color:#9fe0cf}.p{background:#126a5c;color:#fff}.ok{background:#1b9e5a;color:#fff}.no{background:#d9534f;color:#fff}}</style>
+<body><div id="v"></div><script>
+const S=[[97,'القدر',5],[99,'الزلزلة',8],[101,'القارعة',11],[102,'التكاثر',8],[103,'العصر',3],[104,'الهمزة',9],[105,'الفيل',5],[106,'قريش',4],[107,'الماعون',7],[108,'الكوثر',3],[109,'الكافرون',6],[110,'النصر',3],[111,'المسد',5],[112,'الإخلاص',4],[113,'الفلق',5],[114,'الناس',6]];
+const v=document.getElementById('v'),R=n=>Math.random()*n|0,mix=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pad=n=>String(n).padStart(3,'0');
+const au=new Audio();let n,score,q,locked,pts,T;
+function menu(){au.pause();clearTimeout(T);v.innerHTML='<a href="student.html" onclick="if(history.length>1){history.back();return false}">رجوع</a><h1>ألعاب جديدة</h1><button class="w" onclick="n=score=0;listen()">🎧 اسمع واعرف</button><button class="w" onclick="pts=[0,0];duel()">🤝 تحدي اتنين</button>'}
+function options(a){return mix([a,...mix(S.map(s=>s[1]).filter(x=>x!==a)).slice(0,3)])}
+const NET='تعذّر تشغيل الصوت. تأكد من الإنترنت ثم اضغط «اسمع»';let used=[],last='';
+function play(){if(au.error)au.load();au.currentTime=0;au.play().then(()=>{if(!locked)msg('')}).catch(e=>msg(e.name==='NotAllowedError'?'اضغط «اسمع»':NET))}
+function msg(t){const m=document.getElementById('m');if(m)m.textContent=t}
+function listen(){if(n==5){if(score>=4){try{localStorage.setItem('tbPendingWin',String((+localStorage.getItem('tbPendingWin')||0)+1))}catch(e){}}v.innerHTML=`<h1>⭐ ${score} من 5</h1><p>${score>=4?'🎉 اتحسب لك فوز! ارجع لصفحتك':'محتاج ٤ إجابات صح عشان يتحسب فوز'}</p><button class="p w" onclick="n=score=0;listen()">العب تاني</button><button class="w" onclick="menu()">رجوع</button>`;return}
+if(!n)used=[];let s,id;do{s=S[R(S.length)];id=pad(s[0])+pad(1+R(s[2]))}while(used.includes(id));used.push(id);q=s[1];locked=false;au.src=`https://everyayah.com/data/Husary_128kbps/${id}.mp3`;
+v.innerHTML=`<button onclick="menu()">رجوع</button><h1>🎧 اسمع واعرف · ${n+1} من 5</h1><button class="p w" style="font-size:40px;padding:30px" onclick="play()">🔊 اسمع</button><h2>من أي سورة؟</h2><div class="g">${options(q).map(o=>`<button onclick="pick(this)">${o}</button>`).join('')}</div><p id="m"></p>`;play()}
+au.onerror=()=>msg(NET);
+function pick(b){if(locked)return;locked=true;const ok=b.textContent==q;b.className=ok?'ok':'no';if(ok)score++;else show('.g button');msg(ok?'أحسنت!':'الصحيح: سورة '+q);n++;T=setTimeout(()=>{au.pause();listen()},1600)}
+function show(sel){document.querySelectorAll(sel).forEach(x=>{if(x.textContent==q)x.className='ok'})}
+function duel(){const w=pts.findIndex(p=>p==5);if(w>=0){v.innerHTML=`<h1>🏆 الفائز: اللاعب ${w+1}</h1><button class="p w" onclick="pts=[0,0];duel()">مباراة جديدة</button><button class="w" onclick="menu()">رجوع</button>`;return}
+let text,opts;do{const i=R(S.length),count=R(2);
+if(count){q=String(S[i][2]);text=`كم عدد آيات سورة ${S[i][1]}؟`;opts=mix([q,...mix(['3','4','5','6','7','8','9','11'].filter(x=>x!==q)).slice(0,3)])}
+else{const k=105+R(9),a=S.find(s=>s[0]==k),b=S.find(s=>s[0]==k+1);q=b[1];text=`ما السورة التي بعد ${a[1]}؟`;opts=options(q).filter(o=>o!==a[1]);while(opts.length<4){const o=S[R(S.length)][1];if(o!==a[1]&&!opts.includes(o))opts.push(o)}}}while(text===last);last=text;
+locked=[false,false];
+const half=p=>`<div class="half${p?'':' top'}"><b>لاعب ${p+1} · ${pts[p]} ⭐</b><h2>${text}</h2><div class="g">${opts.map(o=>`<button onclick="hit(${p},this)">${o}</button>`).join('')}</div></div>`;
+v.innerHTML=half(0)+'<button onclick="menu()" style="padding:2px 14px;font-size:14px">رجوع</button>'+half(1)}
+function hit(p,b){if(locked[p])return;const ok=b.textContent==q;b.className=ok?'ok':'no';locked[p]=true;if(ok){locked=[true,true];pts[p]++;T=setTimeout(duel,1100)}else if(locked[0]&&locked[1]){show('.g button');T=setTimeout(duel,1600)}}
+if(location.hash==="#listen"){n=score=0;listen()}else if(location.hash==="#duel"){pts=[0,0];duel()}else menu()
+</script>

@@ -1885,6 +1885,8 @@ body[data-th="emeraldnight"] .bottom-nav{border-color:rgba(228,194,106,.35)}
 .st-card{cursor:pointer}.st-wrap{display:flex;align-items:center;gap:10px}.st-svg{width:84px;flex:none;overflow:visible}.st-bub{flex:1;line-height:1.9;font-weight:600}.st-body{transform-origin:60px 62px;animation:stT 3s ease-in-out infinite}.st-sp{animation:stS 2.2s ease-in-out infinite}@keyframes stT{50%{transform:scale(1.05)}}@keyframes stS{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.st-body,.st-sp{animation:none}}
 </style>
 <style id="stu-winter">
+body.night-mode #tbkMy.px-card{background:var(--surface)!important}
+body.night-mode:not([data-winter="on"]){background:var(--bg)!important}
 /* v195 «شمس شتوية» — ركن الطالب: الشكل الشتوي المصري + مطر حسب الطقس الفعلي */
 body[data-winter="on"]{background:radial-gradient(circle at 92% -3%,rgba(255,206,120,.6) 0,rgba(255,206,120,.2) 22%,transparent 44%),linear-gradient(180deg,#f8f1e3 0,#efe6d2 100%) fixed!important}
 body[data-winter="on"].night-mode{background:radial-gradient(circle at 92% -3%,rgba(241,201,131,.16) 0,rgba(241,201,131,.05) 24%,transparent 44%),linear-gradient(180deg,#161d26 0,#0f151c 100%) fixed!important}
@@ -1946,8 +1948,11 @@ body[data-winter="on"] .px-card.tbk-my{background:var(--surface)!important}
 </head>
 <body>
 <main style="max-width:640px;margin:0 auto;padding:14px 12px 40px">
+<a href="stories.html" class="st-banner" style="display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:16px;border-radius:22px;background:linear-gradient(135deg,#0d5c4e,#1b8a72);border:3px solid #f2c14e;color:#fff;text-decoration:none;text-align:right;box-shadow:0 8px 20px rgba(13,92,78,.3)"><span style="font-size:46px;line-height:1">📚</span><span style="flex:1"><b style="display:block;font-size:20px">قصص جزء عم <em style="font-style:normal;font-size:12px;background:#f2c14e;color:#3a2a05;border-radius:20px;padding:2px 9px">جديد</em></b><small style="display:block;font-size:13px;opacity:.9">١٣ قصة مصوَّرة، يلا نقرأ!</small></span><span style="background:#f2c14e;color:#3a2a05;border-radius:20px;padding:8px 16px;font-weight:800">افتح</span></a>
+<button type="button" id="myGames" style="display:block;width:100%;margin:0 0 12px;padding:14px;border-radius:20px;border:3px solid #f2c14e;background:#126a5c;color:#fff;font-weight:800;font-size:20px">🎮 ألعابي</button>
 <div id="stuTop"></div>
 <div id="stuWins"></div>
+
 <section id="pointsZone" class="panel active"><div id="pxBody"></div></section>
 
 </main>
@@ -3656,7 +3661,7 @@ function renderTop(has){
   const now=new Date(), at=STU.at?new Date(STU.at):null, hasAt=!!at&&!isNaN(at);
   const stale=hasAt&&(now-at)>86400000;
   const age=STU.s?Math.floor((now-new Date(STU.s+'T00:00:00'))/86400000):0;
-  let h='<div class="px-card px-center"><div class="gm-res"><div class="big">أهلًا بك يا '+escapeHTML(STU.name)+'</div><div class="px-sub">'+(has?'هنا واجبك وموعد تسميعك القادم، وتحتهما ألعاب مفيدة':'يُرجى طلب رابطك الخاص من معلمك، ويمكنك اللعب في الأثناء')+'</div></div></div>';
+  let h='<div class="px-card px-center"><div class="gm-res"><div class="big">أهلًا بك يا '+escapeHTML(STU.name.replace(/^يا /,''))+'</div><div class="px-sub">'+(has?'هنا واجبك وموعد تسميعك القادم، وتحتهما ألعاب مفيدة':'يُرجى طلب رابطك الخاص من معلمك، ويمكنك اللعب في الأثناء')+'</div></div></div>';
   let pts='';
   if(has){
     if(age>=7)h+='<div class="px-card"><p class="px-sub" style="margin:0;line-height:1.9">هذا الرابط قديم (قبل '+toArNum(age)+' يومًا)، فقد لا يكون الواجب أو الموعد أو النقاط محدّثة. يُرجى طلب رابط جديد من معلمك.</p></div>';
@@ -4069,6 +4074,40 @@ document.addEventListener('click', e => {
   load(false);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(false); });
   setInterval(()=>{ if(!document.hidden) load(false); },15*60*1000);
+})();
+</script>
+<style>.mg-sec{grid-column:1/-1}.mg-sec>summary{cursor:pointer;list-style:none;padding:16px;border-radius:18px;background:var(--surface);border:2px solid var(--border);color:var(--text);font-weight:800;font-size:18px}.mg-sec>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.mg-top{grid-column:1/-1}.mg-top .gm-tile{width:100%;border:3px solid #f2c14e!important}a.gm-tile{text-decoration:none}</style>
+<script>
+/* فوز «اسمع واعرف» يتحسب في فوزك اليوم */
+(function(){
+  function claim(){try{let n=+localStorage.getItem('tbPendingWin')||0; if(!n)return; localStorage.removeItem('tbPendingWin');
+    while(n-- && !gmLimitHit()){const c=gmDayCount();gmDayInc();if(c<GM_POINTS_MAX){const w=readWins();w.push({g:'اسمع واعرف',d:new Date().toISOString().slice(0,10)});writeWins(w);}}
+    renderPoints();}catch(e){console.error(e)}}
+  addEventListener('pageshow',()=>setTimeout(claim,300));
+})();
+/* ألعابي: لعبة النهارده + آخر لعبة + ٣ أقسام */
+(function(){
+  const root=document.getElementById('pxBody'); let open='';
+  const LEARN=['qs','wh','sq','sto','ak','lp','ap','pn','pc','pk','po','sh','sn'];
+  const el=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
+  const get=()=>{try{return localStorage.getItem('tbLastGame')}catch(e){return null}};
+  const key=t=>t.dataset.gm||t.dataset.mg;
+  function arrange(){
+    const hub=root.querySelector('.gm-hub'); if(!hub||hub.dataset.mg||!hub.querySelector('.gm-tile')) return; hub.dataset.mg=1;
+    const tiles=[...hub.querySelectorAll('.gm-tile')];
+    tiles.push(el('<a class="gm-tile" data-mg="listen" href="games.html#listen"><b>🎧 اسمع واعرف</b><span>من أي سورة الآية؟</span></a>'),el('<a class="gm-tile" data-mg="two" href="games.html#duel"><b>🤝 تحدي اتنين</b><span>مين يجاوب الأول؟</span></a>'));
+    hub.querySelectorAll('.px-lbl').forEach(x=>x.remove());
+    const secs={a:['📖 أحفظ',[]],b:['💡 أفهم وأتعلم',[]],c:['🤝 ألعب مع صاحبي',[]]};
+    tiles.forEach(t=>{const k=key(t);secs[k==='two'?'c':LEARN.includes(k)?'b':'a'][1].push(t);t.classList.remove('wide')});
+    const top=(title,t)=>{const d=el('<div class="mg-top"><div class="px-lbl">'+title+'</div></div>');const c=t.cloneNode(true);c.classList.add('wide');d.appendChild(c);hub.appendChild(d)};
+    const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+    top('⭐ لعبة النهارده',tiles[day%tiles.length]);
+    const last=tiles.find(t=>key(t)===get()); if(last) top('↩️ آخر لعبة',last);
+    for(const id in secs){const [name,list]=secs[id];if(list.length===1){list[0].classList.add('wide');hub.appendChild(list[0]);continue}const d=el('<details class="mg-sec"'+(open===id?' open':'')+'><summary>'+name+' ('+list.length.toLocaleString('ar-EG')+')</summary><div></div></details>');list.forEach(t=>d.lastElementChild.appendChild(t));d.addEventListener('toggle',()=>{if(d.open){open=id;hub.querySelectorAll('.mg-sec').forEach(o=>{if(o!==d)o.open=false})}else if(open===id)open=''});hub.appendChild(d)}
+  }
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.gm-tile');if(t&&key(t)){try{localStorage.setItem('tbLastGame',key(t))}catch(_){}}},true);
+  new MutationObserver(arrange).observe(root,{childList:true,subtree:true}); arrange();
+  document.getElementById('myGames').onclick=()=>document.getElementById('pointsZone').scrollIntoView({behavior:'smooth'});
 })();
 </script>
 </body>
