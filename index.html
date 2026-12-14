@@ -28,7 +28,7 @@ document.documentElement.toggleAttribute('data-tbok',ok);},2500);});})();
 <link rel="preload" href="fonts/Cairo-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#972b52">
-<link rel="apple-touch-icon" href="icon-192.png?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6"><link rel="apple-touch-icon" href="icon-192.png?v=6">
 <meta name="application-name" content="تِبيان">
 <meta name="apple-mobile-web-app-title" content="تِبيان">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13827,6 +13827,22 @@ function tbSnd(kind) {
   }
   setInterval(tick,30000);setTimeout(tick,4000);
   setTimeout(function(){try{renderHome()}catch(e){}},0);
+})();
+</script>
+<script>
+/* v211: «اسمع واعرف» و«تحدي اتنين» في ألعاب المعلم */
+(function(){
+  const root=document.getElementById('pxBody'); if(!root) return;
+  function add(){
+    const hub=root.querySelector('.gm-hub'); if(!hub||hub.querySelector('[data-mg]')) return;
+    [['listen','🎧 اسمع واعرف','من أي سورة الآية؟'],['duel','🤝 تحدي اتنين','مين يجاوب الأول؟']].forEach(([h,t,d])=>{
+      const a=document.createElement('a'); a.className='gm-tile'; a.dataset.mg=h; a.href='games.html#'+h; a.style.textDecoration='none';
+      a.innerHTML='<b>'+t+'</b><span>'+d+'</span>';
+      a.onclick=()=>{try{sessionStorage.setItem('tbTeacher','1')}catch(e){}};
+      hub.appendChild(a);
+    });
+  }
+  new MutationObserver(add).observe(root,{childList:true,subtree:true}); add();
 })();
 </script>
 </body>
