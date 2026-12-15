@@ -13856,7 +13856,28 @@ button:active{transform:scale(.97)}
 
 body main > section.panel{border:0!important;box-shadow:none!important;background:none!important;padding-inline:0!important}
 body main > section.panel > .panel{border:1px solid var(--border,#e6dfd0)!important}
+
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:#126a5c}
+
+/* v217 سحاب وسماء — الوضع الليلي */
+body[data-th="clouds"].night-mode{background:linear-gradient(180deg,#2b2152 0,#1d2750 240px,#141c3f 560px,#0b1128 100%) fixed}
+body[data-th="clouds"].night-mode::before{content:"";position:fixed;inset:0 0 auto 0;height:320px;z-index:-1;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 45% 83px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 87% 30px,#fff 55%,transparent 60%),radial-gradient(1.3px 1.3px at 72% 54px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 78% 35px,#fff 55%,transparent 60%),radial-gradient(1.6px 1.6px at 8% 50px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 57% 41px,#fff 55%,transparent 60%),radial-gradient(1.6px 1.6px at 15% 288px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 11% 295px,#fff 55%,transparent 60%),radial-gradient(1.6px 1.6px at 32% 37px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 10% 119px,#fff 55%,transparent 60%),radial-gradient(1.3px 1.3px at 75% 74px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 57% 79px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 77% 163px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 17% 298px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 51% 55px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 76% 36px,#fff 55%,transparent 60%),radial-gradient(1.6px 1.6px at 67% 278px,#fff 55%,transparent 60%),radial-gradient(1.6px 1.6px at 44% 244px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 50% 159px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 27% 130px,#fff 55%,transparent 60%),radial-gradient(1.6px 1.6px at 77% 159px,#fff 55%,transparent 60%),radial-gradient(1.3px 1.3px at 47% 235px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 81% 43px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 69% 220px,#fff 55%,transparent 60%),radial-gradient(1.6px 1.6px at 47% 83px,#fff 55%,transparent 60%),radial-gradient(1px 1px at 57% 26px,#fff 55%,transparent 60%);background-repeat:no-repeat;animation:tbTw 5s ease-in-out infinite alternate}
+@keyframes tbTw{from{opacity:.45}to{opacity:1}}
+body[data-th="clouds"].night-mode .app-header{background:radial-gradient(circle at calc(66% + 6px) 44%,var(--hdr1) 0 11px,transparent 12px),radial-gradient(circle at 66% 52%,#fff6d0 0 13px,rgba(255,246,208,.38) 14px 23px,rgba(255,246,208,.12) 24px 36px,transparent 38px),radial-gradient(1.4px 1.4px at 12% 28%,#fff 55%,transparent 60%),radial-gradient(1.2px 1.2px at 28% 62%,#fff 55%,transparent 60%),radial-gradient(1.6px 1.6px at 84% 24%,#fff 55%,transparent 60%),radial-gradient(1.2px 1.2px at 92% 66%,#fff 55%,transparent 60%),linear-gradient(180deg,var(--hdr1),var(--hdr2));box-shadow:0 6px 22px rgba(10,14,40,.55)}
+body[data-th="clouds"].night-mode .panel{box-shadow:0 10px 26px rgba(4,8,28,.5),inset 0 1px 0 rgba(190,205,255,.08)}
+body[data-th="clouds"].night-mode .panel button:not(.icon-btn):not(.bn-item):not(.seg-tab):not(.th-chip):not(.pal-dot){box-shadow:0 4px 12px rgba(4,8,28,.45)}
+body[data-th="clouds"].night-mode .bottom-nav{background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 8px 22px rgba(4,8,28,.55)}
+body[data-th="clouds"].night-mode .bn-quick{box-shadow:0 0 0 3px var(--surface),0 0 0 4.5px #7a5aa8,0 6px 14px rgba(4,8,28,.5)}
+body[data-th="clouds"].night-mode .bn-item.active svg{background:var(--surface-2);box-shadow:0 0 0 3px #4a3f86,0 6px 12px rgba(4,8,28,.45)}
 </style>
 <script src="icons.js" defer></script>
+<script>document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=document.getElementById('addStudentOverlay');if(o&&getComputedStyle(o).display!=='none'){var c=[].slice.call(o.querySelectorAll('button')).filter(function(b){return/إلغاء|✕|×/.test(b.textContent)})[0];if(c)c.click()}})</script>
+<script>/* v217 */
+(function(){
+try{if(typeof THEMES!=='undefined'&&THEMES.clouds&&!THEMES.clouds.night){THEMES.clouds.night={'--primary':'#e2709c','--primary-2':'#b8588a','--accent':'#8fb8ff','--accent-soft':'rgba(143,184,255,.14)','--gold':'#ffd08a','--gold-soft':'rgba(255,208,138,.14)','--bg':'#121a3d','--surface':'#1d2850','--surface-2':'#222e5a','--border':'#33427a','--border-strong':'#46579a','--text':'#eaf0ff','--muted':'#a5b3d8','--th-bg':'#232f5e','--th-text':'#bcd0ff','--row-alt':'#202b57','--btn2-bg':'#26336a','--btn2-border':'#3a4a8a','--hdr1':'#2a2358','--hdr2':'#3b2f6e','--hero2':'#3b2f6e','--toast-bg':'#0e1530'};
+ if(document.body.getAttribute('data-th')==='clouds'&&document.body.classList.contains('night-mode')&&typeof applyThemePack==='function')applyThemePack('clouds')}}catch(e){}
+if(location.hash==='#games'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var t=0;(function f(){t++;try{var my=document.getElementById('myGames');if(my){my.click();return}var g=document.querySelector('[data-go=pointsZone]');var pv=document.querySelector('[data-pv=games]');if(g&&pv){g.click();pv.click();return}}catch(e){}if(t<25)setTimeout(f,200)})()}
+})();
+</script>
 </body>
 </html>

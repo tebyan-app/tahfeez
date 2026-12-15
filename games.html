@@ -17,63 +17,104 @@ button:active,a.b:active{transform:scale(.96)}
 .gc{display:flex;align-items:center;gap:14px;width:100%;text-align:right;margin-bottom:14px;padding:16px}
 .gc i{font-style:normal;font-size:34px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;flex:none;color:#fff}
 .gc b{display:block;font-family:C,sans-serif;font-size:20px}.gc span{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:2px}
-.prog{display:flex;gap:6px;margin:0 0 20px}.prog s{flex:1;height:8px;border-radius:9px;background:var(--line);text-decoration:none}.prog .d{background:var(--pri2)}.prog .x{background:var(--no)}.prog .c{background:var(--acc)}
-.play{width:150px;height:150px;border-radius:50%;margin:6px auto 22px;font-size:56px;padding:0;color:#fff;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 0 0 10px rgba(27,158,117,.14),var(--sh);animation:pu 2s infinite}
+.prog{display:flex;gap:6px;margin:0 0 8px}.prog s{flex:1;height:8px;border-radius:9px;background:var(--line);text-decoration:none}.prog .d{background:var(--pri2)}.prog .x{background:var(--no)}.prog .c{background:var(--acc)}
+.sc{color:var(--mute);font-size:14px;margin:0 0 14px}
+.play{width:140px;height:140px;border-radius:50%;margin:6px auto 20px;font-size:52px;padding:0;color:#fff;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 0 0 10px rgba(27,158,117,.14),var(--sh);animation:pu 2s infinite}
 @keyframes pu{50%{box-shadow:0 0 0 18px rgba(27,158,117,.06),var(--sh)}}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.g button{min-height:64px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.g button{min-height:64px}
 .ok{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.no{background:var(--no)!important;border-color:var(--no)!important;color:#fff!important;animation:sh .35s}
 @keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
-.m{min-height:28px;margin-top:16px;font-weight:700;color:var(--mute)}
-.p{color:#fff;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2))}
-.w{width:100%;margin-top:12px}
+.m{min-height:28px;margin-top:14px;font-weight:700;color:var(--mute)}
+.p{color:#fff;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2))}.w{width:100%;margin-top:12px}
 .res{margin:auto 0}.ring{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-family:C,sans-serif;font-size:44px;background:var(--card);border:8px solid var(--pri2);box-shadow:var(--sh)}
 .res p{color:var(--mute);margin:10px 0 20px;font-size:17px}
-/* duel */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 6px}.chip{padding:13px 6px;font-size:17px}.chip.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pri),var(--pri2))}
+select,input{font:inherit;font-size:16px;width:100%;padding:13px;margin-top:10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.two{display:flex;gap:8px}.hd{text-align:right;font-weight:700;color:var(--mute);margin:12px 4px 0;font-size:14px}
+.rubs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.rubs button{padding:11px 2px;font-size:14px;box-shadow:none}
 body.duel #v{max-width:none;padding:0}
 .half{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 18px}
 .half.top{transform:rotate(180deg)}.half.a{background:rgba(27,158,117,.10)}.half.b{background:rgba(151,43,82,.10)}
 .dots{display:flex;gap:6px;justify-content:center}.dots s{width:14px;height:14px;border-radius:50%;background:var(--line);text-decoration:none}.dots .d{background:#f5b301}
-.mid{display:flex;justify-content:center;padding:6px;background:var(--bg)}.mid button{padding:6px 22px;font-size:14px;border-radius:99px;box-shadow:none}
+.mid{display:flex;justify-content:center;align-items:center;gap:8px;padding:6px;background:var(--bg);flex-wrap:wrap}.mid button{padding:6px 18px;font-size:14px;border-radius:99px;box-shadow:none}.mid small{color:var(--mute);font-weight:700;font-size:12px;width:100%}
 .half .g{margin-top:4px}
 </style>
 <body data-ic="mono"><div id="v"></div><script>
-const S=[[97,'القدر',5],[99,'الزلزلة',8],[101,'القارعة',11],[102,'التكاثر',8],[103,'العصر',3],[104,'الهمزة',9],[105,'الفيل',5],[106,'قريش',4],[107,'الماعون',7],[108,'الكوثر',3],[109,'الكافرون',6],[110,'النصر',3],[111,'المسد',5],[112,'الإخلاص',4],[113,'الفلق',5],[114,'الناس',6]];
-const v=document.getElementById('v'),R=n=>Math.random()*n|0,mix=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pad=n=>String(n).padStart(3,'0'),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const au=new Audio(),vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};let TCH=false;try{TCH=sessionStorage.getItem('tbTeacher')==='1'}catch(e){}
-let n,score,q,locked,pts,T,hist=[];
-const home=()=>TCH?'index.html':'student.html';
-const back=(f)=>`<button class="back" aria-label="رجوع" onclick="${f}">→</button>`;
+const SU=[["الفاتحة",7],["البقرة",286],["آل عمران",200],["النساء",176],["المائدة",120],["الأنعام",165],["الأعراف",206],["الأنفال",75],["التوبة",129],["يونس",109],["هود",123],["يوسف",111],["الرعد",43],["إبراهيم",52],["الحجر",99],["النحل",128],["الإسراء",111],["الكهف",110],["مريم",98],["طه",135],["الأنبياء",112],["الحج",78],["المؤمنون",118],["النور",64],["الفرقان",77],["الشعراء",227],["النمل",93],["القصص",88],["العنكبوت",69],["الروم",60],["لقمان",34],["السجدة",30],["الأحزاب",73],["سبأ",54],["فاطر",45],["يس",83],["الصافات",182],["ص",88],["الزمر",75],["غافر",85],["فصلت",54],["الشورى",53],["الزخرف",89],["الدخان",59],["الجاثية",37],["الأحقاف",35],["محمد",38],["الفتح",29],["الحجرات",18],["ق",45],["الذاريات",60],["الطور",49],["النجم",62],["القمر",55],["الرحمن",78],["الواقعة",96],["الحديد",29],["المجادلة",22],["الحشر",24],["الممتحنة",13],["الصف",14],["الجمعة",11],["المنافقون",11],["التغابن",18],["الطلاق",12],["التحريم",12],["الملك",30],["القلم",52],["الحاقة",52],["المعارج",44],["نوح",28],["الجن",28],["المزمل",20],["المدثر",56],["القيامة",40],["الإنسان",31],["المرسلات",50],["النبأ",40],["النازعات",46],["عبس",42],["التكوير",29],["الانفطار",19],["المطففين",36],["الانشقاق",25],["البروج",22],["الطارق",17],["الأعلى",19],["الغاشية",26],["الفجر",30],["البلد",20],["الشمس",15],["الليل",21],["الضحى",11],["الشرح",8],["التين",8],["العلق",19],["القدر",5],["البينة",8],["الزلزلة",8],["العاديات",11],["القارعة",11],["التكاثر",8],["العصر",3],["الهمزة",9],["الفيل",5],["قريش",4],["الماعون",7],["الكوثر",3],["الكافرون",6],["النصر",3],["المسد",5],["الإخلاص",4],["الفلق",5],["الناس",6]];
+const JZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const v=document.getElementById('v'),R=n=>Math.random()*n|0,mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pk=a=>a[R(a.length)],pad=n=>String(n).padStart(3,'0'),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),nm=s=>SU[s-1][0],cn=s=>SU[s-1][1];
+const au=new Audio(),vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}},ST=(k,x)=>{try{return x===undefined?localStorage.getItem(k):localStorage.setItem(k,x)}catch(e){return null}};
+let TCH=false;try{TCH=sessionStorage.getItem('tbTeacher')==='1'}catch(e){}
+const HOME=TCH?'index.html':'student.html',HUB=/^#(listen|duel)$/.test(location.hash);
+let GAME,SEG=[],SC,n,score,q,locked,pts,T,hist=[],used=[],last='',cur=null;
+try{SC=JSON.parse(ST('tibyan_gm_scope')||'null')}catch(e){}
+if(!SC||!['def','juz','surah','rub'].includes(SC.t))SC={t:'def',juz:30,surah:78,rub:1,from:'',to:''};
+const saveSC=()=>ST('tibyan_gm_scope',JSON.stringify(SC));
+function label(c=SC){return c.t=='juz'?'الجزء '+ar(c.juz):c.t=='rub'?'الربع '+ar(c.rub)+' (جزء '+ar(Math.ceil(c.rub/8))+')':c.t=='surah'?'سورة '+nm(c.surah)+(c.from||c.to?' (آية '+ar(c.from||1)+' – '+ar(c.to||cn(c.surah))+')':''):'قصار السور (جزء عمّ والفاتحة)'}
+function juzSegs(j){const [s0,a0]=JZ[j-1],nx=JZ[j];let e=nx?[nx[0],nx[1]-1]:[114,6];if(nx&&e[1]<1)e=[nx[0]-1,cn(nx[0]-1)];const o=[];for(let s=s0;s<=e[0];s++)o.push({s,a:s==s0?a0:1,b:s==e[0]?e[1]:cn(s)});return o}
+async function getSegs(){const c=SC;
+if(c.t=='def')return[{s:1,a:1,b:7}].concat(Array.from({length:37},(_,i)=>({s:78+i,a:1,b:cn(78+i)})));
+if(c.t=='juz')return juzSegs(c.juz);
+if(c.t=='surah'){const t=cn(c.surah);return[{s:c.surah,a:Math.max(1,+c.from||1),b:Math.min(t,+c.to||t)}]}
+const key='tibyan_scope_v1_hizbQuarter'+c.rub;let it=null;try{it=JSON.parse(ST(key)||'null')}catch(e){}
+if(!Array.isArray(it)||!it.length){const k=new AbortController(),t=setTimeout(()=>k.abort(),15000);try{const j=await(await fetch('https://api.alquran.cloud/v1/hizbQuarter/'+c.rub+'/quran-uthmani',{signal:k.signal})).json();it=(j.data.ayahs||[]).filter(a=>a&&a.surah).map(a=>({sn:a.surah.number,idx:(a.numberInSurah||1)-1,text:a.text}));if(it.length)ST(key,JSON.stringify(it))}finally{clearTimeout(t)}}
+if(!it||!it.length)throw 0;const m=new Map();it.forEach(x=>{const o=m.get(x.sn);if(o){o.a=Math.min(o.a,x.idx+1);o.b=Math.max(o.b,x.idx+1)}else m.set(x.sn,{s:x.sn,a:x.idx+1,b:x.idx+1})});return[...m.values()]}
+const tot=a=>a.reduce((s,x)=>s+x.b-x.a+1,0);
+function near(c,lo,hi,k){const s=new Set([c]),cap=Math.min(k+1,hi-lo+1);let sp=Math.max(3,Math.round((hi-lo)*.1)),g=0;while(s.size<cap&&g++<300){const x=c+R(2*sp+1)-sp;if(x>=lo&&x<=hi)s.add(x);if(g%25==0)sp*=2}return mix([...s])}
+function ayahQ(g=0){const seg=SEG[R(SEG.length)],a=seg.a+R(seg.b-seg.a+1),id=pad(seg.s)+pad(a);if(used.includes(id)&&g<30)return ayahQ(g+1);used.push(id);
+if(SEG.length>1){let o=mix([...new Set(SEG.map(x=>x.s))].filter(x=>x!=seg.s)).slice(0,3);while(o.length<3){const x=1+R(114);if(x!=seg.s&&!o.includes(x))o.push(x)}return{t:'من أي سورة هذه الآية؟',c:nm(seg.s),o:mix([seg.s,...o]).map(nm),id}}
+return{t:'ما رقم هذه الآية في سورة '+nm(seg.s)+'؟',c:ar(a),o:near(a,seg.a,seg.b,3).map(ar),id}}
+function duelQ(g=0){const multi=SEG.length>1;let ty=multi?pk(['count','after','order','ayah','ayah']):'ayah';
+if(ty=='after'&&!SEG.some(x=>x.s<114))ty='count';let Q;
+if(ty=='ayah')Q=ayahQ();
+else if(ty=='count'){const s=pk(SEG).s,c=cn(s);Q={t:'كم عدد آيات سورة '+nm(s)+'؟',c:ar(c),o:near(c,1,Math.max(c*2,12),3).map(ar)}}
+else if(ty=='order'){const s=pk(SEG).s;Q={t:'ما ترتيب سورة '+nm(s)+' في المصحف؟',c:ar(s),o:near(s,1,114,3).map(ar)}}
+else{const s=pk(SEG.filter(x=>x.s<114)).s;let o=mix(Array.from({length:114},(_,i)=>i+1).filter(x=>x!=s&&x!=s+1)).slice(0,3);Q={t:'ما السورة التي بعد '+nm(s)+'؟',c:nm(s+1),o:mix([s+1,...o]).map(nm)}}
+if(Q.t==last&&g<20)return duelQ(g+1);last=Q.t;return Q}
+const back=f=>`<button class="back" aria-label="رجوع" onclick="${f}">→</button>`;
+function leave(){au.pause();clearTimeout(T);if(HUB)location.replace(HOME+'#games');else menu()}
 function menu(){au.pause();clearTimeout(T);document.body.classList.remove('duel');
-v.innerHTML=`<div class="bar"><a class="b back" aria-label="رجوع" href="${home()}" onclick="if(history.length>1){history.back();return false}">→</a></div>
+v.innerHTML=`<div class="bar"><a class="b back" aria-label="رجوع" href="${HOME}#games">→</a></div>
 <div class="hero"><div style="font-size:46px">🎮</div><h1>ألعاب تِبيان</h1><p>العب وتعلّم وأنت مبسوط</p></div>
-<button class="gc" onclick="n=score=0;hist=[];listen()"><i style="background:linear-gradient(135deg,#126a5c,#1b9e75)">🎧</i><div><b>اسمع واعرف</b><span>اسمع آية وخمّن السورة · ٥ أسئلة</span></div></button>
-<button class="gc" onclick="pts=[0,0];duel()"><i style="background:linear-gradient(135deg,#972b52,#d4558a)">🤝</i><div><b>تحدي اتنين</b><span>موبايل واحد ولاعبين وجهًا لوجه</span></div></button>`}
-function options(a){return mix([a,...mix(S.map(s=>s[1]).filter(x=>x!==a)).slice(0,3)])}
-const NET='تعذّر تشغيل الصوت. تأكد من الإنترنت ثم اضغط «اسمع»';let used=[],last='';
-function play(){if(au.error)au.load();au.currentTime=0;au.play().then(()=>{if(!locked)msg('')}).catch(e=>msg(e.name==='NotAllowedError'?'اضغط «اسمع»':NET))}
+<button class="gc" onclick="GAME='listen';scopeScreen()"><i style="background:linear-gradient(135deg,#126a5c,#1b9e75)">🎧</i><div><b>اسمع واعرف</b><span>اسمع آية وخمّن السورة · ٥ أسئلة</span></div></button>
+<button class="gc" onclick="GAME='duel';scopeScreen()"><i style="background:linear-gradient(135deg,#972b52,#d4558a)">🤝</i><div><b>تحدي اتنين</b><span>موبايل واحد ولاعبين وجهًا لوجه</span></div></button>`}
+function detail(){const c=SC,o=(a,b,f,sel)=>Array.from({length:b-a+1},(_,i)=>a+i).map(i=>`<option value="${i}"${i==sel?' selected':''}>${f(i)}</option>`).join('');
+if(c.t=='juz')return`<select aria-label="الجزء" onchange="SC.juz=+this.value;sum()">${o(1,30,i=>'الجزء '+ar(i),c.juz)}</select>`;
+if(c.t=='surah')return`<select aria-label="السورة" onchange="SC.surah=+this.value;SC.from=SC.to='';document.getElementById('f').value=document.getElementById('t').value='';sum()">${o(1,114,i=>ar(i)+'. '+nm(i)+' ('+ar(cn(i))+' آية)',c.surah)}</select><div class="two"><input id="f" type="number" min="1" inputmode="numeric" placeholder="من آية (اختياري)" value="${c.from||''}" oninput="SC.from=this.value;sum()"><input id="t" type="number" min="1" inputmode="numeric" placeholder="إلى آية (اختياري)" value="${c.to||''}" oninput="SC.to=this.value;sum()"></div>`;
+if(c.t=='rub'){const j=Math.ceil(c.rub/8);let h=`<select aria-label="الجزء" onchange="SC.rub=(+this.value-1)*8+1;document.getElementById('sd').innerHTML=detail();sum()">${o(1,30,i=>'الجزء '+ar(i),j)}</select>`;for(let z=0;z<2;z++){h+=`<div class="hd">الحزب ${ar((j-1)*2+z+1)}</div><div class="rubs">`;for(let k=0;k<4;k++){const r=(j-1)*8+z*4+k+1;h+=`<button class="chip${c.rub==r?' on':''}" onclick="SC.rub=${r};document.getElementById('sd').innerHTML=detail();sum()">الربع ${ar(k+1)}</button>`}h+='</div>'}return h}
+return'<p class="sc" style="margin-top:12px">الفاتحة وسور جزء عمّ كلها.</p>'}
+function sum(){const e=document.getElementById('sm');if(e)e.textContent='النطاق: '+label()+(SC.t=='rub'?' · أول مرة تحتاج إنترنت':'')}
+function setT(t){SC.t=t;scopeScreen()}
+function scopeScreen(){au.pause();clearTimeout(T);document.body.classList.remove('duel');
+v.innerHTML=`<div class="bar">${back('leave()')}<span class="pill">${GAME=='listen'?'اسمع واعرف':'تحدي اتنين'}</span><span style="width:44px"></span></div>
+<h2>اختر نطاق الأسئلة</h2><div class="chips">${[['def','قصار السور'],['juz','جزء'],['surah','سورة'],['rub','ربع']].map(([k,l])=>`<button class="chip${SC.t==k?' on':''}" onclick="setT('${k}')">${l}</button>`).join('')}</div>
+<div id="sd">${detail()}</div><p class="m" id="sm"></p><button class="p w" id="go" onclick="begin()">ابدأ</button>`;sum()}
+function bad(m){const e=document.getElementById('sm');if(e)e.textContent=m;const b=document.getElementById('go');if(b)b.disabled=false;return false}
+async function begin(){const c=SC;if(c.t=='surah'){const t=cn(c.surah),f=+c.from||0,e=+c.to||0;if(f>t||e>t)return bad('سورة '+nm(c.surah)+' فيها '+ar(t)+' آية فقط');if(f&&e&&f>e)return bad('«من آية» لازم تكون قبل «إلى آية»')}
+saveSC();const b=document.getElementById('go');b.disabled=true;document.getElementById('sm').textContent='جارٍ التحميل…';
+try{SEG=await getSegs()}catch(e){return bad('تعذّر تحميل النطاق، محتاج إنترنت أول مرة')}
+if(SEG.length==1&&tot(SEG)<3)return bad('اختر نطاقًا فيه ٣ آيات على الأقل');
+n=score=0;hist=[];used=[];pts=[0,0];last='';GAME=='listen'?listen():duel()}
+const play=()=>{if(!cur||!cur.id)return;au.src='https://everyayah.com/data/Husary_128kbps/'+cur.id+'.mp3';au.currentTime=0;au.play().then(()=>msg('')).catch(e=>msg(e.name==='NotAllowedError'?'اضغط «اسمع»':'تعذّر تشغيل الصوت. تأكد من الإنترنت ثم اضغط «اسمع»'))};
 function msg(t){const m=document.getElementById('m');if(m)m.textContent=t}
-au.onerror=()=>msg(NET);
+au.onerror=()=>msg('تعذّر تشغيل الصوت. تأكد من الإنترنت ثم اضغط «اسمع»');
 const prog=()=>`<div class="prog">${[0,1,2,3,4].map(i=>`<s class="${hist[i]===1?'d':hist[i]===0?'x':i==n?'c':''}"></s>`).join('')}</div>`;
 function listen(){document.body.classList.remove('duel');
 if(n==5){if(score>=4&&!TCH){try{localStorage.setItem('tbPendingWin',String((+localStorage.getItem('tbPendingWin')||0)+1))}catch(e){}}
-const win=score>=4;v.innerHTML=`<div class="res"><div class="ring">${ar(score)}/٥</div><h1>${win?'🎉 ما شاء الله!':'👏 محاولة حلوة'}</h1><p>${TCH?'':win?'اتحسب لك فوز! ارجع لصفحتك':'محتاج ٤ إجابات صح عشان يتحسب فوز'}</p><button class="p w" onclick="n=score=0;hist=[];listen()">العب تاني</button><button class="w" onclick="menu()">القائمة</button></div>`;return}
-if(!n)used=[];let s,id;do{s=S[R(S.length)];id=pad(s[0])+pad(1+R(s[2]))}while(used.includes(id));used.push(id);q=s[1];locked=false;au.src=`https://everyayah.com/data/Husary_128kbps/${id}.mp3`;
-v.innerHTML=`<div class="bar">${back('menu()')}<span class="pill">السؤال ${ar(n+1)} من ٥</span><span style="width:44px"></span></div>${prog()}
-<button class="play" aria-label="اسمع" onclick="play()">🔊</button><h2>من أي سورة هذه الآية؟</h2>
-<div class="g">${options(q).map(o=>`<button onclick="pick(this)">${o}</button>`).join('')}</div><p class="m" id="m"></p>`;play()}
+const win=score>=4;v.innerHTML=`<div class="res"><div class="ring">${ar(score)}/٥</div><h1>${win?'🎉 ما شاء الله!':'👏 محاولة حلوة'}</h1><p>${TCH?'':win?'اتحسب لك فوز! ارجع لصفحتك':'محتاج ٤ إجابات صح عشان يتحسب فوز'}</p><button class="p w" onclick="n=score=0;hist=[];used=[];listen()">العب تاني</button><button class="w" onclick="scopeScreen()">غيّر النطاق</button><button class="w" onclick="leave()">رجوع للألعاب</button></div>`;return}
+cur=ayahQ();q=cur.c;locked=false;
+v.innerHTML=`<div class="bar">${back('scopeScreen()')}<span class="pill">السؤال ${ar(n+1)} من ٥</span><span style="width:44px"></span></div>${prog()}<p class="sc">${label()}</p>
+<button class="play" aria-label="اسمع" onclick="play()">🔊</button><h2>${cur.t}</h2>
+<div class="g">${cur.o.map(o=>`<button onclick="pick(this)">${o}</button>`).join('')}</div><p class="m" id="m"></p>`;play()}
 function pick(b){if(locked)return;locked=true;const ok=b.textContent==q;b.className=ok?'ok':'no';if(ok)score++;else show('.g button');hist[n]=ok?1:0;vib(ok?30:[40,40,40]);
-msg(ok?'أحسنت! 🌟':'الصحيح: سورة '+q);n++;T=setTimeout(()=>{au.pause();listen()},1600)}
+msg(ok?'أحسنت! 🌟':'الصحيح: '+q);n++;T=setTimeout(()=>{au.pause();listen()},1600)}
 function show(sel){document.querySelectorAll(sel).forEach(x=>{if(x.textContent==q)x.className='ok'})}
 function duel(){document.body.classList.add('duel');const w=pts.findIndex(p=>p==5);
-if(w>=0){v.innerHTML=`<div class="res" style="padding:24px"><div class="ring">🏆</div><h1>الفائز: اللاعب ${ar(w+1)}</h1><p>مبروك! ٥ نقاط كاملة</p><button class="p w" onclick="pts=[0,0];duel()">مباراة جديدة</button><button class="w" onclick="menu()">القائمة</button></div>`;return}
-let text,opts;do{const i=R(S.length),count=R(2);
-if(count){q=String(S[i][2]);text=`كم عدد آيات سورة ${S[i][1]}؟`;opts=mix([q,...mix(['3','4','5','6','7','8','9','11'].filter(x=>x!==q)).slice(0,3)])}
-else{const k=105+R(9),a=S.find(s=>s[0]==k),b=S.find(s=>s[0]==k+1);q=b[1];text=`ما السورة التي بعد ${a[1]}؟`;opts=options(q).filter(o=>o!==a[1]);while(opts.length<4){const o=S[R(S.length)][1];if(o!==a[1]&&!opts.includes(o))opts.push(o)}}}while(text===last);last=text;
-locked=[false,false];
-const half=p=>`<div class="half ${p?'b':'a top'}"><span class="pill" style="align-self:center">لاعب ${ar(p+1)}</span><div class="dots">${[0,1,2,3,4].map(i=>`<s class="${i<pts[p]?'d':''}"></s>`).join('')}</div><h2>${text}</h2><div class="g">${opts.map(o=>`<button onclick="hit(${p},this)">${o}</button>`).join('')}</div></div>`;
-v.innerHTML=half(0)+'<div class="mid"><button onclick="menu()">← القائمة</button></div>'+half(1)}
-function hit(p,b){if(locked[p])return;const ok=b.textContent==q;b.className=ok?'ok':'no';locked[p]=true;vib(ok?30:[40,40]);if(ok){locked=[true,true];pts[p]++;T=setTimeout(duel,1100)}else if(locked[0]&&locked[1]){show('.g button');T=setTimeout(duel,1600)}}
-if(location.hash==="#listen"){n=score=0;listen()}else if(location.hash==="#duel"){pts=[0,0];duel()}else menu()
-</script>
-<script src="icons.js" defer></script>
+if(w>=0){au.pause();v.innerHTML=`<div class="res" style="padding:24px"><div class="ring">🏆</div><h1>الفائز: اللاعب ${ar(w+1)}</h1><p>مبروك! ٥ نقاط كاملة</p><button class="p w" onclick="pts=[0,0];used=[];duel()">مباراة جديدة</button><button class="w" onclick="scopeScreen()">غيّر النطاق</button><button class="w" onclick="leave()">رجوع للألعاب</button></div>`;return}
+cur=duelQ();q=cur.c;locked=[false,false];
+const half=p=>`<div class="half ${p?'b':'a top'}"><span class="pill" style="align-self:center">لاعب ${ar(p+1)}</span><div class="dots">${[0,1,2,3,4].map(i=>`<s class="${i<pts[p]?'d':''}"></s>`).join('')}</div><h2>${cur.id?'🔊 '+cur.t:cur.t}</h2><div class="g">${cur.o.map(o=>`<button onclick="hit(${p},this)">${o}</button>`).join('')}</div></div>`;
+v.innerHTML=half(0)+`<div class="mid"><small>${label()}</small><button onclick="scopeScreen()">← النطاق</button>${cur.id?'<button onclick="play()">🔊 أعد الآية</button>':''}<span id="m" class="pill" style="display:none"></span></div>`+half(1);if(cur.id)play()}
+function hit(p,b){if(locked[p])return;const ok=b.textContent==q;b.className=ok?'ok':'no';locked[p]=true;vib(ok?30:[40,40]);if(ok){locked=[true,true];au.pause();pts[p]++;T=setTimeout(duel,1100)}else if(locked[0]&&locked[1]){show('.g button');T=setTimeout(duel,1600)}}
+onhashchange=()=>location.reload();
+if(location.hash==="#listen"){GAME='listen';scopeScreen()}else if(location.hash==="#duel"){GAME='duel';scopeScreen()}else menu()
+</script><script src="icons.js" defer></script>
