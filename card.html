@@ -13,4 +13,4 @@ if(k==2){for(let i=0;i<30;i++)circ(i*367%1080,i*613%1920,14,['#ff6f61','#2bb39a'
 txt('ما شاء الله',860,66,hi);txt($('n').value||'اسم الطالب',1030,100,ink);txt(f?'أتمّت حفظ':'أتمّ حفظ',1150,50,ink);txt($('s').value||'سورة الفيل',1300,110,hi);txt(f?'بارك الله فيها':'بارك الله فيه',1460,48,ink);txt(new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+' · تِبيان',1570,38,ink)}
 document.oninput=draw;document.fonts.load('40px C').finally(draw);draw();
 function dl(){const a=document.createElement('a');a.href=c.toDataURL();a.download='tibyan-card.png';a.click()}
-$('dl').onclick=dl;$('sh').onclick=()=>c.toBlob(b=>{const d={files:[new File([b],'tibyan-card.png',{type:'image/png'})]};navigator.canShare&&navigator.canShare(d)?navigator.share(d).catch(()=>{}):dl()})</script>
+$('dl').onclick=dl;$('sh').onclick=()=>c.toBlob(b=>{const d={files:[new File([b],'tibyan-card.png',{type:'image/png'})]};navigator.canShare&&navigator.canShare(d)?navigator.share(d).catch(()=>{}):dl()})</script><script src="icons.js" defer></script>

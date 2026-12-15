@@ -1,33 +1,79 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6"><title>ألعاب جديدة</title>
-<style>@font-face{font-family:T;src:url(fonts/Tajawal-Regular.woff)}@font-face{font-family:C;src:url(fonts/Cairo-ExtraBold.woff)}
-body{margin:0 auto;max-width:430px;padding:12px;font-family:T,sans-serif;background:#fffaf0;color:#24324a;text-align:center}
-h1,h2{font-family:C,sans-serif;font-size:22px;margin:10px 0}button,a{touch-action:manipulation;font:inherit;font-size:18px;border:2px solid #126a5c;border-radius:22px;padding:12px;background:#fff;color:#12604f;text-decoration:none}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p{background:#126a5c;color:#fff}.w{width:100%;margin:6px 0}.ok{background:#1b9e5a;color:#fff}.no{background:#d9534f;color:#fff}
-.half{height:calc(50vh - 40px);display:flex;flex-direction:column;justify-content:center;gap:8px}.top{transform:rotate(180deg)}
-@media (prefers-color-scheme:dark){body{background:#141a22;color:#efe9dc}button,a{background:#1b232d;color:#9fe0cf}.p{background:#126a5c;color:#fff}.ok{background:#1b9e5a;color:#fff}.no{background:#d9534f;color:#fff}}</style>
-<body><div id="v"></div><script>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#972b52"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6"><title>ألعاب تِبيان</title>
+<style>
+@font-face{font-family:T;src:url(fonts/Tajawal-Medium.woff)}@font-face{font-family:T;font-weight:700;src:url(fonts/Tajawal-Bold.woff)}@font-face{font-family:C;src:url(fonts/Cairo-ExtraBold.woff)}
+:root{--bg:#f6f3ec;--card:#fff;--ink:#24324a;--mute:#6b7688;--pri:#126a5c;--pri2:#1b9e75;--acc:#972b52;--line:#e6dfd0;--ok:#1b9e5a;--no:#d9534f;--sh:0 6px 18px rgba(36,50,74,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#10161d;--card:#1a232d;--ink:#efe9dc;--mute:#93a0b2;--line:#27323f;--sh:0 6px 18px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;font-family:T,sans-serif;background:var(--bg);color:var(--ink);text-align:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#v{max-width:480px;margin:0 auto;padding:14px 16px 24px;min-height:100dvh;display:flex;flex-direction:column;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1,h2{font-family:C,sans-serif;margin:0}h1{font-size:26px}h2{font-size:21px;line-height:1.5}
+button,a.b{font:inherit;font-weight:700;font-size:18px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 10px;cursor:pointer;text-decoration:none;touch-action:manipulation;transition:transform .12s,background .2s,border-color .2s;box-shadow:var(--sh)}
+button:active,a.b:active{transform:scale(.96)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.back{width:44px;height:44px;padding:0;border-radius:50%;font-size:22px;display:grid;place-items:center}
+.pill{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px;color:var(--mute)}
+.hero{margin:6px 0 22px}.hero p{margin:6px 0 0;color:var(--mute)}
+.gc{display:flex;align-items:center;gap:14px;width:100%;text-align:right;margin-bottom:14px;padding:16px}
+.gc i{font-style:normal;font-size:34px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;flex:none;color:#fff}
+.gc b{display:block;font-family:C,sans-serif;font-size:20px}.gc span{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:2px}
+.prog{display:flex;gap:6px;margin:0 0 20px}.prog s{flex:1;height:8px;border-radius:9px;background:var(--line);text-decoration:none}.prog .d{background:var(--pri2)}.prog .x{background:var(--no)}.prog .c{background:var(--acc)}
+.play{width:150px;height:150px;border-radius:50%;margin:6px auto 22px;font-size:56px;padding:0;color:#fff;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 0 0 10px rgba(27,158,117,.14),var(--sh);animation:pu 2s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 18px rgba(27,158,117,.06),var(--sh)}}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.g button{min-height:64px}
+.ok{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.no{background:var(--no)!important;border-color:var(--no)!important;color:#fff!important;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.m{min-height:28px;margin-top:16px;font-weight:700;color:var(--mute)}
+.p{color:#fff;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2))}
+.w{width:100%;margin-top:12px}
+.res{margin:auto 0}.ring{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-family:C,sans-serif;font-size:44px;background:var(--card);border:8px solid var(--pri2);box-shadow:var(--sh)}
+.res p{color:var(--mute);margin:10px 0 20px;font-size:17px}
+/* duel */
+body.duel #v{max-width:none;padding:0}
+.half{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 18px}
+.half.top{transform:rotate(180deg)}.half.a{background:rgba(27,158,117,.10)}.half.b{background:rgba(151,43,82,.10)}
+.dots{display:flex;gap:6px;justify-content:center}.dots s{width:14px;height:14px;border-radius:50%;background:var(--line);text-decoration:none}.dots .d{background:#f5b301}
+.mid{display:flex;justify-content:center;padding:6px;background:var(--bg)}.mid button{padding:6px 22px;font-size:14px;border-radius:99px;box-shadow:none}
+.half .g{margin-top:4px}
+</style>
+<body data-ic="mono"><div id="v"></div><script>
 const S=[[97,'القدر',5],[99,'الزلزلة',8],[101,'القارعة',11],[102,'التكاثر',8],[103,'العصر',3],[104,'الهمزة',9],[105,'الفيل',5],[106,'قريش',4],[107,'الماعون',7],[108,'الكوثر',3],[109,'الكافرون',6],[110,'النصر',3],[111,'المسد',5],[112,'الإخلاص',4],[113,'الفلق',5],[114,'الناس',6]];
-const v=document.getElementById('v'),R=n=>Math.random()*n|0,mix=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pad=n=>String(n).padStart(3,'0');
-const au=new Audio();let TCH=false;try{TCH=sessionStorage.getItem('tbTeacher')==='1'}catch(e){}
-let n,score,q,locked,pts,T;
-function menu(){au.pause();clearTimeout(T);v.innerHTML=`<a href="${TCH?'index.html':'student.html'}" onclick="if(history.length>1){history.back();return false}">رجوع</a><h1>ألعاب جديدة</h1><button class="w" onclick="n=score=0;listen()">🎧 اسمع واعرف</button><button class="w" onclick="pts=[0,0];duel()">🤝 تحدي اتنين</button>`}
+const v=document.getElementById('v'),R=n=>Math.random()*n|0,mix=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pad=n=>String(n).padStart(3,'0'),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const au=new Audio(),vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};let TCH=false;try{TCH=sessionStorage.getItem('tbTeacher')==='1'}catch(e){}
+let n,score,q,locked,pts,T,hist=[];
+const home=()=>TCH?'index.html':'student.html';
+const back=(f)=>`<button class="back" aria-label="رجوع" onclick="${f}">→</button>`;
+function menu(){au.pause();clearTimeout(T);document.body.classList.remove('duel');
+v.innerHTML=`<div class="bar"><a class="b back" aria-label="رجوع" href="${home()}" onclick="if(history.length>1){history.back();return false}">→</a></div>
+<div class="hero"><div style="font-size:46px">🎮</div><h1>ألعاب تِبيان</h1><p>العب وتعلّم وأنت مبسوط</p></div>
+<button class="gc" onclick="n=score=0;hist=[];listen()"><i style="background:linear-gradient(135deg,#126a5c,#1b9e75)">🎧</i><div><b>اسمع واعرف</b><span>اسمع آية وخمّن السورة · ٥ أسئلة</span></div></button>
+<button class="gc" onclick="pts=[0,0];duel()"><i style="background:linear-gradient(135deg,#972b52,#d4558a)">🤝</i><div><b>تحدي اتنين</b><span>موبايل واحد ولاعبين وجهًا لوجه</span></div></button>`}
 function options(a){return mix([a,...mix(S.map(s=>s[1]).filter(x=>x!==a)).slice(0,3)])}
 const NET='تعذّر تشغيل الصوت. تأكد من الإنترنت ثم اضغط «اسمع»';let used=[],last='';
 function play(){if(au.error)au.load();au.currentTime=0;au.play().then(()=>{if(!locked)msg('')}).catch(e=>msg(e.name==='NotAllowedError'?'اضغط «اسمع»':NET))}
 function msg(t){const m=document.getElementById('m');if(m)m.textContent=t}
-function listen(){if(n==5){if(score>=4&&!TCH){try{localStorage.setItem('tbPendingWin',String((+localStorage.getItem('tbPendingWin')||0)+1))}catch(e){}}v.innerHTML=`<h1>⭐ ${score} من 5</h1><p>${TCH?'':score>=4?'🎉 اتحسب لك فوز! ارجع لصفحتك':'محتاج ٤ إجابات صح عشان يتحسب فوز'}</p><button class="p w" onclick="n=score=0;listen()">العب تاني</button><button class="w" onclick="menu()">رجوع</button>`;return}
-if(!n)used=[];let s,id;do{s=S[R(S.length)];id=pad(s[0])+pad(1+R(s[2]))}while(used.includes(id));used.push(id);q=s[1];locked=false;au.src=`https://everyayah.com/data/Husary_128kbps/${id}.mp3`;
-v.innerHTML=`<button onclick="menu()">رجوع</button><h1>🎧 اسمع واعرف · ${n+1} من 5</h1><button class="p w" style="font-size:40px;padding:30px" onclick="play()">🔊 اسمع</button><h2>من أي سورة؟</h2><div class="g">${options(q).map(o=>`<button onclick="pick(this)">${o}</button>`).join('')}</div><p id="m"></p>`;play()}
 au.onerror=()=>msg(NET);
-function pick(b){if(locked)return;locked=true;const ok=b.textContent==q;b.className=ok?'ok':'no';if(ok)score++;else show('.g button');msg(ok?'أحسنت!':'الصحيح: سورة '+q);n++;T=setTimeout(()=>{au.pause();listen()},1600)}
+const prog=()=>`<div class="prog">${[0,1,2,3,4].map(i=>`<s class="${hist[i]===1?'d':hist[i]===0?'x':i==n?'c':''}"></s>`).join('')}</div>`;
+function listen(){document.body.classList.remove('duel');
+if(n==5){if(score>=4&&!TCH){try{localStorage.setItem('tbPendingWin',String((+localStorage.getItem('tbPendingWin')||0)+1))}catch(e){}}
+const win=score>=4;v.innerHTML=`<div class="res"><div class="ring">${ar(score)}/٥</div><h1>${win?'🎉 ما شاء الله!':'👏 محاولة حلوة'}</h1><p>${TCH?'':win?'اتحسب لك فوز! ارجع لصفحتك':'محتاج ٤ إجابات صح عشان يتحسب فوز'}</p><button class="p w" onclick="n=score=0;hist=[];listen()">العب تاني</button><button class="w" onclick="menu()">القائمة</button></div>`;return}
+if(!n)used=[];let s,id;do{s=S[R(S.length)];id=pad(s[0])+pad(1+R(s[2]))}while(used.includes(id));used.push(id);q=s[1];locked=false;au.src=`https://everyayah.com/data/Husary_128kbps/${id}.mp3`;
+v.innerHTML=`<div class="bar">${back('menu()')}<span class="pill">السؤال ${ar(n+1)} من ٥</span><span style="width:44px"></span></div>${prog()}
+<button class="play" aria-label="اسمع" onclick="play()">🔊</button><h2>من أي سورة هذه الآية؟</h2>
+<div class="g">${options(q).map(o=>`<button onclick="pick(this)">${o}</button>`).join('')}</div><p class="m" id="m"></p>`;play()}
+function pick(b){if(locked)return;locked=true;const ok=b.textContent==q;b.className=ok?'ok':'no';if(ok)score++;else show('.g button');hist[n]=ok?1:0;vib(ok?30:[40,40,40]);
+msg(ok?'أحسنت! 🌟':'الصحيح: سورة '+q);n++;T=setTimeout(()=>{au.pause();listen()},1600)}
 function show(sel){document.querySelectorAll(sel).forEach(x=>{if(x.textContent==q)x.className='ok'})}
-function duel(){const w=pts.findIndex(p=>p==5);if(w>=0){v.innerHTML=`<h1>🏆 الفائز: اللاعب ${w+1}</h1><button class="p w" onclick="pts=[0,0];duel()">مباراة جديدة</button><button class="w" onclick="menu()">رجوع</button>`;return}
+function duel(){document.body.classList.add('duel');const w=pts.findIndex(p=>p==5);
+if(w>=0){v.innerHTML=`<div class="res" style="padding:24px"><div class="ring">🏆</div><h1>الفائز: اللاعب ${ar(w+1)}</h1><p>مبروك! ٥ نقاط كاملة</p><button class="p w" onclick="pts=[0,0];duel()">مباراة جديدة</button><button class="w" onclick="menu()">القائمة</button></div>`;return}
 let text,opts;do{const i=R(S.length),count=R(2);
 if(count){q=String(S[i][2]);text=`كم عدد آيات سورة ${S[i][1]}؟`;opts=mix([q,...mix(['3','4','5','6','7','8','9','11'].filter(x=>x!==q)).slice(0,3)])}
 else{const k=105+R(9),a=S.find(s=>s[0]==k),b=S.find(s=>s[0]==k+1);q=b[1];text=`ما السورة التي بعد ${a[1]}؟`;opts=options(q).filter(o=>o!==a[1]);while(opts.length<4){const o=S[R(S.length)][1];if(o!==a[1]&&!opts.includes(o))opts.push(o)}}}while(text===last);last=text;
 locked=[false,false];
-const half=p=>`<div class="half${p?'':' top'}"><b>لاعب ${p+1} · ${pts[p]} ⭐</b><h2>${text}</h2><div class="g">${opts.map(o=>`<button onclick="hit(${p},this)">${o}</button>`).join('')}</div></div>`;
-v.innerHTML=half(0)+'<button onclick="menu()" style="padding:2px 14px;font-size:14px">رجوع</button>'+half(1)}
-function hit(p,b){if(locked[p])return;const ok=b.textContent==q;b.className=ok?'ok':'no';locked[p]=true;if(ok){locked=[true,true];pts[p]++;T=setTimeout(duel,1100)}else if(locked[0]&&locked[1]){show('.g button');T=setTimeout(duel,1600)}}
+const half=p=>`<div class="half ${p?'b':'a top'}"><span class="pill" style="align-self:center">لاعب ${ar(p+1)}</span><div class="dots">${[0,1,2,3,4].map(i=>`<s class="${i<pts[p]?'d':''}"></s>`).join('')}</div><h2>${text}</h2><div class="g">${opts.map(o=>`<button onclick="hit(${p},this)">${o}</button>`).join('')}</div></div>`;
+v.innerHTML=half(0)+'<div class="mid"><button onclick="menu()">← القائمة</button></div>'+half(1)}
+function hit(p,b){if(locked[p])return;const ok=b.textContent==q;b.className=ok?'ok':'no';locked[p]=true;vib(ok?30:[40,40]);if(ok){locked=[true,true];pts[p]++;T=setTimeout(duel,1100)}else if(locked[0]&&locked[1]){show('.g button');T=setTimeout(duel,1600)}}
 if(location.hash==="#listen"){n=score=0;listen()}else if(location.hash==="#duel"){pts=[0,0];duel()}else menu()
 </script>
+<script src="icons.js" defer></script>
