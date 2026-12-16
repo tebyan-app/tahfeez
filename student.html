@@ -4078,12 +4078,17 @@ document.addEventListener('click', e => {
 </script>
 <style>.mg-sec{grid-column:1/-1}.mg-sec>summary{cursor:pointer;list-style:none;padding:16px;border-radius:18px;background:var(--surface);border:2px solid var(--border);color:var(--text);font-weight:800;font-size:18px}.mg-sec>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.mg-top{grid-column:1/-1}.mg-top .gm-tile{width:100%;border:3px solid #f2c14e!important}a.gm-tile{text-decoration:none}</style>
 <script>
-/* فوز «اسمع واعرف» يتحسب في فوزك اليوم */
+/* فوز «اسمع واعرف» و«تحدي اتنين» يتحسب في فوزك اليوم */
 (function(){
-  function claim(){try{let n=+localStorage.getItem('tbPendingWin')||0; if(!n)return; localStorage.removeItem('tbPendingWin');
-    while(n-- && !gmLimitHit()){const c=gmDayCount();gmDayInc();if(c<GM_POINTS_MAX){const w=readWins();w.push({g:'اسمع واعرف',d:new Date().toISOString().slice(0,10)});writeWins(w);}}
-    renderPoints();}catch(e){console.error(e)}}
+  function claim(){try{
+    let list=[];try{list=JSON.parse(localStorage.getItem('tbPendingWins')||'[]');if(!Array.isArray(list))list=[]}catch(e){list=[]}
+    let old=+localStorage.getItem('tbPendingWin')||0; while(old-->0)list.push('اسمع واعرف'); /* توافق مع النسخ القديمة */
+    if(!list.length)return; localStorage.removeItem('tbPendingWins'); localStorage.removeItem('tbPendingWin');
+    let ok=0; list.slice(0,20).forEach(g=>{ if(gmLimitHit())return; const c=gmDayCount(); gmDayInc(); if(c<GM_POINTS_MAX){const w=readWins();w.push({g:String(g||'لعبة').slice(0,40),d:gmToday()});writeWins(w);ok++;} });
+    renderPoints(); if(ok)showToast('اتحسب لك '+toArNum(ok)+' فوز من ألعاب الاتنين');
+  }catch(e){console.error(e)}}
   addEventListener('pageshow',()=>setTimeout(claim,300));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(claim,300)});
 })();
 /* ألعابي: لعبة النهارده + آخر لعبة + ٣ أقسام */
 (function(){

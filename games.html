@@ -46,7 +46,17 @@ const v=document.getElementById('v'),R=n=>Math.random()*n|0,mix=a=>{a=a.slice();
 const au=new Audio(),vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}},ST=(k,x)=>{try{return x===undefined?localStorage.getItem(k):localStorage.setItem(k,x)}catch(e){return null}};
 let TCH=false;try{TCH=sessionStorage.getItem('tbTeacher')==='1'}catch(e){}
 const HOME=TCH?'index.html':'student.html',HUB=/^#(listen|duel)$/.test(location.hash);
-let GAME,SEG=[],SC,n,score,q,locked,pts,T,hist=[],used=[],last='',cur=null;
+let GAME,SEG=[],SC,n,score,q,locked,pts,T,hist=[],used=[],last='',cur=null,paid=false,ME=ST('tibyan_gm_me')==='0'?0:1;
+/* v218: ربط الفوز بالنقاط — الطالب: tbPendingWins (تقرأها student.html) · المعلم: tbPendingAward (تقرأها index.html) */
+const TS=(()=>{try{const a=JSON.parse(sessionStorage.getItem('tbTeacherStus')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}})(),TPTS=(()=>{try{return+sessionStorage.getItem('tbTeacherPts')||3}catch(e){return 3}})(),TSEL=(()=>{try{return sessionStorage.getItem('tbTeacherStu')||''}catch(e){return''}})();
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayISO=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+function pend(k,x){try{let a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a.push(x);localStorage.setItem(k,JSON.stringify(a.slice(-20)))}catch(e){}}
+function awardUI(why,lbl){if(!TCH)return'';if(!TS.length)return'<p>أضف طلابًا في تِبيان عشان تقدر تمنح نقاط</p>';
+return`<div class="hd">${lbl}</div><select id="aw" aria-label="${lbl}">${TS.map(x=>`<option value="${esc(x)}"${x===TSEL?' selected':''}>${esc(x)}</option>`).join('')}</select><button class="p w" id="awb" onclick="doAward('${why}')">🏅 منح +${ar(TPTS)} نقاط</button>`}
+function doAward(why){const s=document.getElementById('aw'),b=document.getElementById('awb');if(!s||!s.value||!b||b.disabled)return;pend('tbPendingAward',{name:s.value,why,date:dayISO()});s.disabled=b.disabled=true;b.textContent='✓ اتسجّلت — هتتضاف لما ترجع للألعاب'}
+function setME(i){ME=i;ST('tibyan_gm_me',String(i));scopeScreen()}
+function newDuel(){pts=[0,0];used=[];paid=false;duel()}
 try{SC=JSON.parse(ST('tibyan_gm_scope')||'null')}catch(e){}
 if(!SC||!['def','juz','surah','rub'].includes(SC.t))SC={t:'def',juz:30,surah:78,rub:1,from:'',to:''};
 const saveSC=()=>ST('tibyan_gm_scope',JSON.stringify(SC));
@@ -88,20 +98,20 @@ function setT(t){SC.t=t;scopeScreen()}
 function scopeScreen(){au.pause();clearTimeout(T);document.body.classList.remove('duel');
 v.innerHTML=`<div class="bar">${back('leave()')}<span class="pill">${GAME=='listen'?'اسمع واعرف':'تحدي اتنين'}</span><span style="width:44px"></span></div>
 <h2>اختر نطاق الأسئلة</h2><div class="chips">${[['def','قصار السور'],['juz','جزء'],['surah','سورة'],['rub','ربع']].map(([k,l])=>`<button class="chip${SC.t==k?' on':''}" onclick="setT('${k}')">${l}</button>`).join('')}</div>
-<div id="sd">${detail()}</div><p class="m" id="sm"></p><button class="p w" id="go" onclick="begin()">ابدأ</button>`;sum()}
+<div id="sd">${detail()}</div>${GAME=='duel'&&!TCH?`<div class="hd">إنت أنهي لاعب؟ (عشان الفوز يتحسب لك)</div><div class="two">${[0,1].map(i=>`<button class="chip${ME==i?' on':''}" style="flex:1" onclick="setME(${i})">لاعب ${ar(i+1)} ${i?'(تحت)':'(فوق)'}</button>`).join('')}</div>`:''}<p class="m" id="sm"></p><button class="p w" id="go" onclick="begin()">ابدأ</button>`;sum()}
 function bad(m){const e=document.getElementById('sm');if(e)e.textContent=m;const b=document.getElementById('go');if(b)b.disabled=false;return false}
 async function begin(){const c=SC;if(c.t=='surah'){const t=cn(c.surah),f=+c.from||0,e=+c.to||0;if(f>t||e>t)return bad('سورة '+nm(c.surah)+' فيها '+ar(t)+' آية فقط');if(f&&e&&f>e)return bad('«من آية» لازم تكون قبل «إلى آية»')}
 saveSC();const b=document.getElementById('go');b.disabled=true;document.getElementById('sm').textContent='جارٍ التحميل…';
 try{SEG=await getSegs()}catch(e){return bad('تعذّر تحميل النطاق، محتاج إنترنت أول مرة')}
 if(SEG.length==1&&tot(SEG)<3)return bad('اختر نطاقًا فيه ٣ آيات على الأقل');
-n=score=0;hist=[];used=[];pts=[0,0];last='';GAME=='listen'?listen():duel()}
+n=score=0;hist=[];used=[];pts=[0,0];last='';paid=false;GAME=='listen'?listen():duel()}
 const play=()=>{if(!cur||!cur.id)return;au.src='https://everyayah.com/data/Husary_128kbps/'+cur.id+'.mp3';au.currentTime=0;au.play().then(()=>msg('')).catch(e=>msg(e.name==='NotAllowedError'?'اضغط «اسمع»':'تعذّر تشغيل الصوت. تأكد من الإنترنت ثم اضغط «اسمع»'))};
 function msg(t){const m=document.getElementById('m');if(m)m.textContent=t}
 au.onerror=()=>msg('تعذّر تشغيل الصوت. تأكد من الإنترنت ثم اضغط «اسمع»');
 const prog=()=>`<div class="prog">${[0,1,2,3,4].map(i=>`<s class="${hist[i]===1?'d':hist[i]===0?'x':i==n?'c':''}"></s>`).join('')}</div>`;
 function listen(){document.body.classList.remove('duel');
-if(n==5){if(score>=4&&!TCH){try{localStorage.setItem('tbPendingWin',String((+localStorage.getItem('tbPendingWin')||0)+1))}catch(e){}}
-const win=score>=4;v.innerHTML=`<div class="res"><div class="ring">${ar(score)}/٥</div><h1>${win?'🎉 ما شاء الله!':'👏 محاولة حلوة'}</h1><p>${TCH?'':win?'اتحسب لك فوز! ارجع لصفحتك':'محتاج ٤ إجابات صح عشان يتحسب فوز'}</p><button class="p w" onclick="n=score=0;hist=[];used=[];listen()">العب تاني</button><button class="w" onclick="scopeScreen()">غيّر النطاق</button><button class="w" onclick="leave()">رجوع للألعاب</button></div>`;return}
+if(n==5){if(score>=4&&!TCH)pend('tbPendingWins','اسمع واعرف');
+const win=score>=4;v.innerHTML=`<div class="res"><div class="ring">${ar(score)}/٥</div><h1>${win?'🎉 ما شاء الله!':'👏 محاولة حلوة'}</h1><p>${TCH?(win?'ممتاز! اختار الطالب وامنحه نقاطه':''):win?'اتحسب لك فوز! ارجع لصفحتك':'محتاج ٤ إجابات صح عشان يتحسب فوز'}</p>${TCH&&win?awardUI('اسمع واعرف','الطالب:'):''}<button class="p w" onclick="n=score=0;hist=[];used=[];listen()">العب تاني</button><button class="w" onclick="scopeScreen()">غيّر النطاق</button><button class="w" onclick="leave()">رجوع للألعاب</button></div>`;return}
 cur=ayahQ();q=cur.c;locked=false;
 v.innerHTML=`<div class="bar">${back('scopeScreen()')}<span class="pill">السؤال ${ar(n+1)} من ٥</span><span style="width:44px"></span></div>${prog()}<p class="sc">${label()}</p>
 <button class="play" aria-label="اسمع" onclick="play()">🔊</button><h2>${cur.t}</h2>
@@ -110,7 +120,8 @@ function pick(b){if(locked)return;locked=true;const ok=b.textContent==q;b.classN
 msg(ok?'أحسنت! 🌟':'الصحيح: '+q);n++;T=setTimeout(()=>{au.pause();listen()},1600)}
 function show(sel){document.querySelectorAll(sel).forEach(x=>{if(x.textContent==q)x.className='ok'})}
 function duel(){document.body.classList.add('duel');const w=pts.findIndex(p=>p==5);
-if(w>=0){au.pause();v.innerHTML=`<div class="res" style="padding:24px"><div class="ring">🏆</div><h1>الفائز: اللاعب ${ar(w+1)}</h1><p>مبروك! ٥ نقاط كاملة</p><button class="p w" onclick="pts=[0,0];used=[];duel()">مباراة جديدة</button><button class="w" onclick="scopeScreen()">غيّر النطاق</button><button class="w" onclick="leave()">رجوع للألعاب</button></div>`;return}
+if(w>=0){au.pause();const mine=!TCH&&w===ME;if(mine&&!paid){paid=true;pend('tbPendingWins','تحدي اتنين')}
+v.innerHTML=`<div class="res" style="padding:24px"><div class="ring">🏆</div><h1>الفائز: اللاعب ${ar(w+1)}</h1><p>مبروك! ٥ نقاط كاملة${mine?'<br>🎉 اتحسب لك فوز! ارجع لصفحتك':''}</p>${TCH?awardUI('تحدي اتنين','الفائز:'):''}<button class="p w" onclick="newDuel()">مباراة جديدة</button><button class="w" onclick="scopeScreen()">غيّر النطاق</button><button class="w" onclick="leave()">رجوع للألعاب</button></div>`;return}
 cur=duelQ();q=cur.c;locked=[false,false];
 const half=p=>`<div class="half ${p?'b':'a top'}"><span class="pill" style="align-self:center">لاعب ${ar(p+1)}</span><div class="dots">${[0,1,2,3,4].map(i=>`<s class="${i<pts[p]?'d':''}"></s>`).join('')}</div><h2>${cur.id?'🔊 '+cur.t:cur.t}</h2><div class="g">${cur.o.map(o=>`<button onclick="hit(${p},this)">${o}</button>`).join('')}</div></div>`;
 v.innerHTML=half(0)+`<div class="mid"><small>${label()}</small><button onclick="scopeScreen()">← النطاق</button>${cur.id?'<button onclick="play()">🔊 أعد الآية</button>':''}<span id="m" class="pill" style="display:none"></span></div>`+half(1);if(cur.id)play()}
