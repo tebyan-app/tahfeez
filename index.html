@@ -188,7 +188,7 @@ body[data-th="mihrab"] .bottom-nav{border-top:2px solid var(--gold);background:v
 body[data-th="modernpop"] .app-header{border:0;border-radius:0 0 30px 30px;box-shadow:0 12px 30px rgba(79,70,229,.28)}
 body[data-th="modernpop"] .panel{border:0;box-shadow:0 14px 34px rgba(79,70,229,.11)}
 body[data-th="modernpop"] .panel button:not(.secondary):not(.seg-tab){background-image:linear-gradient(135deg,var(--primary-2),var(--accent));border:0;color:#fff;box-shadow:0 8px 18px rgba(99,102,241,.32)}
-body[data-th="modernpop"] .bottom-nav{margin:0 10px calc(8px + env(safe-area-inset-bottom,0px));padding-bottom:6px;border:0;border-radius:28px;background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(79,70,229,.28)}
+body[data-th="modernpop"] .bottom-nav{margin-inline:auto;margin-block:0 6px;padding-bottom:6px;border:0;border-radius:28px;background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(79,70,229,.28)}
 body[data-th="kidsfun"] .app-header{border-radius:0 0 34px 34px;border-bottom:6px solid #ffe066;box-shadow:0 6px 0 rgba(255,107,107,.35)}
 body[data-th="kidsfun"] .panel{--pc:#ffc078;font-size:1.04em;border:3px solid var(--pc);box-shadow:0 6px 0 var(--pc)}
 body[data-th="kidsfun"] .panel:nth-of-type(3n+2){--pc:#74c0fc}
@@ -13865,7 +13865,7 @@ function tbSnd(kind) {
     const b=pxRead(PX.bonus,[]); let n=0,last='';
     a.slice(0,20).forEach(r=>{if(!r||!names.has(r.name))return;b.push({id:pxUid(),name:r.name,p:PX_GAME_PTS,why:String(r.why||'لعبة').slice(0,40),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:getTodayISO()});n++;last=r.name});
     localStorage.removeItem('tbPendingAward'); if(!n)return;
-    pxWrite(PX.bonus,b); showToast('تمت إضافة '+toArNum(n*PX_GAME_PTS)+' نقاط لـ '+last); try{renderPoints()}catch(e){}
+    pxWrite(PX.bonus,b); showToast('تمت إضافة '+toArNum(n*PX_GAME_PTS)+' نقاط لـ '+last); try{window.tbJoyBell&&window.tbJoyBell()}catch(e){} try{renderPoints()}catch(e){}
   }catch(e){console.error(e)}}
   addEventListener('pageshow',()=>setTimeout(apply,500));
 })();
@@ -13901,9 +13901,9 @@ body[data-th="joy"].night-mode{background-image:url("data:image/svg+xml,%3Csvg x
 body[data-th="joy"] .app-header,body[data-th="joy"].night-mode .app-header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M16 10L17.68 14.32L22 16L17.68 17.68L16 22L14.32 17.68L10 16L14.32 14.32z' fill='%23FFE9B8' opacity='0.65'/%3E%3Cpath d='M70 10L71.12 12.879999999999999L74 14L71.12 15.120000000000001L70 18L68.88 15.120000000000001L66 14L68.88 12.879999999999999z' fill='%23fff' opacity='0.55'/%3E%3Cpath d='M100 39L101.4 42.6L105 44L101.4 45.4L100 49L98.6 45.4L95 44L98.6 42.6z' fill='%23FFE9B8' opacity='0.55'/%3E%3Cg transform='translate(40 44) scale(0.45)'%3E%3Cpath d='M12 21s-7-4.6-9.2-9.1C1.3 8.6 3.2 5 6.6 5c2 0 3.6 1.1 4.6 2.6C12.2 6.1 13.8 5 15.8 5 19.2 5 21.1 8.6 19.6 11.9 17.4 16.4 12 21 12 21z' fill='%23FFD1DA' opacity='0.6' transform='translate(-12 -12)'/%3E%3C/g%3E%3Ccircle cx='88' cy='28' r='2' fill='%23fff' opacity='.55'/%3E%3C/svg%3E"),linear-gradient(135deg,var(--hdr1),var(--hdr2));border-bottom:0;box-shadow:0 6px 18px rgba(168,68,95,.30)}
 body[data-th="joy"] .app-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 4Q15 14 30 4Q45 14 60 4Q75 14 90 4Q105 14 120 4' fill='none' stroke='%23CDA349' stroke-width='1.2'/%3E%3Ccircle cx='6.0' cy='7.2' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='10.5' cy='8.5' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='19.5' cy='8.5' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='24.0' cy='7.2' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Cellipse cx='9' cy='15' rx='4.2' ry='1.8' transform='rotate(-25 9 15)' fill='%237FB08A'/%3E%3Cellipse cx='21' cy='15' rx='4.2' ry='1.8' transform='rotate(25 21 15)' fill='%237FB08A'/%3E%3Cpath d='M15 9V12' stroke='%238a6a4a' stroke-width='1'/%3E%3Ccircle cx='15' cy='16' r='5.4' fill='%23E88DA0' stroke='%23D4687F' stroke-width='.7'/%3E%3Cpath d='M12.6 16a2.4 2.4 0 1 1 2.4 2.4' fill='none' stroke='%23D4687F' stroke-width='.9' stroke-linecap='round'/%3E%3Ccircle cx='36.0' cy='7.2' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='40.5' cy='8.5' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='49.5' cy='8.5' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='54.0' cy='7.2' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Cellipse cx='39' cy='15' rx='4.2' ry='1.8' transform='rotate(-25 39 15)' fill='%237FB08A'/%3E%3Cellipse cx='51' cy='15' rx='4.2' ry='1.8' transform='rotate(25 51 15)' fill='%237FB08A'/%3E%3Cpath d='M45 9V12' stroke='%238a6a4a' stroke-width='1'/%3E%3Ccircle cx='45' cy='16' r='5.4' fill='%23F4B8C4' stroke='%23D4687F' stroke-width='.7'/%3E%3Cpath d='M42.6 16a2.4 2.4 0 1 1 2.4 2.4' fill='none' stroke='%23D4687F' stroke-width='.9' stroke-linecap='round'/%3E%3Ccircle cx='66.0' cy='7.2' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='70.5' cy='8.5' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='79.5' cy='8.5' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='84.0' cy='7.2' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Cellipse cx='69' cy='15' rx='4.2' ry='1.8' transform='rotate(-25 69 15)' fill='%237FB08A'/%3E%3Cellipse cx='81' cy='15' rx='4.2' ry='1.8' transform='rotate(25 81 15)' fill='%237FB08A'/%3E%3Cpath d='M75 9V12' stroke='%238a6a4a' stroke-width='1'/%3E%3Ccircle cx='75' cy='16' r='5.4' fill='%23FFF1E8' stroke='%23E6C9C0' stroke-width='.7'/%3E%3Cpath d='M72.6 16a2.4 2.4 0 1 1 2.4 2.4' fill='none' stroke='%23E6C9C0' stroke-width='.9' stroke-linecap='round'/%3E%3Ccircle cx='96.0' cy='7.2' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='100.5' cy='8.5' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='109.5' cy='8.5' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Ccircle cx='114.0' cy='7.2' r='1.7' fill='%23fff' stroke='%23D9C39A' stroke-width='.6'/%3E%3Cellipse cx='99' cy='15' rx='4.2' ry='1.8' transform='rotate(-25 99 15)' fill='%237FB08A'/%3E%3Cellipse cx='111' cy='15' rx='4.2' ry='1.8' transform='rotate(25 111 15)' fill='%237FB08A'/%3E%3Cpath d='M105 9V12' stroke='%238a6a4a' stroke-width='1'/%3E%3Ccircle cx='105' cy='16' r='5.4' fill='%23E88DA0' stroke='%23D4687F' stroke-width='.7'/%3E%3Cpath d='M102.6 16a2.4 2.4 0 1 1 2.4 2.4' fill='none' stroke='%23D4687F' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left top/120px 28px;animation:tbLights 3s ease-in-out infinite}
 @keyframes tbLights{0%,100%{opacity:.85}50%{opacity:1}}
-body[data-th="joy"] .brand-mark{background:none;border:0;width:46px;height:46px}
+body[data-th="joy"] .brand-mark{background:none;border:0;width:50px;height:50px}
 body[data-th="joy"] .brand-mark svg{display:none}
-body[data-th="joy"] .brand-mark::before{content:"";display:block;width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='46' height='46'%3E%3Cellipse cx='39.2' cy='28.9' rx='4' ry='1.8' transform='rotate(107 39.2 28.9)' fill='%237FB08A'/%3E%3Cellipse cx='33.5' cy='36.9' rx='4' ry='1.8' transform='rotate(143 33.5 36.9)' fill='%237FB08A'/%3E%3Cellipse cx='24.1' cy='40.0' rx='4' ry='1.8' transform='rotate(179 24.1 40.0)' fill='%237FB08A'/%3E%3Cellipse cx='14.6' cy='37.0' rx='4' ry='1.8' transform='rotate(215 14.6 37.0)' fill='%237FB08A'/%3E%3Cellipse cx='8.8' cy='29.0' rx='4' ry='1.8' transform='rotate(251 8.8 29.0)' fill='%237FB08A'/%3E%3Cellipse cx='8.8' cy='19.1' rx='4' ry='1.8' transform='rotate(287 8.8 19.1)' fill='%237FB08A'/%3E%3Cellipse cx='14.5' cy='11.1' rx='4' ry='1.8' transform='rotate(323 14.5 11.1)' fill='%237FB08A'/%3E%3Cellipse cx='23.9' cy='8.0' rx='4' ry='1.8' transform='rotate(359 23.9 8.0)' fill='%237FB08A'/%3E%3Cellipse cx='33.4' cy='11.0' rx='4' ry='1.8' transform='rotate(395 33.4 11.0)' fill='%237FB08A'/%3E%3Cellipse cx='39.2' cy='19.0' rx='4' ry='1.8' transform='rotate(431 39.2 19.0)' fill='%237FB08A'/%3E%3Ccircle cx='40.0' cy='24.0' r='4.6' fill='%23F4B8C4' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='40.0' cy='24.0' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='36.9' cy='33.4' r='4.6' fill='%23FFFFFF' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='36.9' cy='33.4' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='28.9' cy='39.2' r='4.6' fill='%23F5C65B' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='28.9' cy='39.2' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='19.1' cy='39.2' r='4.6' fill='%23E88DA0' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='19.1' cy='39.2' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='11.1' cy='33.4' r='4.6' fill='%23FFFFFF' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='11.1' cy='33.4' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='8.0' cy='24.0' r='4.6' fill='%23F4B8C4' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='8.0' cy='24.0' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='11.1' cy='14.6' r='4.6' fill='%23FFFFFF' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='11.1' cy='14.6' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='19.1' cy='8.8' r='4.6' fill='%23F5C65B' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='19.1' cy='8.8' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='28.9' cy='8.8' r='4.6' fill='%23E88DA0' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='28.9' cy='8.8' r='1.5' fill='%23D4687F'/%3E%3Ccircle cx='36.9' cy='14.6' r='4.6' fill='%23FFFFFF' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='36.9' cy='14.6' r='1.5' fill='%23D4687F'/%3E%3Cg transform='translate(12 12)'%3E%3Cpath d='M12 21s-7-4.6-9.2-9.1C1.3 8.6 3.2 5 6.6 5c2 0 3.6 1.1 4.6 2.6C12.2 6.1 13.8 5 15.8 5 19.2 5 21.1 8.6 19.6 11.9 17.4 16.4 12 21 12 21z' fill='%23fff' opacity='.92'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;cursor:pointer}
+body[data-th="joy"] .brand-mark::before{content:"";display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(80,15,40,.35));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' width='50' height='50'%3E%3Ccircle cx='26' cy='26' r='23' fill='%23FFF8F4' stroke='%23CDA349' stroke-width='2.6'/%3E%3Ccircle cx='26' cy='26' r='19.3' fill='none' stroke='%23E6CE96' stroke-width='.8'/%3E%3Cellipse cx='37.6' cy='30.8' rx='3.6' ry='1.6' transform='rotate(112 37.6 30.8)' fill='%237FB08A'/%3E%3Cellipse cx='30.8' cy='37.6' rx='3.6' ry='1.6' transform='rotate(157 30.8 37.6)' fill='%237FB08A'/%3E%3Cellipse cx='21.2' cy='37.6' rx='3.6' ry='1.6' transform='rotate(202 21.2 37.6)' fill='%237FB08A'/%3E%3Cellipse cx='14.4' cy='30.8' rx='3.6' ry='1.6' transform='rotate(247 14.4 30.8)' fill='%237FB08A'/%3E%3Cellipse cx='14.4' cy='21.2' rx='3.6' ry='1.6' transform='rotate(292 14.4 21.2)' fill='%237FB08A'/%3E%3Cellipse cx='21.2' cy='14.4' rx='3.6' ry='1.6' transform='rotate(337 21.2 14.4)' fill='%237FB08A'/%3E%3Cellipse cx='30.8' cy='14.4' rx='3.6' ry='1.6' transform='rotate(382 30.8 14.4)' fill='%237FB08A'/%3E%3Cellipse cx='37.6' cy='21.2' rx='3.6' ry='1.6' transform='rotate(427 37.6 21.2)' fill='%237FB08A'/%3E%3Ccircle cx='38.6' cy='26.0' r='3.7' fill='%23F4B8C4' stroke='%23D98BA0' stroke-width='.6'/%3E%3Ccircle cx='38.6' cy='26.0' r='1.1' fill='%23C0566F'/%3E%3Ccircle cx='34.9' cy='34.9' r='3.7' fill='%23E88DA0' stroke='%23D98BA0' stroke-width='.6'/%3E%3Ccircle cx='34.9' cy='34.9' r='1.1' fill='%23C0566F'/%3E%3Ccircle cx='26.0' cy='38.6' r='3.7' fill='%23F5C65B' stroke='%23D98BA0' stroke-width='.6'/%3E%3Ccircle cx='26.0' cy='38.6' r='1.1' fill='%23C0566F'/%3E%3Ccircle cx='17.1' cy='34.9' r='3.7' fill='%23FFD1DA' stroke='%23D98BA0' stroke-width='.6'/%3E%3Ccircle cx='17.1' cy='34.9' r='1.1' fill='%23C0566F'/%3E%3Ccircle cx='13.4' cy='26.0' r='3.7' fill='%23F4B8C4' stroke='%23D98BA0' stroke-width='.6'/%3E%3Ccircle cx='13.4' cy='26.0' r='1.1' fill='%23C0566F'/%3E%3Ccircle cx='17.1' cy='17.1' r='3.7' fill='%23E88DA0' stroke='%23D98BA0' stroke-width='.6'/%3E%3Ccircle cx='17.1' cy='17.1' r='1.1' fill='%23C0566F'/%3E%3Ccircle cx='26.0' cy='13.4' r='3.7' fill='%23F5C65B' stroke='%23D98BA0' stroke-width='.6'/%3E%3Ccircle cx='26.0' cy='13.4' r='1.1' fill='%23C0566F'/%3E%3Ccircle cx='34.9' cy='17.1' r='3.7' fill='%23FFD1DA' stroke='%23D98BA0' stroke-width='.6'/%3E%3Ccircle cx='34.9' cy='17.1' r='1.1' fill='%23C0566F'/%3E%3Cg transform='translate(15.4 15.6) scale(.9)'%3E%3Cpath d='M12 21s-7-4.6-9.2-9.1C1.3 8.6 3.2 5 6.6 5c2 0 3.6 1.1 4.6 2.6C12.2 6.1 13.8 5 15.8 5 19.2 5 21.1 8.6 19.6 11.9 17.4 16.4 12 21 12 21z' fill='%23E8607F'/%3E%3C/g%3E%3Cpath d='M20.5 21.2c1.2-1.6 3-1.7 4-.8' stroke='%23fff' stroke-width='.9' fill='none' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") center/contain no-repeat;cursor:pointer}
 body[data-th="joy"] .brand-text,body[data-th="joy"] .brand-text *{text-shadow:0 1px 4px rgba(80,15,40,.5)}
 body[data-th="joy"] .panel{position:relative;border-radius:var(--radius);box-shadow:inset 0 5px 0 #CDA349,0 8px 20px rgba(168,68,95,.12)}
 body[data-th="joy"].night-mode .panel{box-shadow:inset 0 5px 0 #F5C65B,0 8px 20px rgba(0,0,0,.35)}
@@ -13914,7 +13914,7 @@ body[data-th="joy"] .panel-top{border-bottom:2px dotted var(--border-strong)}
 body[data-th="joy"] .stat-pill{background:var(--gold-soft);border:0;color:var(--th-text)}
 body[data-th="joy"] .panel button:not(.secondary):not(.seg-tab):not(.icon-btn):not(.bn-item):not(.th-chip):not(.pal-dot){border-radius:999px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.16);transition:transform .1s,box-shadow .1s}
 body[data-th="joy"] .panel button:not(.secondary):not(.seg-tab):not(.icon-btn):not(.bn-item):not(.th-chip):not(.pal-dot):active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.16)}
-body[data-th="joy"] .bottom-nav{margin:0 10px calc(8px + env(safe-area-inset-bottom,0px));padding-bottom:6px;border:2px solid #DDBE7A;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 10px 24px rgba(168,68,95,.2)}
+body[data-th="joy"] .bottom-nav{margin-inline:auto;margin-block:0 6px;padding-bottom:6px;border:2px solid #DDBE7A;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 10px 24px rgba(168,68,95,.2)}
 body[data-th="joy"] .bn-item.active svg{background:var(--gold-soft);border-radius:14px;box-shadow:0 0 0 3px var(--gold-soft)}
 body[data-th="joy"] .bn-quick{background:linear-gradient(135deg,#C0566F,#E28F98)!important;animation:tbJoy 3.4s ease-in-out infinite}
 @keyframes tbJoy{0%,100%{box-shadow:0 0 0 3px var(--surface),0 0 0 5px #CDA349,0 0 6px 2px rgba(245,198,91,.22)}50%{box-shadow:0 0 0 3px var(--surface),0 0 0 5px #E3C176,0 0 16px 5px rgba(245,198,91,.5)}}
@@ -13942,7 +13942,7 @@ body[data-th="fireworks"] .panel-top{border-bottom:2px dotted var(--border-stron
 body[data-th="fireworks"] .stat-pill{background:var(--accent-soft);border:0;color:var(--accent)}
 body[data-th="fireworks"] .panel button:not(.secondary):not(.seg-tab):not(.icon-btn):not(.bn-item):not(.th-chip):not(.pal-dot){border-radius:999px;font-weight:800;box-shadow:0 0 14px rgba(217,58,116,.45);transition:transform .1s,box-shadow .1s}
 body[data-th="fireworks"] .panel button:not(.secondary):not(.seg-tab):not(.icon-btn):not(.bn-item):not(.th-chip):not(.pal-dot):active{transform:scale(.96)}
-body[data-th="fireworks"] .bottom-nav{margin:0 10px calc(8px + env(safe-area-inset-bottom,0px));padding-bottom:6px;border:2px solid var(--border-strong);border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 0 24px rgba(122,31,102,.5)}
+body[data-th="fireworks"] .bottom-nav{margin-inline:auto;margin-block:0 6px;padding-bottom:6px;border:2px solid var(--border-strong);border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 0 24px rgba(122,31,102,.5)}
 body[data-th="fireworks"] .bn-item.active svg{background:var(--accent-soft);border-radius:14px;box-shadow:0 0 0 3px var(--accent-soft)}
 body[data-th="fireworks"] .bn-quick{background:#D93A74!important;animation:tbPop 2.6s ease-in-out infinite}
 @keyframes tbPop{0%,100%{box-shadow:0 0 0 3px var(--surface),0 0 0 5px #FFC857,0 0 8px 2px rgba(255,200,87,.3);scale:1}50%{box-shadow:0 0 0 3px var(--surface),0 0 0 5px #FFC857,0 0 20px 7px rgba(217,58,116,.65);scale:1.06}}
@@ -13953,6 +13953,60 @@ body[data-th="fireworks"] .gm-tile:nth-child(4n+4){--tc:#B58CFF}
 body[data-th="fireworks"] .mg-sec>summary{border:2px solid #FFC857;border-radius:20px;box-shadow:0 0 14px rgba(255,200,87,.3)}
 body[data-th="fireworks"] .mg-top .gm-tile{border-width:3px!important}
 @media (prefers-reduced-motion:reduce){body[data-th="fireworks"] .bn-quick,body[data-th="fireworks"] .panel::before{animation:none}}
+</style>
+<style id="tb-v227-joy-extras">/* v227 لمسات «مناسبة سعيدة» */
+.joy-petals{display:none}
+body[data-th="joy"] .joy-petals{display:block;position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.joy-petals i{position:absolute;top:-34px;inset-inline-start:var(--x);width:var(--w);height:calc(var(--w)*1.25);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 1C20 8 21 21 12 29 3 21 4 8 12 1z' fill='%23F4B8C4' stroke='%23E7A3B2' stroke-width='.8'/%3E%3Cpath d='M12 5c3 5 3 14 0 21' fill='none' stroke='%23fff' stroke-width='.8' opacity='.6'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;animation:tbFall var(--d) linear var(--dl) infinite}
+@keyframes tbFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}8%{opacity:.6}50%{transform:translate3d(calc(var(--sw)*.6),52vh,0) rotate(calc(var(--rt)*.5))}92%{opacity:.6}100%{opacity:0;transform:translate3d(var(--sw),calc(100vh + 40px),0) rotate(var(--rt))}}
+body[data-th="joy"] .tibyan-empty-state::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 57C30 47 30 41 30 35' stroke='%237FB08A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='20' cy='47' rx='8' ry='3.4' transform='rotate(-30 20 47)' fill='%237FB08A'/%3E%3Cellipse cx='40' cy='45' rx='8' ry='3.4' transform='rotate(30 40 45)' fill='%237FB08A'/%3E%3Ccircle cx='30' cy='24' r='15' fill='%23F4B8C4' stroke='%23E88DA0' stroke-width='1.2'/%3E%3Cpath d='M30 24a5 5 0 1 1 5 5 10 10 0 1 1-10-10' stroke='%23D4687F' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M51 5L52.12 7.88L55 9L52.12 10.120000000000001L51 13L49.88 10.120000000000001L47 9L49.88 7.88z' fill='%23CDA349' opacity='1'/%3E%3Cpath d='M9 11L9.84 13.16L12 14L9.84 14.84L9 17L8.16 14.84L6 14L8.16 13.16z' fill='%23E3C176' opacity='1'/%3E%3C/svg%3E")!important}
+body[data-th="joy"] .hm-empty::before{content:"";display:block;width:54px;height:54px;margin:0 auto 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 57C30 47 30 41 30 35' stroke='%237FB08A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='20' cy='47' rx='8' ry='3.4' transform='rotate(-30 20 47)' fill='%237FB08A'/%3E%3Cellipse cx='40' cy='45' rx='8' ry='3.4' transform='rotate(30 40 45)' fill='%237FB08A'/%3E%3Ccircle cx='30' cy='24' r='15' fill='%23F4B8C4' stroke='%23E88DA0' stroke-width='1.2'/%3E%3Cpath d='M30 24a5 5 0 1 1 5 5 10 10 0 1 1-10-10' stroke='%23D4687F' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M51 5L52.12 7.88L55 9L52.12 10.120000000000001L51 13L49.88 10.120000000000001L47 9L49.88 7.88z' fill='%23CDA349' opacity='1'/%3E%3Cpath d='M9 11L9.84 13.16L12 14L9.84 14.84L9 17L8.16 14.84L6 14L8.16 13.16z' fill='%23E3C176' opacity='1'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){body[data-th="joy"] .joy-petals{display:none}}
+</style>
+<style id="tb-v229-widgets">/* v229 ودجات الرئيسية (زجاجية) */
+.tbw{margin:12px 0;display:flex;flex-direction:column;gap:10px}
+.tbw-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.tbw-head b{font-size:15px;color:var(--text)}
+.tbw-head button,.tbw-show{padding:5px 12px;border-radius:999px;border:1px solid var(--btn2-border);background:var(--btn2-bg);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.tbw-show{align-self:flex-start;margin:8px 0}
+.tbw-glass{position:relative;border-radius:26px;color:#fff;overflow:hidden;border:1px solid rgba(255,255,255,.32);box-shadow:0 12px 26px -12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.38)}
+.tbw-glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(110% 70% at 85% -10%,rgba(255,255,255,.34),transparent 58%)}
+.tbw-clock{display:flex;align-items:center;justify-content:space-between;min-height:132px;padding:16px 20px;background:linear-gradient(to left,var(--surface) 0,var(--surface) 36%,transparent 64%),linear-gradient(135deg,var(--hdr1),var(--hdr2))}
+.tbw-timebox{position:relative;z-index:1}
+.tbw-time{font-size:54px;font-weight:600;line-height:1;letter-spacing:1px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbw-time i{font-style:normal;margin:0 2px;opacity:.6;animation:tbwBlink 1.4s ease-in-out infinite}
+@keyframes tbwBlink{0%,100%{opacity:.7}50%{opacity:.12}}
+.tbw-ap{font-size:15px;font-weight:700;margin-inline-start:6px;color:var(--muted);letter-spacing:0}
+.tbw-date{margin-top:8px;font-size:15px;font-weight:700;color:var(--muted);line-height:1.5}
+.tbw-orb{position:absolute;inset-inline-end:12px;top:-26px;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.9),rgba(255,255,255,.28) 46%,rgba(255,255,255,.07) 72%);box-shadow:inset 0 -12px 26px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.18)}
+.tbw-orb svg{position:absolute;inset:0;margin:auto;width:46px;height:46px;top:26px;fill:rgba(255,255,255,.95);filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.tbw-hj{position:relative;z-index:1;align-self:flex-end;text-align:end;font-weight:800;line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.tbw-hj b{display:block;font-size:22px}
+.tbw-hj span{font-size:13px;opacity:.95}
+.tbw-pr{padding:14px 12px 12px;cursor:pointer;background:linear-gradient(135deg,color-mix(in srgb,var(--hdr1) 62%,#07202a),color-mix(in srgb,var(--hdr2) 50%,#0a2f33))}
+.tbw-pr-top{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px 10px;position:relative;z-index:1}
+.tbw-pr-top b{font-size:17px}.tbw-pr-top span{font-size:15px;font-weight:700;opacity:.95}
+.tbw-pr-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;position:relative;z-index:1}
+.tbw-pc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:14px;background:rgba(255,255,255,.14);font-size:11px;font-weight:700}
+.tbw-pc em{font-style:normal;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tbw-pc.nx{background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 2px #fff}
+.tbw-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;margin-inline:-2px;scrollbar-width:none}
+.tbw-rail::-webkit-scrollbar{display:none}
+.tbw-sm{--a:var(--hdr1);--b:var(--hdr2);flex:0 0 148px;height:156px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;scroll-snap-align:start;cursor:pointer;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 80%,#0a0f1a),color-mix(in srgb,var(--b) 70%,#0a0f1a))}
+.tbw-sm.v2{--a:var(--hdr2);--b:var(--hdr1)}.tbw-sm.v3{--a:var(--primary-2);--b:var(--hdr1)}.tbw-sm.v4{--a:var(--hero2);--b:var(--hdr2)}.tbw-sm.v5{--a:var(--hdr1);--b:var(--primary-2)}
+.tbw-sm>*{position:relative;z-index:1}
+.tbw-sm .l{font-size:12.5px;font-weight:700;line-height:1.3;opacity:.96}
+.tbw-ring{position:relative;width:80px;height:80px;flex:none}
+.tbw-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tbw-ring .t{fill:none;stroke:rgba(255,255,255,.28);stroke-width:9}
+.tbw-ring .p{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .6s ease}
+.tbw-ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.1}
+.tbw-ring .c b{font-size:19px}.tbw-ring .c small{font-size:10px;font-weight:600;opacity:.92}
+.tbw-nm .n{font-family:'Amiri','Scheherazade New',serif;font-size:31px;font-weight:700;line-height:1.25;margin-top:6px}
+.tbw-nm .m{font-size:11.5px;line-height:1.5;opacity:.95;padding:0 2px}
+.tbw-nm .k{font-size:11px;opacity:.85;font-weight:700}
+.tbw-plus{position:absolute!important;top:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.2);color:#fff;font-size:18px;font-weight:800;line-height:1;cursor:pointer;padding:0;z-index:2}
+@media (prefers-reduced-motion:reduce){.tbw-time i{animation:none}.tbw-ring .p{transition:none}}
 </style>
 <style id="tb-v219-balloons">/* v219 ثيم «بالونات» */
 body[data-th="balloons"]{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='230' viewBox='0 0 180 230'%3E%3Cg opacity='.4'%3E%3Cg transform='translate(32 34) rotate(-8) scale(0.8)'%3E%3Cpath d='M0 40 C-3 48 3 52 0 62 C-3 70 3 74 0 82' fill='none' stroke='%238aa4b8' stroke-width='1.4'/%3E%3Cellipse cx='0' cy='0' rx='16' ry='20' fill='%23FF7B7B'/%3E%3Cpath d='M0 20 l-4 6 h8z' fill='%23FF7B7B'/%3E%3Cellipse cx='-6' cy='-8' rx='3.4' ry='6' fill='%23fff' opacity='.5' transform='rotate(20 -6 -8)'/%3E%3C/g%3E%3Cg transform='translate(128 100) rotate(10) scale(0.7)'%3E%3Cpath d='M0 40 C-3 48 3 52 0 62 C-3 70 3 74 0 82' fill='none' stroke='%238aa4b8' stroke-width='1.4'/%3E%3Cellipse cx='0' cy='0' rx='16' ry='20' fill='%23FFD166'/%3E%3Cpath d='M0 20 l-4 6 h8z' fill='%23FFD166'/%3E%3Cellipse cx='-6' cy='-8' rx='3.4' ry='6' fill='%23fff' opacity='.5' transform='rotate(20 -6 -8)'/%3E%3C/g%3E%3Cg transform='translate(62 150) rotate(-6) scale(0.6)'%3E%3Cpath d='M0 40 C-3 48 3 52 0 62 C-3 70 3 74 0 82' fill='none' stroke='%238aa4b8' stroke-width='1.4'/%3E%3Cellipse cx='0' cy='0' rx='16' ry='20' fill='%236BCB9A'/%3E%3Cpath d='M0 20 l-4 6 h8z' fill='%236BCB9A'/%3E%3Cellipse cx='-6' cy='-8' rx='3.4' ry='6' fill='%23fff' opacity='.5' transform='rotate(20 -6 -8)'/%3E%3C/g%3E%3Cg transform='translate(150 20) rotate(6) scale(0.55)'%3E%3Cpath d='M0 40 C-3 48 3 52 0 62 C-3 70 3 74 0 82' fill='none' stroke='%238aa4b8' stroke-width='1.4'/%3E%3Cellipse cx='0' cy='0' rx='16' ry='20' fill='%233B9AE1'/%3E%3Cpath d='M0 20 l-4 6 h8z' fill='%233B9AE1'/%3E%3Cellipse cx='-6' cy='-8' rx='3.4' ry='6' fill='%23fff' opacity='.5' transform='rotate(20 -6 -8)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
@@ -13977,7 +14031,7 @@ body[data-th="balloons"] .panel-top{border-bottom:2px dotted var(--border-strong
 body[data-th="balloons"] .stat-pill{background:var(--accent-soft);border:0;color:var(--th-text)}
 body[data-th="balloons"] .panel button:not(.secondary):not(.seg-tab):not(.icon-btn):not(.bn-item):not(.th-chip):not(.pal-dot){border-radius:999px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .1s,box-shadow .1s}
 body[data-th="balloons"] .panel button:not(.secondary):not(.seg-tab):not(.icon-btn):not(.bn-item):not(.th-chip):not(.pal-dot):active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
-body[data-th="balloons"] .bottom-nav{margin:0 10px calc(8px + env(safe-area-inset-bottom,0px));padding-bottom:6px;border:2px solid var(--border-strong);border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 10px 24px rgba(209,73,91,.22)}
+body[data-th="balloons"] .bottom-nav{margin-inline:auto;margin-block:0 6px;padding-bottom:6px;border:2px solid var(--border-strong);border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 10px 24px rgba(209,73,91,.22)}
 body[data-th="balloons"] .bn-item.active svg{background:var(--accent-soft);border-radius:14px;box-shadow:0 0 0 3px var(--accent-soft)}
 body[data-th="balloons"] .bn-quick{background:#2E9CCA!important;box-shadow:0 0 0 3px var(--surface),0 0 0 5px #F2B134,0 8px 16px rgba(46,156,202,.45);animation:tbFloat 3.6s ease-in-out infinite}
 @keyframes tbFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -4px;rotate:3deg}}
@@ -14077,6 +14131,138 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
   document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.brand-mark'),th=document.body.getAttribute('data-th');if(!m||!FXT[th])return;const r=m.getBoundingClientRect();fx(r.left+r.width/2,th==='balloons'?r.bottom:r.bottom+30,th==='fireworks'?30:th==='joy'?30:10);try{const a=MSGS[th];showToast(a[Math.random()*a.length|0])}catch(_){}},true);
   if(typeof setPalette==='function'){const _sp=setPalette;window.setPalette=setPalette=function(p,n){const r=_sp.apply(this,arguments);if(n&&/^th:(balloons|joy|fireworks)$/.test(p||''))setTimeout(()=>fx(innerWidth/2,p==='th:balloons'?innerHeight-90:p==='th:joy'?innerHeight*.55:innerHeight/3,p==='th:balloons'?14:p==='th:joy'?30:32),250);return r}}
   if(typeof gmAward==='function'){const _ga=gmAward;window.gmAward=gmAward=function(){const b=document.getElementById('gmAward'),r=b&&b.getBoundingClientRect();const o=_ga.apply(this,arguments);if(r){const th=document.body.getAttribute('data-th');fx(r.left+r.width/2,th==='balloons'?r.top:r.top-20,th==='balloons'?12:26)}return o}}
+})();
+</script>
+<script>
+/* v227: بتلات هادية + جرس النقاط (ثيم «مناسبة سعيدة») */
+(function(){
+  const bd=document.body;
+  /* --- بتلات هادية --- */
+  let pet=null;
+  function petals(){
+    const on=bd.getAttribute('data-th')==='joy';
+    if(on&&!pet){pet=document.createElement('div');pet.className='joy-petals';pet.setAttribute('aria-hidden','true');
+      for(let i=0;i<9;i++){const e=document.createElement('i');e.style.cssText='--x:'+(4+i*11+Math.random()*6).toFixed(0)+'%;--w:'+(13+Math.random()*7).toFixed(0)+'px;--d:'+(15+Math.random()*10).toFixed(1)+'s;--dl:-'+(Math.random()*20).toFixed(1)+'s;--sw:'+((Math.random()-.5)*160).toFixed(0)+'px;--rt:'+((Math.random()<.5?-1:1)*(180+Math.random()*220)).toFixed(0)+'deg';pet.appendChild(e)}
+      bd.appendChild(pet)}
+    else if(!on&&pet){pet.remove();pet=null}
+  }
+  new MutationObserver(petals).observe(bd,{attributes:true,attributeFilter:['data-th']}); petals();
+
+  /* --- جرس ناعم عند منح النقاط --- */
+  window.tbJoyBell=function(){try{
+    if(bd.getAttribute('data-th')!=='joy')return;
+    if(typeof sndEff==='function'&&sndEff()==='off')return;
+    const c=gmAC(); if(!c)return;
+    [[1175,0,1.5,.16],[1568,.13,1.7,.14]].forEach(a=>{sndTone(c,a[0],a[1],a[2],'sine',a[3]);sndTone(c,a[0]*2.76,a[1],a[2]*.55,'sine',a[3]*.28);sndTone(c,a[0]*5.4,a[1],a[2]*.25,'sine',a[3]*.1)});
+  }catch(e){}};
+  if(typeof gmAward==='function'){const g0=gmAward;window.gmAward=gmAward=function(){const o=g0.apply(this,arguments);window.tbJoyBell();return o}}
+
+  try{localStorage.removeItem('tbJoyCard')}catch(e){}
+})();
+</script>
+<script>
+/* v229: ودجات الرئيسية بطابع زجاجي: ساعة وتاريخ، مواقيت الصلاة، وبطاقات صغيرة */
+(function(){
+  const home=document.getElementById('homeScreen'); if(!home)return;
+  const NM=[["الله","الإله المعبود بحقّ، الجامع لصفات الكمال"],["الرحمن","واسع الرحمة بجميع خلقه"],["الرحيم","يرحم عباده المؤمنين رحمة خاصة"],["الملك","صاحب الملك والتصرّف في كل شيء"],["القدّوس","المنزّه عن كل نقص وعيب"],["السلام","السالم من كل عيب ومصدر السلامة لخلقه"],["المؤمن","يؤمّن عباده من الظلم ويصدّق رسله"],["المهيمن","الرقيب الشاهد على كل شيء"],["العزيز","الغالب الذي لا يُقهر"],["الجبّار","القاهر لخلقه والجابر للقلوب المنكسرة"],["المتكبّر","المتعالي عن صفات النقص"],["الخالق","المقدّر لكل شيء قبل إيجاده"],["البارئ","الموجِد للخلق بلا مثال سابق"],["المصوّر","الذي صوّر خلقه على ما أراد"],["الغفّار","كثير المغفرة للذنوب"],["القهّار","الغالب لكل شيء"],["الوهّاب","كثير العطاء بلا مقابل"],["الرزّاق","الذي يرزق جميع خلقه"],["الفتّاح","يفتح أبواب الرحمة والرزق ويحكم بين عباده"],["العليم","الذي أحاط علمه بكل شيء"],["القابض","يقبض ما يشاء بحكمته"],["الباسط","يبسط الرزق لمن يشاء"],["الخافض","يخفض من يشاء بحكمته"],["الرافع","يرفع من يشاء من عباده"],["المعزّ","يعزّ من يشاء"],["المذلّ","يُذلّ من يشاء بعدله وحكمته"],["السميع","يسمع كل صوت وكل دعاء"],["البصير","يرى كل شيء ظاهره وخافيه"],["الحكَم","صاحب الحكم الفصل بين عباده"],["العدل","لا يظلم أحدًا وحكمه عدل"],["اللطيف","الرفيق بعباده العليم بدقائق الأمور"],["الخبير","العالم ببواطن الأمور"],["الحليم","لا يعجّل بالعقوبة على من عصاه"],["العظيم","ذو العظمة والجلال"],["الغفور","كثير المغفرة يستر الذنوب"],["الشكور","يشكر القليل من العمل ويضاعف الجزاء"],["العلي","المتعالي فوق خلقه بذاته وقدره"],["الكبير","ذو الكبرياء والعظمة"],["الحفيظ","يحفظ عباده وأعمالهم"],["المقيت","يعطي كل مخلوق ما يقتات به"],["الحسيب","الكافي ومحاسِب عباده"],["الجليل","ذو الجلال والعظمة"],["الكريم","كثير الخير والعطاء"],["الرقيب","المراقب لكل شيء"],["المجيب","يجيب دعاء من دعاه"],["الواسع","واسع الفضل والعلم"],["الحكيم","يضع الأمور في مواضعها"],["الودود","يحب أولياءه ويحبونه"],["المجيد","ذو المجد والكرم العظيم"],["الباعث","يبعث الخلق يوم القيامة"],["الشهيد","لا يغيب عنه شيء"],["الحق","الثابت الذي لا شك في وجوده"],["الوكيل","الكافي لمن توكّل عليه"],["القوي","كامل القوة"],["المتين","شديد القوة الذي لا يلحقه ضعف"],["الوليّ","ناصر المؤمنين ومتولّي أمورهم"],["الحميد","المستحق للحمد في كل حال"],["المحصي","أحصى كل شيء عددًا"],["المبدئ","بدأ خلق الأشياء"],["المعيد","يعيد الخلق بعد فنائهم"],["المحيي","يُحيي الخلق"],["المميت","يميت من يشاء"],["الحيّ","الحياة الكاملة التي لا تفنى"],["القيّوم","القائم بنفسه المقيم لغيره"],["الواجد","الغني الذي لا يفتقر إلى شيء"],["الماجد","عظيم الشرف والكرم"],["الواحد","المتفرّد بالألوهية لا شريك له"],["الصمد","الذي يقصده الخلق في حوائجهم"],["القادر","لا يعجزه شيء"],["المقتدر","كامل القدرة"],["المقدّم","يقدّم من يشاء بحكمته"],["المؤخّر","يؤخّر من يشاء بحكمته"],["الأول","الذي ليس قبله شيء"],["الآخر","الذي ليس بعده شيء"],["الظاهر","الذي ليس فوقه شيء"],["الباطن","الذي ليس دونه شيء"],["الوالي","المتصرّف في شؤون خلقه"],["المتعالي","المنزّه عن صفات الخلق"],["البرّ","كثير الإحسان بعباده"],["التوّاب","يقبل توبة التائبين"],["المنتقم","يعاقب من عصاه وطغى بعدله"],["العفوّ","يمحو الذنوب ويتجاوز عنها"],["الرؤوف","شديد الرحمة بعباده"],["مالك الملك","المتصرّف في الملك كيف يشاء"],["ذو الجلال والإكرام","صاحب العظمة وكثير الإكرام"],["المقسط","العادل في حكمه"],["الجامع","يجمع الخلق يوم القيامة"],["الغني","لا يحتاج إلى أحد"],["المغني","يُغني من يشاء من عباده"],["المانع","يمنع ما يشاء بحكمته"],["الضارّ","بيده الضرّ والنفع وكلاهما لحكمة"],["النافع","بيده النفع والخير"],["النور","منوّر السماوات والأرض وهادي القلوب"],["الهادي","يهدي من يشاء إلى الحق"],["البديع","مبدع الخلق على غير مثال"],["الباقي","الدائم الذي لا يفنى"],["الوارث","يبقى بعد فناء الخلق"],["الرشيد","المرشد عباده إلى ما فيه صلاحهم"],["الصبور","لا يعاجل العصاة بالعقوبة"]];
+  const OFF='tbWidgetsOff', A=n=>{try{return toArNum(n)}catch(e){return String(n)}};
+  const goTab=t=>{const b=document.querySelector('.seg-tab[data-tab="'+t+'"]');if(b)b.click()};
+  let root=document.getElementById('tbWidgets');
+  if(!root){root=document.createElement('section');root.id='tbWidgets';root.className='tbw';root.setAttribute('aria-label','ودجات اليوم');
+    const hj=document.getElementById('hjCard'); if(hj&&hj.parentNode===home)hj.insertAdjacentElement('afterend',root); else home.prepend(root)}
+  const isOff=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
+  const ring=id=>'<div class="tbw-ring" id="'+id+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42"/></svg><div class="c"><b></b><small></small></div></div>';
+  let nmOff=0;
+  function build(){
+    if(isOff()){root.innerHTML='<button type="button" class="tbw-show" id="tbwShow">إظهار ودجات اليوم</button>';return}
+    root.innerHTML=
+     '<div class="tbw-head"><b>ودجات اليوم</b><button type="button" id="tbwHide" aria-label="إخفاء الودجات">إخفاء</button></div>'+
+     '<div class="tbw-glass tbw-clock" aria-label="الساعة والتاريخ"><div class="tbw-timebox"><div class="tbw-time" id="tbwTime"></div><div class="tbw-date" id="tbwDate"></div></div>'+
+       '<div class="tbw-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 14 7.5 7.5 0 0 1-6-14z"/></svg></div>'+
+       '<div class="tbw-hj"><b id="tbwHjD"></b><span id="tbwHjY"></span></div></div>'+
+     '<div class="tbw-glass tbw-pr" id="tbwPr" role="button" tabindex="0" aria-label="فتح مواقيت الصلاة"><div class="tbw-pr-top"><b id="tbwPrN">مواقيت الصلاة</b><span id="tbwPrL"></span></div><div class="tbw-pr-grid" id="tbwPrG"></div></div>'+
+     '<div class="tbw-rail" id="tbwRail">'+
+       '<div class="tbw-glass tbw-sm" id="tbwC1" role="button" tabindex="0" aria-label="الصلاة القادمة">'+ring('tbwR1')+'<div class="l" id="tbwL1"></div></div>'+
+       '<div class="tbw-glass tbw-sm v2" id="tbwC2" role="button" tabindex="0" aria-label="الأذكار">'+ring('tbwR2')+'<div class="l" id="tbwL2"></div></div>'+
+       '<div class="tbw-glass tbw-sm v3 tbw-nm" id="tbwC3" role="button" tabindex="0" aria-label="اسم الله اليوم"><div class="k">اسم الله اليوم</div><div class="n" id="tbwNN"></div><div class="m" id="tbwNM"></div></div>'+
+       '<div class="tbw-glass tbw-sm v4" id="tbwC4">'+ring('tbwR4')+'<div class="l">أكواب الماء</div><button type="button" class="tbw-plus" id="tbwPlus" aria-label="إضافة كوب">+</button></div>'+
+       '<div class="tbw-glass tbw-sm v5" id="tbwC5" role="button" tabindex="0" aria-label="مواعيد اليوم">'+ring('tbwR5')+'<div class="l" id="tbwL5"></div></div>'+
+     '</div>';
+    upd();
+  }
+  const $=id=>document.getElementById(id);
+  function setRing(id,frac,big,small){
+    const r=$(id); if(!r)return;
+    r.querySelector('.p').style.strokeDashoffset=String(264*(1-Math.max(0,Math.min(1,frac||0))));
+    r.querySelector('.c b').textContent=big; r.querySelector('.c small').textContent=small||'';
+  }
+  const fmt=d=>{try{return String(ptFmt(d)).replace(/\s*[صم]$/,'')}catch(e){return ''}};
+  function upd(){
+    if(isOff()||!$('tbwTime'))return;
+    const now=new Date();
+    /* الساعة والتاريخ */
+    try{
+      let h=now.getHours(),m=now.getMinutes(),ap=h>=12?'م':'ص'; h=h%12||12;
+      $('tbwTime').innerHTML=A(String(h).padStart(2,'0'))+'<i>:</i>'+A(String(m).padStart(2,'0'))+'<span class="tbw-ap">'+ap+'</span>';
+      $('tbwDate').innerHTML=now.toLocaleDateString('ar-EG',{weekday:'long'})+'<br>'+now.toLocaleDateString('ar-EG',{day:'numeric',month:'numeric'});
+      const hd=document.getElementById('hjDate'),hy=document.getElementById('hjYear');
+      let d1='',y1='';
+      if(hd&&hd.textContent&&hd.textContent.trim()!=='—'){d1=hd.textContent.trim();y1=hy?hy.textContent.trim():''}
+      else{const f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(now);d1=f.filter(x=>x.type==='day'||x.type==='literal'||x.type==='month').map(x=>x.value).join('').trim();y1=(f.find(x=>x.type==='year')||{}).value||''}
+      $('tbwHjD').textContent=d1;$('tbwHjY').textContent=y1;
+    }catch(e){}
+    /* الصلوات */
+    try{
+      if(!ptDays)ptTick();
+      if(ptDays){
+        const t=ptDays.t,names={fajr:'الفجر',sunrise:'الشروق',dhuhr:ptIsFri()?'الجمعة':'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+        const seq=[['isha',ptDays.y.isha],['fajr',t.fajr],['dhuhr',t.dhuhr],['asr',t.asr],['maghrib',t.maghrib],['isha',t.isha],['fajr',ptDays.n.fajr]];
+        let k=seq.findIndex((x,i)=>i>0&&+x[1]>+now); if(k<0)k=seq.length-1;
+        const nx=seq[k],pv=seq[k-1],left=+nx[1]-+now,frac=(+now-+pv[1])/(+nx[1]-+pv[1]);
+        const hh=Math.floor(left/36e5),mm=Math.floor(left%36e5/6e4);
+        $('tbwPrN').textContent='الصلاة القادمة: '+names[nx[0]];
+        $('tbwPrL').textContent=hh>0?('بعد '+A(hh)+':'+A(String(mm).padStart(2,'0'))+' ساعة'):('بعد '+A(Math.max(1,mm))+' دقيقة');
+        const g=$('tbwPrG'),key=nx[0]+'|'+(+t.fajr);
+        if(g.dataset.k!==key){g.innerHTML=['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(q=>'<div class="tbw-pc'+(q===nx[0]&&q!=='sunrise'?' nx':'')+'"><span>'+names[q]+'</span><em>'+A(fmt(t[q]))+'</em></div>').join('');g.dataset.k=key}
+        setRing('tbwR1',frac,hh>0?A(hh)+':'+A(String(mm).padStart(2,'0')):A(Math.max(1,mm)),hh>0?'ساعة':'دقيقة');
+        $('tbwL1').textContent=names[nx[0]]+' · '+A(fmt(nx[1]));
+      }else{$('tbwPrL').textContent=''}
+    }catch(e){}
+    /* الأذكار */
+    try{
+      const ch=hisnChapter(hisnChapterNow()),p=hisnChapterProgress(ch);
+      setRing('tbwR2',p.total?p.done/p.total:0,A(p.done)+'/'+A(p.total),'ذكر');
+      $('tbwL2').textContent=ch.title;
+    }catch(e){}
+    /* اسم الله */
+    try{
+      const base=Math.floor((+now-now.getTimezoneOffset()*6e4)/864e5),i=((base+nmOff)%99+99)%99;
+      if($('tbwNN').dataset.i!==String(i)){$('tbwNN').textContent=NM[i][0];$('tbwNM').textContent=NM[i][1];$('tbwNN').dataset.i=String(i)}
+    }catch(e){}
+    /* الماء */
+    try{const n=readWaterTodayData().n,goal=waterCfg().goal;setRing('tbwR4',n/goal,A(n)+'/'+A(goal),'كوب')}catch(e){}
+    /* مواعيد اليوم */
+    try{
+      const ss=getSessionsForDay(getArabicDayName(getTodayISO())),dn=ss.filter(x=>getTodayApptStatus(x.name)==='تم').length;
+      setRing('tbwR5',ss.length?dn/ss.length:0,ss.length?A(dn)+'/'+A(ss.length):'—','');
+      $('tbwL5').textContent=ss.length?'مواعيد اليوم':'لا مواعيد اليوم';
+    }catch(e){}
+  }
+  root.addEventListener('click',e=>{
+    const t=e.target;
+    if(t.closest('#tbwHide')){try{localStorage.setItem(OFF,'1')}catch(_){}build();return}
+    if(t.closest('#tbwShow')){try{localStorage.removeItem(OFF)}catch(_){}build();return}
+    if(t.closest('#tbwPlus')){e.stopPropagation();try{recordWaterDrink(null)}catch(_){}try{renderHomeWidgets()}catch(_){}upd();return}
+    if(t.closest('#tbwPr')||t.closest('#tbwC1'))goTab('prayerTimes');
+    else if(t.closest('#tbwC2')){goTab('hisnZone');try{hisnOpen(hisnChapterNow())}catch(_){}}
+    else if(t.closest('#tbwC3')){nmOff=(nmOff+1)%99;upd()}
+    else if(t.closest('#tbwC5'))goTab('dailySchedule');
+  });
+  root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'){e.preventDefault();e.target.click()}});
+  build();
+  setInterval(upd,15000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});
+  document.addEventListener('click',()=>setTimeout(upd,600),true);
 })();
 </script>
 <script src="icons.js" defer></script>
