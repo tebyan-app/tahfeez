@@ -22,7 +22,7 @@ window.__tbFresh=(function(){try{for(var i=0;i<localStorage.length;i++){if((loca
 (function(){document.addEventListener('DOMContentLoaded',function(){setInterval(function(){var ok=false;try{ok=!!(window.__tbOwn&&window.__tbOwn.ok());}catch(e){}
 document.documentElement.toggleAttribute('data-tbok',ok);},2500);});})();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="fonts/Tajawal-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Tajawal-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Cairo-ExtraBold.woff" as="font" type="font/woff" crossorigin>
@@ -2535,18 +2535,6 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 .hm-note{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}.hm-note b{color:var(--accent,#1a9a85);min-width:62px}
 .cal-sess div{display:flex;gap:10px}.cal-sess div span:first-child{min-width:62px;color:var(--accent,#1a9a85);font-weight:700}
 </style>
-<script>
-/* v236: «جديد» عام: سجّل المعرّفات الجديدة في TB_NEW، وتختفي العلامة أول ما يلمسها المستخدم (تتخزّن في tbNewSeen) */
-(function(){
-  var K='tbNewSeen';
-  var NEW=['th:goldendawn','th:balloons','th:joy','th:fireworks'];
-  function rd(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}}
-  window.TB_NEW=NEW;
-  window.tbIsNew=function(id){return NEW.indexOf(id)>=0&&rd().indexOf(id)<0};
-  window.tbNewSeen=function(id){try{var a=rd();if(a.indexOf(id)<0){a.push(id);localStorage.setItem(K,JSON.stringify(a.slice(-80)))}}catch(e){}};
-  window.tbNewTag=function(el,id){if(!el||!window.tbIsNew(id))return;var e=document.createElement('em');e.className='tb-newb';e.textContent='جديد';el.appendChild(e);el.addEventListener('click',function(){tbNewSeen(id);e.remove()},{once:true})};
-})();
-</script>
 </head>
 <body>
 
@@ -3645,7 +3633,7 @@ function updateLiveDateAndTime() {
 
   const dateEl = document.getElementById('liveDateBanner');
   const timeEl = document.getElementById('liveTimeBanner');
-  if (dateEl && !window.__tbHdrSub) dateEl.textContent = dateText;
+  if (dateEl) dateEl.textContent = dateText;
   if (timeEl) timeEl.textContent = timeText;
 
   if (todayISO !== currentDateStr) {
@@ -7865,8 +7853,8 @@ function initPalette(){
         const T=THEMES[k];
         const b=document.createElement('button');
         b.type='button'; b.className='th-chip'; b.dataset.pal='th:'+k; b.setAttribute('role','radio'); b.setAttribute('aria-label',T.name); b.title=T.name;
-        b.innerHTML='<span class="th-pv" style="'+pv(T)+'"><i class="pv-h"></i><i class="pv-c"></i><i class="pv-b"></i>'+(EMB[k]?'<span class="th-sw"><i></i></span>':'')+(window.tbIsNew&&tbIsNew('th:'+k)?'<em class="th-new">جديد</em>':'')+'</span><span class="th-nm">'+T.name+'</span>';
-        b.addEventListener('click',()=>{try{tbNewSeen('th:'+k)}catch(e){}const nb=b.querySelector('.th-new');if(nb)nb.remove();setPalette('th:'+k,true)});
+        b.innerHTML='<span class="th-pv" style="'+pv(T)+'"><i class="pv-h"></i><i class="pv-c"></i><i class="pv-b"></i>'+(EMB[k]?'<span class="th-sw"><i></i></span>':'')+((k==='goldendawn'||k==='balloons'||k==='joy'||k==='fireworks')?'<em class="th-new">جديد</em>':'')+'</span><span class="th-nm">'+T.name+'</span>';
+        b.addEventListener('click',()=>setPalette('th:'+k,true));
         tr.appendChild(b);
       });
       if(tcats) tcats.querySelectorAll('.th-cat').forEach(x=>x.setAttribute('aria-pressed', x.dataset.cat===curCat?'true':'false'));
@@ -12669,7 +12657,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v236', REL = 'شمس شتوية';
+  const VER = 'v195', REL = 'شمس شتوية';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -14362,23 +14350,23 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
     try{
       const ns=nextSession(now),box=$('tbwNS');
       if(!ns){
-        box.classList.remove('live');$('tbwNSa').textContent='—';$('tbwNSk').textContent='مواعيد اليوم';$('tbwNSn').textContent='لا توجد حصص قادمة';$('tbwNSm').textContent='أكّدي موعد طالب من الجدول';$('tbwNSb').textContent='—';$('tbwNSs').textContent='';
+        box.classList.remove('live');$('tbwNSa').textContent='—';$('tbwNSk').textContent='الحصة القادمة';$('tbwNSn').textContent='لا توجد حصص قادمة';$('tbwNSm').textContent='أكّدي موعد طالب من الجدول';$('tbwNSb').textContent='—';$('tbwNSs').textContent='';
       }else{
-        const se=ns.se,left=+ns.start-+now;let tdc=0;try{tdc=getSessionsForDay(getArabicDayName(getTodayISO())).length}catch(_){}const tdp=tdc?'مواعيد اليوم ('+A(tdc)+') · ':'لا مواعيد اليوم · ';
+        const se=ns.se,left=+ns.start-+now;
         box.classList.toggle('live',ns.live);
         $('tbwNSa').textContent=(se.name||'?').trim().charAt(0);
         $('tbwNSn').textContent=se.name;
         let m=formatTime12Ar(se.from)+(se.to?' – '+formatTime12Ar(se.to):'');
         try{const lt=tbStudentTime(se.name,se.from,ns.iso);if(lt)m+=' · عند الطالب: '+lt.ar}catch(_){}
         $('tbwNSm').textContent=m;
-        if(ns.live){$('tbwNSk').textContent=tdp+'الحصة الجارية الآن';$('tbwNSb').textContent='الآن';$('tbwNSs').textContent='تنتهي بعد '+hm(+ns.end-+now).replace(' ساعة','س').replace(' دقيقة','د')}
+        if(ns.live){$('tbwNSk').textContent='الحصة الجارية الآن';$('tbwNSb').textContent='الآن';$('tbwNSs').textContent='تنتهي بعد '+hm(+ns.end-+now).replace(' ساعة','س').replace(' دقيقة','د')}
         else if(ns.k===0){
-          $('tbwNSk').textContent=tdp+'الحصة القادمة';
+          $('tbwNSk').textContent='الحصة القادمة';
           const h=Math.floor(left/36e5),mm=Math.floor(left%36e5/6e4);
           $('tbwNSb').textContent=h>0?A(h)+':'+A(String(mm).padStart(2,'0')):A(Math.max(1,mm));
           $('tbwNSs').textContent=h>0?'ساعة':'دقيقة';
         }else{
-          $('tbwNSk').textContent=tdp+'أول حصة قادمة';
+          $('tbwNSk').textContent='أول حصة قادمة';
           $('tbwNSb').textContent=ns.k===1?'غدًا':getArabicDayName(ns.iso);
           $('tbwNSs').textContent=formatTime12Ar(se.from);
         }
@@ -14656,96 +14644,6 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
   setInterval(paint,60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
   paint();
-})();
-</script>
-<style id="tb-v236">
-/* v236: منع تصغير الصفحة لو فيه عنصر خارج العرض */
-html{overflow-x:clip;max-width:100%}
-.tbw,.tbw>*{max-width:100%;min-width:0}
-/* شيل مواقيت الصلاة من بطاقة التاريخ (بطاقة «الصلاة القادمة» تكفي) */
-#hjRow,.tbw-clock .hj-row{display:none!important}
-/* البطاقات القديمة المكررة: المواعيد والماء والأذكار موجودة فوق */
-.tb-gone{display:none!important}
-.tb-todaycard:not(.tb-show){display:none!important}
-.tb-todaycard .hm-row,.tb-todaycard .hm-more{display:none}
-/* صف الإجراءات السريعة + شريط النسخة الاحتياطية + التذكيرات بنفس الشكل الزجاجي */
-.tbw .tb-quick{margin:0;gap:10px}
-.tbw .tb-quick .hm-quick{border-radius:20px;padding:13px 8px;color:#fff;cursor:pointer;font:inherit;font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.32);background:linear-gradient(135deg,color-mix(in srgb,var(--hdr2) 78%,#0a0f1a),color-mix(in srgb,var(--hdr1) 70%,#0a0f1a))}
-.tbw .tb-quick .hm-quick svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tbw .tb-backup,.tbw .tb-todaycard{margin:0;border-radius:22px;padding:12px 14px;color:#fff;border:1px solid rgba(255,255,255,.28);background:linear-gradient(135deg,color-mix(in srgb,var(--hdr2) 78%,#0a0f1a),color-mix(in srgb,var(--hdr1) 70%,#0a0f1a))}
-.tbw .tb-backup .hm-card-head,.tbw .tb-todaycard .hm-card-head{margin-bottom:4px}
-.tbw .tb-backup .hm-card-title,.tbw .tb-todaycard .hm-card-title,.tbw .tb-backup .hm-card-title svg,.tbw .tb-todaycard .hm-card-title svg{color:#fff;stroke:currentColor}
-.tbw .tb-backup .hm-backup-txt{color:rgba(255,255,255,.92);font-size:13px}
-.tbw .tb-backup.due .hm-backup-txt{color:#ffd58a}
-.tbw .tb-backup .hm-link,.tbw .tb-todaycard .hm-link{color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer}
-.tbw .tb-todaycard .hm-note,.tbw .tb-todaycard .hm-empty,.tbw .tb-todaycard .hm-note span{color:#fff}
-.tbw .tb-todaycard .hm-note b{color:#ffd58a}
-.tbw-nsx .k{font-size:12.5px;font-weight:800}
-.tb-newb{display:inline-block;margin-inline-start:6px;font-style:normal;font-size:9.5px;font-weight:900;line-height:1;padding:3px 6px;border-radius:99px;background:#f0b43c;color:#3a2600;vertical-align:middle}
-.clock-date{white-space:nowrap}
-/* بطاقة الساعة بعد دمج الهجري: شريط السطح أعرض عشان الساعة والتاريخ والهجري كلهم على خلفية واحدة */
-.tbw-clock.merged{background:linear-gradient(to left,var(--surface) 0,var(--surface) 56%,transparent 86%),linear-gradient(135deg,var(--hdr1),var(--hdr2))}
-</style>
-<script>
-/* v236: ترتيب الرئيسية + الهيدر + تحديث الـ Service Worker */
-(function(){
-  /* الهيدر: بدل التاريخ (موجود في بطاقة الساعة) نعرض الصلاة القادمة، وتظهر في كل الصفحات */
-  var el=document.getElementById('liveDateBanner');
-  var NM={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
-  function hdr(){
-    if(!el)return;
-    try{
-      var nx=hmNextPrayer(); if(!nx){window.__tbHdrSub=false;return}
-      var n=(nx.key==='dhuhr'&&ptIsFri())?'الجمعة':NM[nx.key];
-      var m=Math.max(1,Math.round(nx.left/60000)),h=Math.floor(m/60),r=m%60;
-      var l=h?toArNum(h)+'س '+(r?toArNum(r)+'د':''):toArNum(m)+' د';
-      window.__tbHdrSub=true;
-      var t=n+' · بعد '+l.trim();
-      if(el.textContent!==t)el.textContent=t;
-    }catch(e){window.__tbHdrSub=false}
-  }
-  setTimeout(hdr,600);setInterval(hdr,20000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)hdr()});
-
-  /* الرئيسية */
-  var home=document.getElementById('homeScreen'),root=document.getElementById('tbWidgets');
-  if(home&&root){
-    var q=document.getElementById('hmAddStudent'),quick=q&&q.closest('.hm-grid');
-    var wv=document.getElementById('hmWaterVal'),mini=wv&&wv.closest('.hm-grid');
-    var today=document.getElementById('hmToday'),tcard=today&&today.closest('.hm-card');
-    var bk=document.getElementById('hmBackup');
-    if(mini)mini.classList.add('tb-gone');
-    if(quick)quick.classList.add('tb-quick');
-    if(tcard)tcard.classList.add('tb-todaycard');
-    if(bk)bk.classList.add('tb-backup');
-    var place=function(){
-      var clock=root.querySelector('.tbw-clock'),rail=root.querySelector('#tbwRail'),pr=root.querySelector('#tbwPr');
-      var last=clock;
-      if(last&&quick){ if(last.nextElementSibling!==quick)last.insertAdjacentElement('afterend',quick); last=quick }
-      if(last&&tcard){ if(last.nextElementSibling!==tcard)last.insertAdjacentElement('afterend',tcard) }
-      if(rail&&bk&&rail.nextElementSibling!==bk)rail.insertAdjacentElement('afterend',bk);
-    };
-    new MutationObserver(place).observe(root,{childList:true});
-    place();setTimeout(place,300);
-    if(today&&tcard){
-      var tt=document.getElementById('hmTodayTitle');
-      var sync=function(){
-        var off=/إجازة/.test(today.textContent||'')&&!!today.querySelector('.hm-empty');
-        var notes=!!today.querySelector('.hm-note');
-        tcard.classList.toggle('tb-show',off||notes);
-        if(tt&&notes&&!off)tt.textContent='تذكيرات اليوم';
-        today.querySelectorAll('.hm-empty').forEach(function(e){e.style.display=off?'':'none'});
-      };
-      new MutationObserver(sync).observe(today,{childList:true,subtree:true});sync();
-    }
-  }
-
-  /* لو الصفحة اتفتحت من النسخة المخزّنة والنسخة الجديدة نزلت: نعرض بانر «تحديث» */
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.addEventListener('message',function(e){
-      if(e.data&&e.data.type==='tb-updated'&&typeof tbShowUpdateBanner==='function')tbShowUpdateBanner();
-    });
-  }
 })();
 </script>
 <script src="icons.js" defer></script>
