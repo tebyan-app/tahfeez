@@ -1,5 +1,5 @@
-/* تِبيان v240 — © 2026 Moamen Hasib — جميع الحقوق محفوظة. يُمنع النسخ أو إعادة التوزيع دون إذن كتابي. */
-const CACHE = 'tibyan-v242';
+/* تِبيان v160 — © 2026 Moamen Hasib — جميع الحقوق محفوظة. يُمنع النسخ أو إعادة التوزيع دون إذن كتابي. */
+const CACHE = 'tibyan-v235';
 const FILES = ['./', 'index.html', 'student.html', 'stories.html', 'games.html', 'card.html', 'kawaii.js', 'icons.js', 'student.webmanifest', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/Cairo-Bold.woff', 'fonts/Cairo-ExtraBold.woff',
   'fonts/Tajawal-Regular.woff', 'fonts/Tajawal-Medium.woff', 'fonts/Tajawal-Bold.woff', 'fonts/Tajawal-ExtraBold.woff',
@@ -20,20 +20,11 @@ self.addEventListener('fetch', e => {
       netP.catch(() => {});
       const hit = (await caches.match(e.request, { ignoreSearch: true })) || (await caches.match('index.html'));
       if (!hit) return netP;
-      /* v240: مهلة الشبكة 1.2 ثانية زي v235 (v236 رفعتها لـ 4 ثواني فكل صفحة كانت بتستنى لحد 4 ثواني لو النت بطيء فيبان إن التطبيق هنج) */
       try {
         const res = await Promise.race([netP, new Promise(r => setTimeout(() => r(null), 1200))]);
         if (res) return res;
       } catch (err) {}
-      /* خدمنا النسخة المخزّنة لأن الشبكة بطيئة — لو النسخة الجديدة اختلفت (بالـ ETag/الحجم بدون قراءة الصفحة كلها) نبلّغ الصفحة تعرض بانر «تحديث» */
-      try {
-        const sig = r => r ? (r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length') || '') : '';
-        const old = sig(hit);
-        e.waitUntil(netP.then(async res => {
-          if (!res || !res.ok || !old) return;
-          if (sig(res) && sig(res) !== old) { const cs = await self.clients.matchAll(); cs.forEach(c => c.postMessage({ type: 'tb-updated' })); }
-        }).catch(() => {}));
-      } catch (err) {}
+      try { e.waitUntil(netP.catch(() => {})); } catch (err) {}
       return hit;
     })());
     return;
