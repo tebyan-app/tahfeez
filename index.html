@@ -9,10 +9,50 @@
   notice without written permission is prohibited.
 -->
 <html lang="ar" dir="rtl">
-<head><script>try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,v=localStorage.getItem('tb_lite');if(v==='1'||(v===null&&((m&&m<=4)||(c&&c<=4))))document.documentElement.classList.add('tb-lite')}catch(e){}</script>
+<head>
 <meta charset="UTF-8">
 <meta name="author" content="Moamen Hasib">
 <meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
+<style id="tb-perf-css">
+/* v240: وضع الأداء — يطفّي الحركات والتمويه والظلال الثقيلة على الأجهزة اللي بتهنّج */
+html.tb-perf *,html.tb-perf *::before,html.tb-perf *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;will-change:auto!important;scroll-behavior:auto!important}
+html.tb-perf .joy-petals,html.tb-perf #tbRain,html.tb-perf #tbFx,html.tb-perf body[data-aur="on"]::after{display:none!important}
+html.tb-perf .bottom-nav{background:color-mix(in srgb,var(--surface) 97%,#000)!important}
+.tb-perf-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+</style>
+<script id="tb-perf-js">(function(){
+var K='tbPerfMode',A='tbPerfAuto',L='tbLive',C='tbCrashN',de=document.documentElement;
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function d(k){try{localStorage.removeItem(k)}catch(e){}}
+var mode=g(K)||'auto';
+/* كشف الكراش: لو الجلسة السابقة ما قفلتش بشكل طبيعي مرتين ورا بعض نشغّل وضع الأداء تلقائيًا */
+if(g(L)){var n=(parseInt(g(C),10)||0)+1;s(C,String(n));if(n>=2)s(A,'1')}
+s(L,String(Date.now()));
+function clean(){d(L)}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')clean();else s(L,String(Date.now()))});
+window.addEventListener('pagehide',clean);
+setTimeout(function(){s(C,'0')},60000);
+function apply(){var on=mode==='on'||(mode==='auto'&&g(A)==='1');de.classList.toggle('tb-perf',on);return on}
+apply();
+/* مراقب التقطيع: لو حصل تعليق متكرر نشغّل وضع الأداء ونحفظه */
+function trip(){if(mode!=='auto'||de.classList.contains('tb-perf'))return;s(A,'1');apply();
+ try{document.addEventListener('DOMContentLoaded',function(){if(window.showToast)showToast('تم تخفيف المؤثرات لتسريع التطبيق — تقدر تغيّرها من «مظهر متقدم»')})}catch(e){}
+ if(window.showToast)try{showToast('تم تخفيف المؤثرات لتسريع التطبيق — تقدر تغيّرها من «مظهر متقدم»')}catch(e){}}
+try{var bad=[];new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.duration>250){var now=Date.now();bad.push(now);bad=bad.filter(function(x){return now-x<20000});if(bad.length>=3)trip()}})}).observe({entryTypes:['longtask']})}catch(e){}
+var last=0,slow=[];
+function fr(t){if(last&&document.visibilityState==='visible'){var dt=t-last;if(dt>200&&dt<5000){var now=Date.now();slow.push(now);slow=slow.filter(function(x){return now-x<15000});if(slow.length>=6)trip()}}last=t;requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+window.tbPerfSet=function(m){mode=m;s(K,m);if(m==='auto'){d(A)}apply();paint()};
+function paint(){var b=document.querySelectorAll('[data-perf]');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-checked',b[i].dataset.perf===mode?'true':'false')}
+document.addEventListener('DOMContentLoaded',function(){
+ var row=document.getElementById('mxRow');if(row&&!document.getElementById('tbPerfLine')){
+  var div=document.createElement('div');div.className='mx-line';div.id='tbPerfLine';
+  div.innerHTML='<span class="mx-lbl">الأداء ⚡</span><div class="mx-btns" role="radiogroup" aria-label="وضع الأداء"><button type="button" class="secondary" data-perf="auto" role="radio">تلقائي</button><button type="button" class="secondary" data-perf="on" role="radio">خفيف (بدون مؤثرات)</button><button type="button" class="secondary" data-perf="off" role="radio">كامل</button></div>';
+  var hint=document.getElementById('mxHint');row.insertBefore(div,hint||null);
+  div.addEventListener('click',function(e){var b=e.target.closest('[data-perf]');if(b)window.tbPerfSet(b.dataset.perf)});}
+ paint()});
+})();</script>
 <script src="kawaii.js"></script>
 <script>/* v105: هل هذا مستخدم جديد؟ تُحسب قبل أن يكتب التطبيق أي بيانات */
 window.__tbFresh=(function(){try{for(var i=0;i<localStorage.length;i++){if((localStorage.key(i)||'').indexOf('quran_platform_')===0)return false;}return true;}catch(e){return false;}})();
@@ -2454,8 +2494,11 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 .hj-txt span{white-space:nowrap;font-size:13px!important}
 @media (max-width:350px){.hj-txt strong{font-size:21px!important}.hj-moon{width:60px;height:60px}.hj-moon svg{width:36px;height:36px}.hj-top{gap:10px}}
 .mg-lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* v240: لما التمويه مش شغال (جهاز ضعيف / تقليل الشفافية / متصفح قديم) نخلي البار السفلي معتم عشان الكلام اللي وراه ما يبانش من خلاله */
+.mg-lite .bottom-nav{background:color-mix(in srgb,var(--surface) 97%,#000)!important}
 .mg-lite body[data-th="midnightglass"] .bottom-nav{background:rgba(12,34,54,.97)!important}
-@media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}body[data-th="midnightglass"] .bottom-nav{background:rgba(12,34,54,.97)!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bottom-nav{background:color-mix(in srgb,var(--surface) 97%,#000)!important}}
+@media (prefers-reduced-transparency:reduce){.bottom-nav{background:color-mix(in srgb,var(--surface) 97%,#000)!important}*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}body[data-th="midnightglass"] .bottom-nav{background:rgba(12,34,54,.97)!important}}
 
 /* ===== MGX: تقويم شهري هجري/ميلادي ===== */
 .hj-top{cursor:pointer;border-radius:18px;position:relative}
@@ -2536,7 +2579,7 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 .cal-sess div{display:flex;gap:10px}.cal-sess div span:first-child{min-width:62px;color:var(--accent,#1a9a85);font-weight:700}
 </style>
 <script>
-/* v236: «جديد» عام: سجّل المعرّفات الجديدة في TB_NEW، وتختفي العلامة أول ما يلمسها المستخدم (تتخزّن في tbNewSeen) */
+/* v240: «جديد» عام: سجّل المعرّفات الجديدة في TB_NEW، وتختفي العلامة أول ما يلمسها المستخدم (تتخزّن في tbNewSeen) */
 (function(){
   var K='tbNewSeen';
   var NEW=['th:goldendawn','th:balloons','th:joy','th:fireworks'];
@@ -9219,8 +9262,19 @@ let ptBuiltDay = '', ptDays = null, ptLastNotified = 0, ptPreNotified = 0;
 const ptBootAt = Date.now();
 let ptBlockedAt = 0;
 
+/* v240: التحقق من صحة المنطقة الزمنية والإحداثيات المحفوظة — لو فيها قيمة غريبة (نص بدل رقم أو منطقة زمنية مش مدعومة في متصفح الجهاز) كان حساب المواقيت كله بيتعطل وتظهر البطاقة فاضية */
+function ptTzOk(tz) { if (!tz || typeof tz !== 'string') return false; if (tz === 'Africa/Cairo') return true; try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); return true; } catch (e) { return false; } }
 function ptLoc() {
-  if (ptState.city === 'geo' && ptState.geo) return { lat: ptState.geo.lat, lng: ptState.geo.lng, tz: ptState.geo.tz };
+  const g = ptState.geo;
+  if (!ptBroken && ptState.city === 'geo' && g) {
+    const la = parseFloat(g.lat), ln = parseFloat(g.lng);
+    if (isFinite(la) && isFinite(ln) && Math.abs(la) <= 90 && Math.abs(ln) <= 180) {
+      let tz = g.tz;
+      if (!ptTzOk(tz)) { try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { tz = ''; } }
+      if (!ptTzOk(tz)) tz = PT_EG;
+      return { lat: la, lng: ln, tz: tz };
+    }
+  }
   const c = PT_CITIES[ptState.city] || PT_CITIES.cairo;
   return { lat: c[1], lng: c[2], tz: c[3] };
 }
@@ -9246,7 +9300,7 @@ function ptCompute(loc, mt, y, m, d) {
 const PT_CACHE_KEY = 'quran_platform_ptcache_v2';
 const PT_API_METHOD = { egypt: 5, ummqura: 4, mwl: 3 };
 const PT_KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
-let ptCache = {}, ptFetching = false;
+let ptCache = {}, ptFetching = false, ptFetchFailAt = 0, ptBroken = false;
 try { ptCache = JSON.parse(safeStorageGet(PT_CACHE_KEY) || '{}') || {}; } catch (e) {}
 /* توقيت القاهرة محسوب داخل التطبيق (قانون ٢٠٢٣: من آخر جمعة في أبريل حتى نهاية آخر خميس في أكتوبر) عشان ما نعتمد على بيانات التوقيت في الجهاز — الأجهزة القديمة ممكن تكون ناقصها التوقيت الصيفي */
 const PT_EG = 'Africa/Cairo';
@@ -9259,10 +9313,11 @@ function ptEgyptOff(ms) {
 function ptShift(ms) { return new Date(ms + ptEgyptOff(ms) * 6e4); }
 function ptDateStr(ms, tz) {
   if (tz === PT_EG) { const t = ptShift(ms); return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0'); }
-  return new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(ms));
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(ms)); }
+  catch (e) { const t = new Date(ms); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 }
 function ptYMD(loc, k) { return ptDateStr(Date.now() + k * 864e5, loc.tz).split('-').map(Number); }
-function ptCacheKey(loc, p) { return loc.lat.toFixed(3) + ',' + loc.lng.toFixed(3) + '|' + ptState.method + '|' + p.join('-'); }
+function ptCacheKey(loc, p) { return Number(loc.lat).toFixed(3) + ',' + Number(loc.lng).toFixed(3) + '|' + ptState.method + '|' + p.join('-'); }
 function ptLocalToDate(y, m, d, hh, mm, tz) {
   if (tz === PT_EG) { const g = Date.UTC(y, m - 1, d, hh, mm); let t = g - 180 * 6e4; if (ptEgyptOff(t) !== 180) t = g - 120 * 6e4; return new Date(t); }
   const off = t => {
@@ -9286,6 +9341,7 @@ function ptSourceUpdate() {
 }
 async function ptFetchOnline(force) {
   if (ptFetching) return false;
+  if (!force && Date.now() - ptFetchFailAt < 60000) return false;
   if (!navigator.onLine) { ptSourceUpdate(); return false; }
   ptFetching = true;
   const loc = ptLoc(); let changed = false, ok = false;
@@ -9300,7 +9356,7 @@ async function ptFetchOnline(force) {
       changed = true;
     }
     ok = true;
-  } catch (e) {}
+  } catch (e) { ptFetchFailAt = Date.now(); }
   ptFetching = false;
   if (changed) {
     const keys = Object.keys(ptCache); keys.slice(0, Math.max(0, keys.length - 60)).forEach(x => delete ptCache[x]);
@@ -9314,7 +9370,9 @@ async function ptFetchOnline(force) {
 window.addEventListener('online', () => { ptDays = null; ptTick(); });
 
 const ptAr = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const ptFmt = d => { const tz = ptLoc().tz; return tz === PT_EG ? new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' }).format(ptShift(+d)) : new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: tz }).format(d); };
+const ptFmtCache = {};
+function ptFormatter(tz) { const k = tz || '_'; return ptFmtCache[k] || (ptFmtCache[k] = new Intl.DateTimeFormat('ar-EG', Object.assign({ hour: 'numeric', minute: '2-digit', hour12: true }, tz ? { timeZone: tz } : {}))); }
+const ptFmt = d => { const tz = ptLoc().tz; try { return ptFormatter(tz === PT_EG ? 'UTC' : tz).format(tz === PT_EG ? ptShift(+d) : d); } catch (e) {} try { return tz === PT_EG ? new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' }).format(ptShift(+d)) : new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: tz }).format(d); } catch (e) { return new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true }).format(d); } };
 
 function ptDow() { const q = ptDateStr(Date.now(), ptLoc().tz).split('-').map(Number); return new Date(Date.UTC(q[0], q[1] - 1, q[2])).getUTCDay(); }
 function ptIsFri() { return ptDow() === 5; }
@@ -9358,7 +9416,8 @@ function tbDialDraw() {
 }
 function ptBuild() {
   ptFetchOnline();
-  ptDays = { y: ptDay(-1), t: ptDay(0), n: ptDay(1) };
+  try { ptDays = { y: ptDay(-1), t: ptDay(0), n: ptDay(1) }; }
+  catch (e) { ptBroken = true; ptDays = { y: ptDay(-1), t: ptDay(0), n: ptDay(1) }; }
   ptBuiltDay = ptDateStr(Date.now(), ptLoc().tz);
   const t = ptDays.t, n = ptDays.n, fri = ptIsFri();
   const ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 010 7"/></svg>';
@@ -9438,10 +9497,10 @@ function ptTick() {
   });
   tbDialDraw();
   const hj = document.getElementById('ptHijri');
-  if (hj) hj.textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  if (hj) { const dk = ptBuiltDay; if (hj.dataset.d !== dk) { hj.dataset.d = dk; hj.textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); } }
   let ck = document.getElementById('ptClock');
   if (!ck) { const src = document.getElementById('ptSource'); if (src) { ck = document.createElement('div'); ck.id = 'ptClock'; ck.className = src.className; ck.style.marginTop = '4px'; src.insertAdjacentElement('afterend', ck); } }
-  if (ck) ck.textContent = 'الساعة الآن في مدينتك حسب جهازك: ' + ptFmt(new Date()) + ' — لو مش مظبوطة اضبط «التاريخ والوقت تلقائيًا» من إعدادات الجهاز.';
+  if (ck) { const mk = Math.floor(Date.now() / 60000); if (ck.dataset.m !== String(mk)) { ck.dataset.m = String(mk); ck.textContent = 'الساعة الآن في مدينتك حسب جهازك: ' + ptFmt(new Date()) + ' — لو مش مظبوطة اضبط «التاريخ والوقت تلقائيًا» من إعدادات الجهاز.'; } }
   if (ptState.pre && left > 0 && left <= 600 && ptPreNotified !== +next[1]) {
     ptPreNotified = +next[1];
     playWaterChime(); showToast('باقي ١٠ دقائق على صلاة ' + name(next[0]));
@@ -12669,7 +12728,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v236', REL = 'شمس شتوية';
+  const VER = 'v240', REL = 'شمس شتوية';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -13517,7 +13576,7 @@ function tbSnd(kind) {
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script id="mgx-lite">(function(){try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency;if((m&&m<=4)||(c&&c<=4))document.documentElement.classList.add('mg-lite')}catch(e){}})();</script>
+<script id="mgx-lite">(function(){try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency;if((m&&m<=2)||(c&&c<=2))document.documentElement.classList.add('mg-lite')}catch(e){}})();</script>
 <script id="mgx-cal">
 /* MGX: تقويم شهري */
 (function(){
@@ -14658,8 +14717,8 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
   paint();
 })();
 </script>
-<style id="tb-v236">
-/* v236: منع تصغير الصفحة لو فيه عنصر خارج العرض */
+<style id="tb-v240">
+/* v240: منع تصغير الصفحة لو فيه عنصر خارج العرض */
 html{overflow-x:clip;max-width:100%}
 .tbw,.tbw>*{max-width:100%;min-width:0}
 /* شيل مواقيت الصلاة من بطاقة التاريخ (بطاقة «الصلاة القادمة» تكفي) */
@@ -14683,11 +14742,13 @@ html{overflow-x:clip;max-width:100%}
 .tbw-nsx .k{font-size:12.5px;font-weight:800}
 .tb-newb{display:inline-block;margin-inline-start:6px;font-style:normal;font-size:9.5px;font-weight:900;line-height:1;padding:3px 6px;border-radius:99px;background:#f0b43c;color:#3a2600;vertical-align:middle}
 .clock-date{white-space:nowrap}
+/* v240: شيل الساعة من الهيدر (موجودة في بطاقة الساعة) وسيب سطر الصلاة القادمة */
+#liveTimeBanner,#liveDateBanner{display:none!important}
 /* بطاقة الساعة بعد دمج الهجري: شريط السطح أعرض عشان الساعة والتاريخ والهجري كلهم على خلفية واحدة */
 .tbw-clock.merged{background:linear-gradient(to left,var(--surface) 0,var(--surface) 56%,transparent 86%),linear-gradient(135deg,var(--hdr1),var(--hdr2))}
 </style>
 <script>
-/* v236: ترتيب الرئيسية + الهيدر + تحديث الـ Service Worker */
+/* v240: ترتيب الرئيسية + الهيدر + تحديث الـ Service Worker */
 (function(){
   /* الهيدر: بدل التاريخ (موجود في بطاقة الساعة) نعرض الصلاة القادمة، وتظهر في كل الصفحات */
   var el=document.getElementById('liveDateBanner');
@@ -14757,37 +14818,5 @@ try{if(typeof THEMES!=='undefined'&&THEMES.clouds&&!THEMES.clouds.night){THEMES.
 if(location.hash==='#games'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var t=0;(function f(){t++;try{var my=document.getElementById('myGames');if(my){my.click();return}var g=document.querySelector('[data-go=pointsZone]');var pv=document.querySelector('[data-pv=games]');if(g&&pv){g.click();pv.click();return}}catch(e){}if(t<25)setTimeout(f,200)})()}
 })();
 </script>
-<style id="tb-lite-css">/* v237 الوضع الخفيف للموبايلات الضعيفة */
-html.tb-lite *,html.tb-lite *::before,html.tb-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
-html.tb-lite .joy-petals,html.tb-lite #tbRain,html.tb-lite #tbFx,html.tb-lite body[data-aur="on"]::after{display:none!important}
-html.tb-lite *{filter:none!important}
-html.tb-lite .bottom-nav{background:var(--surface)!important;box-shadow:0 -1px 0 var(--border,#ddd)!important}
-html.tb-lite .panel,html.tb-lite .tbw,html.tb-lite .tbw>*{background-color:var(--surface)!important}
-</style>
-<script id="tb-lite-js">(function(){
-var H=document.documentElement,KEY='tb_lite';
-function set(on){try{H.classList.toggle('tb-lite',!!on)}catch(e){}}
-function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
-var s=stored();
-if(s==='1'){set(true);return}
-if(s==='0'){return}
-var m=navigator.deviceMemory,c=navigator.hardwareConcurrency;
-var weak=(m&&m<=4)||(c&&c<=4);
-if(weak){set(true);save('1');return}
-/* قياس فعلي للأداء: لو الإطارات بطيئة نفعّل الخفيف تلقائيًا */
-function probe(){
-  var n=0,slow=0,last=performance.now(),t0=last;
-  function f(t){
-    var d=t-last;last=t;n++;
-    if(d>50)slow++;
-    if(t-t0<3000&&!document.hidden){requestAnimationFrame(f)}
-    else{var fps=n/((t-t0)/1000);if(fps<40||slow>8){set(true);save('1')}else{save('0')}}
-  }
-  requestAnimationFrame(f);
-}
-addEventListener('load',function(){setTimeout(probe,1500)});
-window.tbLite=function(on){set(on);save(on?'1':'0')};
-})();</script>
 </body>
 </html>
