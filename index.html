@@ -9,7 +9,7 @@
   notice without written permission is prohibited.
 -->
 <html lang="ar" dir="rtl">
-<head>
+<head><script>try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,v=localStorage.getItem('tb_lite');if(v==='1'||(v===null&&((m&&m<=4)||(c&&c<=4))))document.documentElement.classList.add('tb-lite')}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="author" content="Moamen Hasib">
 <meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
@@ -14757,5 +14757,37 @@ try{if(typeof THEMES!=='undefined'&&THEMES.clouds&&!THEMES.clouds.night){THEMES.
 if(location.hash==='#games'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var t=0;(function f(){t++;try{var my=document.getElementById('myGames');if(my){my.click();return}var g=document.querySelector('[data-go=pointsZone]');var pv=document.querySelector('[data-pv=games]');if(g&&pv){g.click();pv.click();return}}catch(e){}if(t<25)setTimeout(f,200)})()}
 })();
 </script>
+<style id="tb-lite-css">/* v237 الوضع الخفيف للموبايلات الضعيفة */
+html.tb-lite *,html.tb-lite *::before,html.tb-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
+html.tb-lite .joy-petals,html.tb-lite #tbRain,html.tb-lite #tbFx,html.tb-lite body[data-aur="on"]::after{display:none!important}
+html.tb-lite *{filter:none!important}
+html.tb-lite .bottom-nav{background:var(--surface)!important;box-shadow:0 -1px 0 var(--border,#ddd)!important}
+html.tb-lite .panel,html.tb-lite .tbw,html.tb-lite .tbw>*{background-color:var(--surface)!important}
+</style>
+<script id="tb-lite-js">(function(){
+var H=document.documentElement,KEY='tb_lite';
+function set(on){try{H.classList.toggle('tb-lite',!!on)}catch(e){}}
+function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+var s=stored();
+if(s==='1'){set(true);return}
+if(s==='0'){return}
+var m=navigator.deviceMemory,c=navigator.hardwareConcurrency;
+var weak=(m&&m<=4)||(c&&c<=4);
+if(weak){set(true);save('1');return}
+/* قياس فعلي للأداء: لو الإطارات بطيئة نفعّل الخفيف تلقائيًا */
+function probe(){
+  var n=0,slow=0,last=performance.now(),t0=last;
+  function f(t){
+    var d=t-last;last=t;n++;
+    if(d>50)slow++;
+    if(t-t0<3000&&!document.hidden){requestAnimationFrame(f)}
+    else{var fps=n/((t-t0)/1000);if(fps<40||slow>8){set(true);save('1')}else{save('0')}}
+  }
+  requestAnimationFrame(f);
+}
+addEventListener('load',function(){setTimeout(probe,1500)});
+window.tbLite=function(on){set(on);save(on?'1':'0')};
+})();</script>
 </body>
 </html>
