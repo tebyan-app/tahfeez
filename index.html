@@ -9,7 +9,7 @@
   notice without written permission is prohibited.
 -->
 <html lang="ar" dir="rtl">
-<head>
+<head><script>try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,v=localStorage.getItem('tb_lite');if(v==='1'||(v===null&&((m&&m<=4)||(c&&c<=4))))document.documentElement.classList.add('tb-lite')}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="author" content="Moamen Hasib">
 <meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
@@ -14818,5 +14818,181 @@ try{if(typeof THEMES!=='undefined'&&THEMES.clouds&&!THEMES.clouds.night){THEMES.
 if(location.hash==='#games'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var t=0;(function f(){t++;try{var my=document.getElementById('myGames');if(my){my.click();return}var g=document.querySelector('[data-go=pointsZone]');var pv=document.querySelector('[data-pv=games]');if(g&&pv){g.click();pv.click();return}}catch(e){}if(t<25)setTimeout(f,200)})()}
 })();
 </script>
+<style id="tb-liquid-css">/* v238 شريط تنقل «سائل» */
+@property --nx{syntax:'<length>';inherits:true;initial-value:0px}
+html body nav.bottom-nav.bn-liquid#bottomNav{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
+.bn-liquid#bottomNav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--surface);box-sizing:border-box;
+  -webkit-mask-image:radial-gradient(circle 34px at var(--nx) 12px,transparent 33.2px,#000 34.4px);mask-image:radial-gradient(circle 34px at var(--nx) 12px,transparent 33.2px,#000 34.4px);
+  filter:drop-shadow(0 0 1px rgba(0,0,0,.22)) drop-shadow(0 -3px 8px rgba(0,0,0,.10))}
+.bn-liquid#bottomNav.bn-anim{transition:--nx .4s cubic-bezier(.3,1.12,.5,1)}
+.bn-liquid#bottomNav .bn-quick{position:relative;z-index:5}
+.bn-liquid#bottomNav .bn-item:not(.active){position:relative;z-index:4}
+.bn-liquid#bottomNav .bn-item span{display:none!important}
+.bn-liquid#bottomNav .bn-item.active svg{opacity:0!important;background:transparent!important;box-shadow:none!important}
+.bn-bubble{position:absolute;z-index:3;top:-13px;left:var(--nx);width:50px;height:50px;margin-left:-25px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  background:var(--surface);color:var(--primary);box-shadow:0 5px 12px rgba(0,0,0,.18)}
+.bn-bubble svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:bnPop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bnPop{from{transform:scale(.4) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bn-liquid#bottomNav.bn-anim{transition:none}.bn-bubble svg{animation:none}}
+</style>
+<script id="tb-liquid-js">(function(){
+var nav,bub,last=null,t;
+function pos(anim){
+  if(!nav)return;var a=nav.querySelector('.bn-item.active');if(!a)return;
+  var nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();if(!nr.width||!ar.width)return;
+  nav.style.setProperty('--nx',(ar.left-nr.left+ar.width/2).toFixed(1)+'px');
+  var s=a.querySelector('svg');var key=a.dataset.go;
+  if(key!==last&&s){bub.innerHTML='';bub.appendChild(s.cloneNode(true));last=key}
+}
+function init(){
+  nav=document.getElementById('bottomNav');if(!nav)return;
+  try{if(localStorage.getItem('tb_liquid')==='0')return}catch(e){}
+  bub=document.createElement('span');bub.className='bn-bubble';bub.setAttribute('aria-hidden','true');nav.appendChild(bub);
+  pos();nav.classList.add('bn-liquid');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){nav.classList.add('bn-anim')})});
+  new MutationObserver(function(){pos()}).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',function(){clearTimeout(t);t=setTimeout(pos,80)});
+  addEventListener('orientationchange',function(){setTimeout(pos,300)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){pos()});
+  addEventListener('load',function(){setTimeout(pos,300)});
+  window.tbLiquid=function(on){try{localStorage.setItem('tb_liquid',on?'1':'0')}catch(e){}location.reload()};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+<style id="tb-desk-css">/* v242 تخطيط الويب (شاشات عريضة) */
+#tbShell{display:contents}
+.tb-side-brand,.tb-side-label,.tb-side-more,#tbDeskTitle{display:none}
+@media (min-width:1100px){
+html body{--tbd-panel:var(--bg,#f4f1e8)}
+html body{display:grid!important;grid-template-columns:276px minmax(0,1fr);grid-template-rows:auto;align-items:stretch;gap:0;max-width:1760px;margin-inline:auto!important;padding:20px!important;min-height:100vh;
+  background:color-mix(in srgb,var(--primary,#0f4a43) 16%,var(--tbd-panel))!important;background-attachment:fixed!important}
+body.night-mode{background:color-mix(in srgb,var(--primary,#0f4a43) 10%,#000)!important}
+#tbShell{display:block;grid-column:2;grid-row:1;min-width:0;background:var(--tbd-panel);border-start-end-radius:32px;border-end-end-radius:32px;box-shadow:0 24px 60px rgba(10,30,28,.16);position:relative}
+/* القائمة الجانبية */
+html body nav.bottom-nav#bottomNav,html body nav.bottom-nav.bn-liquid#bottomNav{position:relative!important;inset:auto!important;grid-column:1;grid-row:1;width:auto!important;height:auto!important;margin:0!important;padding:0!important;display:block!important;z-index:5;
+  border-start-start-radius:32px!important;border-end-start-radius:32px!important;border-radius:0 0 0 0;border-start-start-radius:32px!important;border-end-start-radius:32px!important;
+  background:color-mix(in srgb,var(--primary,#0f4a43) 84%,#000)!important;box-shadow:0 24px 60px rgba(10,30,28,.16)!important;color:#fff}
+body.night-mode nav.bottom-nav#bottomNav,body.night-mode nav.bottom-nav.bn-liquid#bottomNav{background:color-mix(in srgb,var(--primary,#0f4a43) 32%,#0a1412)!important}
+.bn-liquid#bottomNav::before,.bn-bubble{display:none!important}
+.tb-side-inner{position:sticky;top:0;max-height:100vh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding:20px 0 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.tb-side-brand{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 18px 12px;text-align:center;order:0}
+.tb-side-brand img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--gold,#b98a3e);box-shadow:0 0 0 5px rgba(255,255,255,.08)}
+.tb-side-brand b{font-size:20px;font-weight:800;color:#fff;margin-top:6px}
+.tb-side-brand small{font-size:12px;color:rgba(255,255,255,.62);line-height:1.6}
+html body #bottomNav .bn-item{order:1;flex:none;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:13px;width:auto;margin:2px 14px 2px 14px;padding:9px 16px;border-radius:15px;
+  color:rgba(255,255,255,.8);font-size:14.5px;font-weight:700;text-align:start;background:transparent;transition:background-color .2s}
+html body #bottomNav .bn-item:hover{background:rgba(255,255,255,.09);color:#fff}
+html body #bottomNav .bn-item svg{width:21px;height:21px;padding:0;border-radius:0;background:transparent;opacity:1}
+html body nav#bottomNav.bn-liquid .bn-item span,html body #bottomNav .bn-item span{display:inline!important;max-width:none;overflow:visible}
+html body nav#bottomNav.bn-liquid .bn-item.active svg{opacity:1!important;background:transparent!important}
+html body #bottomNav .bn-item:not(.active) span{display:inline!important}
+html body #bottomNav .bn-item:not(.active) svg{padding:0}
+html body #bottomNav .bn-item.active{background:var(--tbd-panel)!important;color:var(--primary,#0f4a43)!important;margin-inline-end:0;border-start-end-radius:0;border-end-end-radius:0;border-start-start-radius:22px;border-end-start-radius:22px;padding-inline-end:30px;font-weight:800}
+html body #bottomNav .bn-item.active svg{opacity:1!important;background:transparent!important;box-shadow:none!important;color:var(--primary,#0f4a43)}
+html body #bottomNav .bn-item.active::before,html body #bottomNav .bn-item.active::after{content:""!important;position:absolute;left:0;width:22px;height:22px;display:block!important;background-size:auto;z-index:1;transform:none;top:auto;right:auto;border:0;box-shadow:none;animation:none}
+html body #bottomNav .bn-item.active::before{top:-22px;background:radial-gradient(circle at 100% 0,transparent 21.5px,var(--tbd-panel) 22px)!important}
+html body #bottomNav .bn-item.active::after{bottom:-22px;background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--tbd-panel) 22px)!important}
+.tb-side-label{display:block;order:10;padding:18px 30px 4px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--gold,#c9a24a)}
+.tb-side-more{display:flex;order:11;border:0;cursor:pointer;font-family:inherit}
+html body #bottomNav .bn-quick{order:99;position:sticky!important;bottom:10px;z-index:3;margin:auto 16px 4px!important;margin-top:14px!important;width:auto!important;height:50px!important;border-radius:16px!important;display:flex!important;align-items:center;justify-content:center;gap:9px;
+  background:var(--gold,#b98a3e)!important;color:#1d1a12!important;box-shadow:0 8px 18px rgba(0,0,0,.25)!important}
+html body #bottomNav .bn-quick::after{content:"إجراء سريع";font-weight:800;font-size:14.5px}
+html body #bottomNav .bn-quick svg{width:20px;height:20px;stroke-width:2.4}
+/* الشريط العلوي */
+html body #tbShell .app-header{position:sticky;top:0;z-index:20;background:var(--tbd-panel)!important;background-image:none!important;box-shadow:none!important;border:0!important;padding:0!important;border-start-end-radius:32px;color:var(--text,#1c2a26)}
+html body .app-header::before,html body .app-header::after{display:none!important}
+.app-header .brand{display:none!important}
+.app-header-inner{max-width:none!important;display:flex;align-items:center;justify-content:space-between;padding:22px 34px 10px!important}
+#tbDeskTitle{display:block;margin:0;font-size:26px;font-weight:800;color:var(--text,#1c2a26)}
+.app-header .header-tools{display:flex;align-items:center;gap:12px}
+.app-header .clock-block{color:var(--text,#1c2a26);text-align:end}
+.app-header .clock-block *{color:inherit!important}
+.app-header .icon-btn{background:var(--surface,#fff)!important;color:var(--primary,#0f4a43)!important;border:1px solid var(--border,#e6dcc3)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important;border-radius:14px}
+/* المحتوى */
+html body #tbShell main{max-width:none!important;padding:6px 34px 34px!important;margin:0!important}
+#homeScreen{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+#tbWidgets{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 22px;align-items:start;max-width:none!important;width:100%!important}
+#tbWidgets>.tbw-head,#tbWidgets>.tbw-rail,#tbWidgets>.tb-todaycard,#tbWidgets>.tb-backup{grid-column:1/-1}
+#tbWidgets>#tbwNS,#tbWidgets>.tbw-clock,#tbWidgets>.tb-quick{grid-column:1}
+#tbWidgets>#tbwPr{grid-column:2;grid-row:2/span 4}
+#qaMenu{inset:auto auto 90px auto!important;right:304px!important}
+#saveStatus{padding-inline:34px}
+}
+</style>
+<script id="tb-desk-js">(function(){
+function $(s,r){return (r||document).querySelector(s)}
+function shell(){
+  var nav=$('#bottomNav'),hdr=$('.app-header'),main=$('main');
+  if(!nav||!hdr||!main||$('#tbShell'))return;
+  var sh=document.createElement('div');sh.id='tbShell';
+  hdr.parentNode.insertBefore(sh,hdr);sh.appendChild(hdr);sh.appendChild(main);
+  var f=$('#saveStatus');if(f){var nx=f.nextElementSibling;sh.appendChild(f);if(nx&&nx.tagName==='DIV'&&!nx.id&&!nx.className)sh.appendChild(nx)}
+  var inner=document.createElement('div');inner.className='tb-side-inner';
+  var verse=$('#quranVerseBanner');
+  var br=document.createElement('div');br.className='tb-side-brand';
+  br.innerHTML='<img src="icon-192.png" alt=""><b>تِبيان</b><small>'+(verse?verse.textContent:'')+'</small>';
+  inner.appendChild(br);
+  Array.prototype.slice.call(nav.children).forEach(function(c){if(!c.classList.contains('bn-bubble'))inner.appendChild(c)});
+  nav.insertBefore(inner,nav.firstChild);
+  var inn=$('.app-header-inner');if(inn){var h=document.createElement('h1');h.id='tbDeskTitle';h.textContent='الرئيسية';inn.insertBefore(h,inn.firstChild)}
+  new MutationObserver(title).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+}
+function title(){
+  var a=$('#bottomNav .bn-item.active'),t=$('#tbDeskTitle');if(!a||!t)return;
+  var s=a.querySelector('span');t.textContent=s?s.textContent.trim():(a.getAttribute('aria-label')||'');
+}
+var tries=0;
+function groups(){
+  var sheet=$('#bnSheet'),inner=$('.tb-side-inner');if(!sheet||!inner||inner.querySelector('.tb-side-label'))return;
+  var ds=sheet.querySelectorAll('details');
+  if(!ds.length){if(tries++<20)setTimeout(groups,400);return}
+  var o=10;
+  Array.prototype.forEach.call(ds,function(d){
+    var lab=document.createElement('div');lab.className='tb-side-label';lab.textContent=d.querySelector('summary').textContent.trim();lab.style.order=o;inner.appendChild(lab);
+    Array.prototype.forEach.call(d.querySelectorAll('[data-go]'),function(src){
+      var b=document.createElement('button');b.type='button';b.className='bn-item tb-side-more';b.dataset.go=src.dataset.go;b.style.order=o+1;
+      var sv=src.querySelector('svg');if(sv)b.appendChild(sv.cloneNode(true));
+      var sp=document.createElement('span');sp.textContent=src.textContent.trim();b.appendChild(sp);
+      b.addEventListener('click',function(){var s=sheet.querySelector('[data-go="'+src.dataset.go+'"]');if(s)s.click()});
+      inner.appendChild(b);
+    });o+=2;
+  });
+  title();
+}
+function init(){shell();setTimeout(groups,300);addEventListener('load',function(){setTimeout(groups,600)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+<style id="tb-lite-css">/* v237 الوضع الخفيف للموبايلات الضعيفة */
+html.tb-lite *,html.tb-lite *::before,html.tb-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
+html.tb-lite .joy-petals,html.tb-lite #tbRain,html.tb-lite #tbFx,html.tb-lite body[data-aur="on"]::after{display:none!important}
+html.tb-lite *{filter:none!important}
+html.tb-lite .bottom-nav{background:var(--surface)!important;box-shadow:0 -1px 0 var(--border,#ddd)!important}
+html.tb-lite .panel,html.tb-lite .tbw,html.tb-lite .tbw>*{background-color:var(--surface)!important}
+</style>
+<script id="tb-lite-js">(function(){
+var H=document.documentElement,KEY='tb_lite';
+function set(on){try{H.classList.toggle('tb-lite',!!on)}catch(e){}}
+function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+var s=stored();
+if(s==='1'){set(true);return}
+if(s==='0'){return}
+var m=navigator.deviceMemory,c=navigator.hardwareConcurrency;
+var weak=(m&&m<=4)||(c&&c<=4);
+if(weak){set(true);save('1');return}
+/* قياس فعلي للأداء: لو الإطارات بطيئة نفعّل الخفيف تلقائيًا */
+function probe(){
+  var n=0,slow=0,last=performance.now(),t0=last;
+  function f(t){
+    var d=t-last;last=t;n++;
+    if(d>50)slow++;
+    if(t-t0<3000&&!document.hidden){requestAnimationFrame(f)}
+    else{var fps=n/((t-t0)/1000);if(fps<40||slow>8){set(true);save('1')}else{save('0')}}
+  }
+  requestAnimationFrame(f);
+}
+addEventListener('load',function(){setTimeout(probe,1500)});
+window.tbLite=function(on){set(on);save(on?'1':'0')};
+})();</script>
 </body>
 </html>
