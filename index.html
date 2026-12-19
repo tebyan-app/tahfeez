@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v236 — شمس شتوية
+  تِبيان (Tibyan) — الإصدار v237 — شمس شتوية
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -106,10 +106,10 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 #tbTour h3{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--primary)}
 #tbTour p{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:var(--text)}
 #tbTour .tbt-row{display:flex;align-items:center;gap:10px}
-#tbTour .tbt-dots{display:flex;gap:6px;flex:1}
+#tbTour .tbt-dots{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:wrap}
 #tbTour .tbt-dots i{width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
 #tbTour .tbt-dots i.on{background:var(--gold);width:20px;border-radius:999px}
-#tbTour button{font:inherit;font-size:13.5px;font-weight:800;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--primary);color:var(--surface)}
+#tbTour button{flex-shrink:0;font:inherit;font-size:13.5px;font-weight:800;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--primary);color:var(--surface)}
 #tbTour button.skip{background:transparent;color:var(--muted);padding:8px 10px}
 #tbTour button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
@@ -9444,12 +9444,10 @@ function ptTick() {
     const fresh = Date.now() - ptBootAt > 4000 || late <= 30000;
     const prayerAllowed = ptPrayerEnabled(prev[0]);
     if (ptState.notify && prayerAllowed && fresh) {
-      if (late <= 90000) {
-        playAdhanSound(false);
-        triggerInAppAlert('موعد الصلاة', 'حان الآن موعد صلاة ' + name(prev[0]), 'prayerTimes', 'الذهاب للصلاة');
-      } else {
-        triggerInAppAlert('موعد الصلاة', 'دخل وقت صلاة ' + name(prev[0]) + ' من ' + arMinutes(Math.max(1, Math.round(late / 60000)), ptAr), 'prayerTimes', 'الذهاب للصلاة');
-      }
+      if (late <= 90000) playAdhanSound(false);
+      if (window.tbPrayerAlert) window.tbPrayerAlert(prev[0], +prev[1], late);
+      else if (late <= 90000) triggerInAppAlert('موعد الصلاة', 'حان الآن موعد صلاة ' + name(prev[0]), 'prayerTimes', 'الذهاب للصلاة');
+      else triggerInAppAlert('موعد الصلاة', 'دخل وقت صلاة ' + name(prev[0]) + ' من ' + arMinutes(Math.max(1, Math.round(late / 60000)), ptAr), 'prayerTimes', 'الذهاب للصلاة');
     }
   }
 }
@@ -12659,7 +12657,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v236', REL = 'شمس شتوية';
+  const VER = 'v237', REL = 'شمس شتوية';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -14657,5 +14655,100 @@ try{if(typeof THEMES!=='undefined'&&THEMES.clouds&&!THEMES.clouds.night){THEMES.
 if(location.hash==='#games'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var t=0;(function f(){t++;try{var my=document.getElementById('myGames');if(my){my.click();return}var g=document.querySelector('[data-go=pointsZone]');var pv=document.querySelector('[data-pv=games]');if(g&&pv){g.click();pv.click();return}}catch(e){}if(t<25)setTimeout(f,200)})()}
 })();
 </script>
+<style id="tb-pa-css">
+#tbPA{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,12,24,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#tbPA.open{display:flex;animation:tbPAfade .25s ease-out}
+#tbPA .pa{position:relative;width:100%;max-width:380px;border-radius:30px;padding:30px 22px 20px;color:#fff;text-align:center;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:tbPAup .4s cubic-bezier(.2,.9,.3,1.1)}
+#tbPA .pa::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.28),transparent 60%)}
+#tbPA[data-k="fajr"] .pa{background:linear-gradient(165deg,#1b1f4b,#5b3a7a 55%,#e58a7b)}
+#tbPA[data-k="dhuhr"] .pa{background:linear-gradient(165deg,#0a587c,#2a85b0 60%,#c9972f)}
+#tbPA[data-k="asr"] .pa{background:linear-gradient(165deg,#6e3a08,#b86f14 60%,#d9a24a)}
+#tbPA[data-k="maghrib"] .pa{background:linear-gradient(165deg,#3a1d5c,#b53f5e 55%,#ff9a56)}
+#tbPA[data-k="isha"] .pa{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 75% 20%,#fff,transparent),radial-gradient(1px 1px at 60% 60%,#fff,transparent),radial-gradient(1px 1px at 12% 70%,#fff,transparent),linear-gradient(165deg,#070f2b,#14305e 60%,#2b2f77)}
+#tbPA .pa-x{position:absolute;top:12px;inset-inline-start:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer}
+#tbPA .pa-ic{position:relative;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:rgba(255,255,255,.16)}
+#tbPA .pa-ic::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.45);animation:tbPApulse 2.2s ease-out infinite}
+#tbPA .pa-s{font-size:14px;opacity:.9;font-weight:700}
+#tbPA .pa-n{font-size:40px;font-weight:800;line-height:1.3;margin:2px 0;font-family:Cairo,Tajawal,system-ui,sans-serif}
+#tbPA .pa-t{display:inline-block;margin:4px 0 2px;padding:4px 16px;border-radius:999px;background:rgba(255,255,255,.2);font-weight:800;font-size:17px}
+#tbPA .pa-c{font-size:12.5px;opacity:.85;margin-top:4px}
+#tbPA .pa-d{margin:16px 6px 0;font-size:13.5px;line-height:1.9;opacity:.95;padding-top:12px;border-top:1px dashed rgba(255,255,255,.35)}
+#tbPA .pa-b{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+#tbPA .pa-b button{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:16px;padding:13px 10px;cursor:pointer;color:#fff;background:rgba(255,255,255,.2)}
+#tbPA .pa-b button.go{background:#fff;color:#4a1d3a}
+#tbPA .pa-r{display:flex;gap:10px}
+#tbPA .pa-r button{flex:1}
+#tbPA button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes tbPAfade{from{opacity:0}to{opacity:1}}
+@keyframes tbPAup{from{transform:translateY(30px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes tbPApulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){#tbPA .pa,#tbPA.open,#tbPA .pa-ic::after{animation:none}}
+</style>
+<div id="tbPA" role="alertdialog" aria-modal="true" aria-labelledby="tbPAn">
+  <div class="pa">
+    <button type="button" class="pa-x" id="tbPAx" aria-label="إغلاق">✕</button>
+    <div class="pa-ic" id="tbPAi" aria-hidden="true"></div>
+    <div class="pa-s" id="tbPAs"></div>
+    <div class="pa-n" id="tbPAn"></div>
+    <div class="pa-t" id="tbPAt"></div>
+    <div class="pa-c" id="tbPAc"></div>
+    <div class="pa-d">اللهم رب هذه الدعوة التامة والصلاة القائمة، آتِ محمدًا الوسيلة والفضيلة، وابعثه مقامًا محمودًا الذي وعدته</div>
+    <div class="pa-b">
+      <button type="button" class="go" id="tbPAgo">فتح المواقيت</button>
+      <div class="pa-r">
+        <button type="button" id="tbPAsnd">⏹ إيقاف الأذان</button>
+        <button type="button" id="tbPAsn">⏰ بعد ١٠ دقايق</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+/* v237: نافذة وقت الصلاة — تصميم لكل صلاة + إيقاف/تشغيل الأذان + تأجيل ١٠ دقايق */
+(function () {
+  const el = document.getElementById('tbPA'); if (!el) return;
+  const $ = id => document.getElementById(id);
+  const ICON = { fajr: '🌄', dhuhr: '☀️', asr: '🌤️', maghrib: '🌇', isha: '🌙' };
+  let poll = null, snooze = null;
+  const aud = () => document.getElementById('ptAdhanAudio');
+  function sndBtn() {
+    const b = $('tbPAsnd'), a = aud();
+    const has = (ptState.adhan || 'makkah') !== 'chime' && a;
+    b.style.display = has ? '' : 'none';
+    if (has) b.textContent = a.paused ? '▶ شغّل الأذان' : '⏹ إيقاف الأذان';
+  }
+  function close() {
+    el.classList.remove('open');
+    clearInterval(poll); poll = null;
+    try { stopAdhanSound(); } catch (e) {}
+  }
+  window.tbPrayerAlert = function (key, ts, late) {
+    const d = new Date(+ts);
+    el.dataset.k = ICON[key] ? key : 'dhuhr';
+    $('tbPAi').textContent = ICON[key] || '🕌';
+    const nm = ptName(key);
+    $('tbPAs').textContent = late > 90000 ? 'دخل وقت' : 'حان الآن موعد';
+    $('tbPAn').textContent = nm === 'الجمعة' ? 'صلاة الجمعة' : 'صلاة ' + nm;
+    $('tbPAt').textContent = ptFmt(d);
+    let city = ''; try { city = ptState.city === 'geo' ? (ptState.geo && ptState.geo.n) || 'موقعك' : PT_CITIES[ptState.city][0]; } catch (e) {}
+    $('tbPAc').textContent = late > 90000 ? 'من ' + arMinutes(Math.max(1, Math.round(late / 60000)), ptAr) + (city ? ' · ' + city : '') : (city ? 'بتوقيت ' + city : '');
+    el.classList.add('open');
+    sndBtn(); clearInterval(poll); poll = setInterval(sndBtn, 400);
+    try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+    setTimeout(() => { try { $('tbPAgo').focus({ preventScroll: true }); } catch (e) {} }, 50);
+    window.__tbPAkey = [key, ts];
+  };
+  $('tbPAx').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('open')) close(); });
+  $('tbPAgo').addEventListener('click', () => { close(); try { document.querySelector('.seg-tab[data-tab="prayerTimes"]')?.click(); } catch (e) {} });
+  $('tbPAsnd').addEventListener('click', () => { try { playAdhanSound(true); } catch (e) {} setTimeout(sndBtn, 150); });
+  $('tbPAsn').addEventListener('click', () => {
+    const k = window.__tbPAkey; close(); if (!k) return;
+    clearTimeout(snooze);
+    snooze = setTimeout(() => window.tbPrayerAlert(k[0], k[1], Date.now() - +k[1]), 10 * 60 * 1000);
+    try { showToast('هنذكّرك بعد ١٠ دقايق'); } catch (e) {}
+  });
+})();
+</script>
+
 </body>
 </html>
