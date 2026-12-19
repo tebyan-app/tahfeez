@@ -9,7 +9,7 @@
   notice without written permission is prohibited.
 -->
 <html lang="ar" dir="rtl">
-<head>
+<head><script>try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,v=localStorage.getItem('tb_lite');if(v==='1'||(v===null&&((m&&m<=4)||(c&&c<=4))))document.documentElement.classList.add('tb-lite')}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="author" content="Moamen Hasib">
 <meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
@@ -2592,6 +2592,206 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 </script>
 </head>
 <body>
+<!-- v243: شاشة الدخول وإنشاء الحساب (تصميم عضوي أخضر/ذهبي) -->
+<style id="tba-css">
+html.tba-open,html.tba-open body{overflow:hidden}
+#tbAuth{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:'Tajawal',system-ui,sans-serif;direction:rtl;color:#fff;
+ background:radial-gradient(1200px 700px at 85% 10%,#145a51 0,transparent 60%),radial-gradient(900px 600px at 10% 100%,#0c3f38 0,transparent 55%),#0a332e;overflow:auto}
+html.tba-open #tbAuth{display:flex}
+#tbAuth .tba-bk{position:absolute;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+#tbAuth .tba-card{position:relative;display:grid;grid-template-columns:minmax(340px,1fr) 1.25fr;width:min(1040px,100%);min-height:600px;border-radius:32px;overflow:hidden;background:#0f4a43;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#tbAuth .tba-form{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:48px 56px;gap:0}
+#tbAuth .tba-art{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;color:#0f4a43}
+#tbAuth .tba-blob{position:absolute;inset:0;width:100%;height:100%}
+#tbAuth .tba-blob-m{display:none}
+#tbAuth .tba-art-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 70px 32px 32px;text-align:center}
+#tbAuth .tba-art svg.ill{width:min(400px,86%);height:auto}
+#tbAuth .tba-brand{display:flex;align-items:center;gap:10px}
+#tbAuth .tba-brand img{width:44px;height:44px;border-radius:12px}
+#tbAuth .tba-brand b{font-family:'Cairo',sans-serif;font-weight:800;font-size:26px;line-height:1.2;color:#0f4a43}
+#tbAuth .tba-verse{font-family:'Amiri',serif;font-size:20px;color:#6a7a73;margin:0}
+#tbAuth h2{font-family:'Cairo',sans-serif;font-weight:800;font-size:34px;line-height:1.3;margin:0 0 22px}
+#tbAuth label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+#tbAuth .tba-in{position:relative}
+#tbAuth input{width:100%;box-sizing:border-box;height:48px;border-radius:24px;border:2px solid transparent;background:#0a3a34;color:#fff;font:inherit;font-size:16px;padding:0 20px;outline:none;transition:border-color .15s}
+#tbAuth input::placeholder{color:rgba(255,255,255,.55)}
+#tbAuth input:focus-visible{border-color:#d9a95a}
+#tbAuth .tba-eye{position:absolute;top:50%;left:8px;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.75);cursor:pointer;display:grid;place-items:center}
+#tbAuth .tba-eye:hover{background:rgba(255,255,255,.08)}
+#tbAuth .tba-eye:focus-visible,#tbAuth .tba-btn:focus-visible,#tbAuth .tba-link:focus-visible{outline:3px solid #d9a95a;outline-offset:2px}
+#tbAuth .tba-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tbAuth .tba-err{min-height:22px;margin:10px 4px 0;font-size:14px;color:#ffb4a8}
+#tbAuth .tba-btn{width:100%;height:50px;margin-top:8px;border:0;border-radius:25px;background:#b98a3e;color:#102d28;font-family:'Cairo',sans-serif;font-weight:800;font-size:18px;cursor:pointer;transition:background .15s,transform .1s}
+#tbAuth .tba-btn:hover{background:#c8983f}
+#tbAuth .tba-btn:active{transform:scale(.98)}
+#tbAuth .tba-btn[disabled]{opacity:.6;cursor:default}
+#tbAuth .tba-sw{margin:22px 0 0;text-align:center;font-size:15px;color:rgba(255,255,255,.85)}
+#tbAuth .tba-link{background:none;border:0;padding:4px 6px;color:#e8c27a;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+#tbAuth .tba-skip{display:block;margin:6px auto 0;color:rgba(255,255,255,.7);font-weight:500;font-size:14px}
+#tbAuth .tba-foot{position:absolute;bottom:14px;right:0;width:44%;text-align:center;font-size:12px;color:rgba(255,255,255,.5);z-index:2;pointer-events:none}
+#tbAuth [hidden]{display:none!important}
+@media (max-width:820px){
+ #tbAuth{padding:12px;align-items:flex-start}
+ #tbAuth .tba-card{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0;border-radius:26px;margin:auto 0}
+ #tbAuth .tba-art{order:-1;min-height:210px}
+ #tbAuth .tba-blob-d{display:none}
+ #tbAuth .tba-blob-m{display:block}
+ #tbAuth .tba-art-in{padding:18px 20px 46px;gap:4px}
+ #tbAuth .tba-art svg.ill{width:130px}
+ #tbAuth .tba-verse{display:none}
+ #tbAuth .tba-form{padding:4px 26px 34px}
+ #tbAuth .tba-foot{display:none}
+ #tbAuth h2{font-size:28px;margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){#tbAuth *{transition:none!important}}
+.tba-side{order:99;display:flex;gap:12px;margin-top:6px}
+.tba-sheet-row{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:10px 14px 4px;padding:14px;border:0;border-radius:16px;background:var(--surface-2);color:var(--primary);font:inherit;font-weight:700;cursor:pointer}
+.tba-sheet-row svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="tbAuth" role="dialog" aria-modal="true" aria-labelledby="tbaTitle">
+ <i class="tba-bk" style="width:260px;height:260px;top:-70px;right:-60px"></i>
+ <i class="tba-bk" style="width:140px;height:140px;bottom:40px;left:6%"></i>
+ <i class="tba-bk" style="width:90px;height:90px;top:18%;left:14%"></i>
+ <div class="tba-card">
+  <form class="tba-form" id="tbaForm" autocomplete="on" novalidate>
+   <h2 id="tbaTitle">تسجيل الدخول</h2>
+   <div id="tbaNameRow" hidden><label for="tbaName">الاسم</label>
+    <div class="tba-in"><input id="tbaName" name="name" type="text" autocomplete="name" placeholder="مثال: الشيخ أحمد"></div></div>
+   <label for="tbaUser">اسم المستخدم أو البريد</label>
+   <div class="tba-in"><input id="tbaUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="أدخل اسم المستخدم"></div>
+   <label for="tbaPass">كلمة المرور</label>
+   <div class="tba-in"><input id="tbaPass" name="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور">
+    <button type="button" class="tba-eye" id="tbaEye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   <div id="tbaPass2Row" hidden><label for="tbaPass2">تأكيد كلمة المرور</label>
+    <div class="tba-in"><input id="tbaPass2" name="password2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"></div></div>
+   <p class="tba-err" id="tbaErr" role="alert" aria-live="polite"></p>
+   <button class="tba-btn" id="tbaGo" type="submit">دخول</button>
+   <p class="tba-sw"><span id="tbaSwTxt">ليس لديك حساب؟</span><button type="button" class="tba-link" id="tbaSw">إنشاء حساب</button></p>
+   <button type="button" class="tba-link tba-skip" id="tbaSkip">المتابعة بدون حساب</button>
+  </form>
+  <div class="tba-art" aria-hidden="true">
+   <svg class="tba-blob tba-blob-d" viewBox="0 0 640 620" preserveAspectRatio="none"><path d="M0 0H470C380 70 540 150 470 250C400 350 520 430 440 520C410 555 430 590 450 620H0Z" fill="#fff"/><path d="M0 40H430C350 100 500 170 440 260C380 350 480 430 405 520" fill="none" stroke="#e7e1d3" stroke-width="2" opacity=".0"/></svg>
+   <svg class="tba-blob tba-blob-m" viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M0 0H400V150C340 205 270 128 200 162C130 196 66 140 0 188Z" fill="#fff"/></svg>
+   <div class="tba-art-in">
+    <div class="tba-brand"><img src="icon-192.png" alt=""><b>تِبيان</b></div>
+    <p class="tba-verse">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</p>
+    <svg class="ill" viewBox="0 0 360 300">
+     <ellipse cx="180" cy="262" rx="130" ry="14" fill="#0f4a43" opacity=".08"/>
+     <circle cx="180" cy="120" r="104" fill="#eaf6f2"/>
+     <circle cx="180" cy="120" r="74" fill="#d8ede6"/>
+     <path d="M180 38l6 14 15-3-8 13 12 10-15 3 1 15-11-10-11 10 1-15-15-3 12-10-8-13 15 3z" fill="#b98a3e" opacity=".9" transform="translate(0 -6) scale(1)"/>
+     <path d="M180 210C150 192 108 192 78 208V118c30-16 72-16 102 2z" fill="#fff" stroke="#0f4a43" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M180 210c30-18 72-18 102-2V118c-30-16-72-16-102 2z" fill="#f6efdd" stroke="#0f4a43" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M180 120v90" stroke="#0f4a43" stroke-width="5"/>
+     <g stroke="#1a9a85" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M96 138c24-8 50-8 70 0"/><path d="M96 156c24-8 50-8 70 0"/><path d="M96 174c24-8 50-8 70 0"/></g>
+     <g stroke="#b98a3e" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M196 138c20-8 46-8 70 0"/><path d="M196 156c20-8 46-8 70 0"/><path d="M196 174c20-8 46-8 70 0"/></g>
+     <g fill="none" stroke="#1a9a85" stroke-width="4" stroke-linecap="round"><path d="M290 250c-6-40 2-70 22-96"/><path d="M296 214c14-4 24-14 26-26"/><path d="M292 232c-14-2-24-10-28-22"/></g>
+     <g fill="#2e8b6e"><path d="M322 188c-12 2-22 10-26 26 14 0 24-8 26-26z"/><path d="M264 210c12 0 22 8 28 22-14 2-26-6-28-22z"/></g>
+     <g transform="translate(312 150)"><g fill="#fff" stroke="#c9b27a" stroke-width="1.5"><ellipse cx="0" cy="-9" rx="5" ry="8"/><ellipse cx="0" cy="-9" rx="5" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="5" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="5" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="5" ry="8" transform="rotate(288)"/></g><circle r="3.4" fill="#b98a3e"/></g>
+     <g transform="translate(270 196) scale(.8)"><g fill="#fff" stroke="#c9b27a" stroke-width="1.5"><ellipse cx="0" cy="-9" rx="5" ry="8"/><ellipse cx="0" cy="-9" rx="5" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="5" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="5" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="5" ry="8" transform="rotate(288)"/></g><circle r="3.4" fill="#b98a3e"/></g>
+    </svg>
+   </div>
+  </div>
+  <div class="tba-foot">© ٢٠٢٦ تِبيان</div>
+ </div>
+</div>
+<script id="tba-js">(function(){
+var de=document.documentElement,$=function(i){return document.getElementById(i)};
+var UK='tbAuthUsers',SK='tbAuthSession',mode='login';
+function rd(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
+function hash(pw,salt){
+ var s=salt+':'+pw;
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex)}
+ var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve('x'+(h>>>0).toString(16));
+}
+function salt(){try{var a=new Uint8Array(8);crypto.getRandomValues(a);return hex(a)}catch(e){return String(Date.now())+Math.random().toString(16).slice(2)}}
+function norm(u){return String(u||'').trim().toLowerCase()}
+function err(m){$('tbaErr').textContent=m||''}
+function show(){de.classList.add('tba-open')}
+function hide(){de.classList.remove('tba-open')}
+function setMode(m){
+ mode=m;var reg=m==='register';
+ $('tbaTitle').textContent=reg?'إنشاء حساب':'تسجيل الدخول';
+ $('tbaNameRow').hidden=!reg;$('tbaPass2Row').hidden=!reg;
+ $('tbaGo').textContent=reg?'إنشاء الحساب':'دخول';
+ $('tbaSwTxt').textContent=reg?'عندك حساب؟':'ليس لديك حساب؟';
+ $('tbaSw').textContent=reg?'تسجيل الدخول':'إنشاء حساب';
+ $('tbaPass').autocomplete=reg?'new-password':'current-password';
+ $('tbaPass').placeholder=reg?'٦ أحرف على الأقل':'أدخل كلمة المرور';
+ err('');
+}
+function session(){return rd(SK,null)}
+function enter(u,remember){
+ wr(SK,{id:u.id,name:u.name,at:Date.now()});
+ de.classList.add('tba-in');hide();
+ try{window.dispatchEvent(new CustomEvent('tb-auth',{detail:{name:u.name}}))}catch(e){}
+ try{if(window.showToast)showToast('أهلًا '+u.name)}catch(e){}
+}
+function sub(e){
+ e.preventDefault();err('');
+ var id=norm($('tbaUser').value),pw=$('tbaPass').value,users=rd(UK,{}),btn=$('tbaGo');
+ if(!id){err('اكتب اسم المستخدم أو البريد.');$('tbaUser').focus();return}
+ if(!pw){err('اكتب كلمة المرور.');$('tbaPass').focus();return}
+ btn.disabled=true;
+ if(mode==='register'){
+  var nm=$('tbaName').value.trim();
+  if(!nm){err('اكتب اسمك.');btn.disabled=false;$('tbaName').focus();return}
+  if(pw.length<6){err('كلمة المرور لازم تكون ٦ أحرف على الأقل.');btn.disabled=false;return}
+  if(pw!==$('tbaPass2').value){err('كلمتا المرور غير متطابقتين.');btn.disabled=false;return}
+  if(users[id]){err('اسم المستخدم هذا مستخدم من قبل. جرّب اسمًا آخر أو سجّل الدخول.');btn.disabled=false;return}
+  var sl=salt();
+  hash(pw,sl).then(function(h){
+   users[id]={id:id,name:nm,salt:sl,hash:h,created:Date.now()};
+   if(!wr(UK,users)){err('تعذّر حفظ الحساب على هذا الجهاز. تأكد من مساحة التخزين.');btn.disabled=false;return}
+   btn.disabled=false;enter(users[id]);
+  });
+ }else{
+  var u=users[id];
+  if(!u){err('اسم المستخدم أو كلمة المرور غير صحيحة.');btn.disabled=false;return}
+  hash(pw,u.salt).then(function(h){
+   btn.disabled=false;
+   if(h!==u.hash){err('اسم المستخدم أو كلمة المرور غير صحيحة.');return}
+   enter(u);
+  });
+ }
+}
+$('tbaForm').addEventListener('submit',sub);
+$('tbaSw').addEventListener('click',function(){setMode(mode==='login'?'register':'login')});
+$('tbaEye').addEventListener('click',function(){
+ var p=$('tbaPass'),on=p.type==='password';p.type=on?'text':'password';
+ this.setAttribute('aria-label',on?'إخفاء كلمة المرور':'إظهار كلمة المرور');
+});
+$('tbaSkip').addEventListener('click',function(){try{localStorage.setItem('tbaSkip','1')}catch(e){}hide()});
+window.tbLogout=function(){
+ try{localStorage.removeItem(SK);localStorage.removeItem('tbaSkip')}catch(e){}
+ de.classList.remove('tba-in');$('tbaPass').value='';$('tbaPass2').value='';setMode('login');show();
+};
+window.tbAuthUser=function(){return session()};
+var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>';
+function lbl(){var u=session();return u?'تسجيل الخروج':'تسجيل الدخول'}
+function navSync(){Array.prototype.forEach.call(document.querySelectorAll('.tba-nav'),function(b){var sp=b.querySelector('span');if(sp)sp.textContent=lbl();var u=session();b.title=u?('الحساب: '+u.name):''})}
+function act(){if(session()){window.tbLogout()}else{try{localStorage.removeItem('tbaSkip')}catch(e){}setMode(Object.keys(rd(UK,{})).length?'login':'register');show()}}
+function mkBtn(cls){var b=document.createElement('button');b.type='button';b.className=cls+' tba-nav';b.innerHTML=ICON+'<span></span>';b.addEventListener('click',function(){var sh=document.getElementById('bnSheet');if(sh&&!sh.hidden){var bd=document.getElementById('bnBackdrop');if(bd)bd.click()}act()});return b}
+var tries=0;
+function place(){
+ var inner=document.querySelector('.tb-side-inner'),sh=document.getElementById('bnSheet');
+ if(sh&&!sh.querySelector('.tba-nav'))sh.appendChild(mkBtn('tba-sheet-row'));
+ if(inner&&inner.querySelector('.tb-side-label')&&!inner.querySelector('.tba-nav')){var sb=mkBtn('bn-item tb-side-more tba-side');sb.style.order=99;inner.appendChild(sb)}
+ navSync();
+ if(tries++<30&&!(inner&&inner.querySelector('.tba-nav')))setTimeout(place,400);
+}
+window.addEventListener('tb-auth',navSync);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
+/* أول فتح: لو مفيش جلسة محفوظة ولا تخطّي في الجلسة دي، نعرض الشاشة */
+var skipped=false;try{skipped=localStorage.getItem('tbaSkip')==='1'}catch(e){}
+if(session()){de.classList.add('tba-in')}
+else if(!skipped){
+ setMode(Object.keys(rd(UK,{})).length?'login':'register');show();
+}
+})();</script>
+
 
 <div class="ptr-indicator" id="ptrIndicator" aria-hidden="true">
   <div class="ptr-bubble" id="ptrBubble">
@@ -2725,6 +2925,7 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="teacherZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>المعلم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="hisnZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg>حصن المسلم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg>المصحف</button>
+
   </nav>
 
 
@@ -14818,5 +15019,181 @@ try{if(typeof THEMES!=='undefined'&&THEMES.clouds&&!THEMES.clouds.night){THEMES.
 if(location.hash==='#games'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var t=0;(function f(){t++;try{var my=document.getElementById('myGames');if(my){my.click();return}var g=document.querySelector('[data-go=pointsZone]');var pv=document.querySelector('[data-pv=games]');if(g&&pv){g.click();pv.click();return}}catch(e){}if(t<25)setTimeout(f,200)})()}
 })();
 </script>
+<style id="tb-liquid-css">/* v238 شريط تنقل «سائل» */
+@property --nx{syntax:'<length>';inherits:true;initial-value:0px}
+html body nav.bottom-nav.bn-liquid#bottomNav{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
+.bn-liquid#bottomNav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--surface);box-sizing:border-box;
+  -webkit-mask-image:radial-gradient(circle 34px at var(--nx) 12px,transparent 33.2px,#000 34.4px);mask-image:radial-gradient(circle 34px at var(--nx) 12px,transparent 33.2px,#000 34.4px);
+  filter:drop-shadow(0 0 1px rgba(0,0,0,.22)) drop-shadow(0 -3px 8px rgba(0,0,0,.10))}
+.bn-liquid#bottomNav.bn-anim{transition:--nx .4s cubic-bezier(.3,1.12,.5,1)}
+.bn-liquid#bottomNav .bn-quick{position:relative;z-index:5}
+.bn-liquid#bottomNav .bn-item:not(.active){position:relative;z-index:4}
+.bn-liquid#bottomNav .bn-item span{display:none!important}
+.bn-liquid#bottomNav .bn-item.active svg{opacity:0!important;background:transparent!important;box-shadow:none!important}
+.bn-bubble{position:absolute;z-index:3;top:-13px;left:var(--nx);width:50px;height:50px;margin-left:-25px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  background:var(--surface);color:var(--primary);box-shadow:0 5px 12px rgba(0,0,0,.18)}
+.bn-bubble svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:bnPop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bnPop{from{transform:scale(.4) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bn-liquid#bottomNav.bn-anim{transition:none}.bn-bubble svg{animation:none}}
+</style>
+<script id="tb-liquid-js">(function(){
+var nav,bub,last=null,t;
+function pos(anim){
+  if(!nav)return;var a=nav.querySelector('.bn-item.active');if(!a)return;
+  var nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();if(!nr.width||!ar.width)return;
+  nav.style.setProperty('--nx',(ar.left-nr.left+ar.width/2).toFixed(1)+'px');
+  var s=a.querySelector('svg');var key=a.dataset.go;
+  if(key!==last&&s){bub.innerHTML='';bub.appendChild(s.cloneNode(true));last=key}
+}
+function init(){
+  nav=document.getElementById('bottomNav');if(!nav)return;
+  try{if(localStorage.getItem('tb_liquid')==='0')return}catch(e){}
+  bub=document.createElement('span');bub.className='bn-bubble';bub.setAttribute('aria-hidden','true');nav.appendChild(bub);
+  pos();nav.classList.add('bn-liquid');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){nav.classList.add('bn-anim')})});
+  new MutationObserver(function(){pos()}).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',function(){clearTimeout(t);t=setTimeout(pos,80)});
+  addEventListener('orientationchange',function(){setTimeout(pos,300)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){pos()});
+  addEventListener('load',function(){setTimeout(pos,300)});
+  window.tbLiquid=function(on){try{localStorage.setItem('tb_liquid',on?'1':'0')}catch(e){}location.reload()};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+<style id="tb-desk-css">/* v242 تخطيط الويب (شاشات عريضة) */
+#tbShell{display:contents}
+.tb-side-brand,.tb-side-label,.tb-side-more,#tbDeskTitle{display:none}
+@media (min-width:1100px){
+html body{--tbd-panel:var(--bg,#f4f1e8)}
+html body{display:grid!important;grid-template-columns:276px minmax(0,1fr);grid-template-rows:auto;align-items:stretch;gap:0;max-width:1760px;margin-inline:auto!important;padding:20px!important;min-height:100vh;
+  background:color-mix(in srgb,var(--primary,#0f4a43) 16%,var(--tbd-panel))!important;background-attachment:fixed!important}
+body.night-mode{background:color-mix(in srgb,var(--primary,#0f4a43) 10%,#000)!important}
+#tbShell{display:block;grid-column:2;grid-row:1;min-width:0;background:var(--tbd-panel);border-start-end-radius:32px;border-end-end-radius:32px;box-shadow:0 24px 60px rgba(10,30,28,.16);position:relative}
+/* القائمة الجانبية */
+html body nav.bottom-nav#bottomNav,html body nav.bottom-nav.bn-liquid#bottomNav{position:relative!important;inset:auto!important;grid-column:1;grid-row:1;width:auto!important;height:auto!important;margin:0!important;padding:0!important;display:block!important;z-index:5;
+  border-start-start-radius:32px!important;border-end-start-radius:32px!important;border-radius:0 0 0 0;border-start-start-radius:32px!important;border-end-start-radius:32px!important;
+  background:color-mix(in srgb,var(--primary,#0f4a43) 84%,#000)!important;box-shadow:0 24px 60px rgba(10,30,28,.16)!important;color:#fff}
+body.night-mode nav.bottom-nav#bottomNav,body.night-mode nav.bottom-nav.bn-liquid#bottomNav{background:color-mix(in srgb,var(--primary,#0f4a43) 32%,#0a1412)!important}
+.bn-liquid#bottomNav::before,.bn-bubble{display:none!important}
+.tb-side-inner{position:sticky;top:0;max-height:100vh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding:20px 0 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.tb-side-brand{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 18px 12px;text-align:center;order:0}
+.tb-side-brand img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--gold,#b98a3e);box-shadow:0 0 0 5px rgba(255,255,255,.08)}
+.tb-side-brand b{font-size:20px;font-weight:800;color:#fff;margin-top:6px}
+.tb-side-brand small{font-size:12px;color:rgba(255,255,255,.62);line-height:1.6}
+html body #bottomNav .bn-item{order:1;flex:none;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:13px;width:auto;margin:2px 14px 2px 14px;padding:9px 16px;border-radius:15px;
+  color:rgba(255,255,255,.8);font-size:14.5px;font-weight:700;text-align:start;background:transparent;transition:background-color .2s}
+html body #bottomNav .bn-item:hover{background:rgba(255,255,255,.09);color:#fff}
+html body #bottomNav .bn-item svg{width:21px;height:21px;padding:0;border-radius:0;background:transparent;opacity:1}
+html body nav#bottomNav.bn-liquid .bn-item span,html body #bottomNav .bn-item span{display:inline!important;max-width:none;overflow:visible}
+html body nav#bottomNav.bn-liquid .bn-item.active svg{opacity:1!important;background:transparent!important}
+html body #bottomNav .bn-item:not(.active) span{display:inline!important}
+html body #bottomNav .bn-item:not(.active) svg{padding:0}
+html body #bottomNav .bn-item.active{background:var(--tbd-panel)!important;color:var(--primary,#0f4a43)!important;margin-inline-end:0;border-start-end-radius:0;border-end-end-radius:0;border-start-start-radius:22px;border-end-start-radius:22px;padding-inline-end:30px;font-weight:800}
+html body #bottomNav .bn-item.active svg{opacity:1!important;background:transparent!important;box-shadow:none!important;color:var(--primary,#0f4a43)}
+html body #bottomNav .bn-item.active::before,html body #bottomNav .bn-item.active::after{content:""!important;position:absolute;left:0;width:22px;height:22px;display:block!important;background-size:auto;z-index:1;transform:none;top:auto;right:auto;border:0;box-shadow:none;animation:none}
+html body #bottomNav .bn-item.active::before{top:-22px;background:radial-gradient(circle at 100% 0,transparent 21.5px,var(--tbd-panel) 22px)!important}
+html body #bottomNav .bn-item.active::after{bottom:-22px;background:radial-gradient(circle at 100% 100%,transparent 21.5px,var(--tbd-panel) 22px)!important}
+.tb-side-label{display:block;order:10;padding:18px 30px 4px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--gold,#c9a24a)}
+.tb-side-more{display:flex;order:11;border:0;cursor:pointer;font-family:inherit}
+html body #bottomNav .bn-quick{order:99;position:sticky!important;bottom:10px;z-index:3;margin:auto 16px 4px!important;margin-top:14px!important;width:auto!important;height:50px!important;border-radius:16px!important;display:flex!important;align-items:center;justify-content:center;gap:9px;
+  background:var(--gold,#b98a3e)!important;color:#1d1a12!important;box-shadow:0 8px 18px rgba(0,0,0,.25)!important}
+html body #bottomNav .bn-quick::after{content:"إجراء سريع";font-weight:800;font-size:14.5px}
+html body #bottomNav .bn-quick svg{width:20px;height:20px;stroke-width:2.4}
+/* الشريط العلوي */
+html body #tbShell .app-header{position:sticky;top:0;z-index:20;background:var(--tbd-panel)!important;background-image:none!important;box-shadow:none!important;border:0!important;padding:0!important;border-start-end-radius:32px;color:var(--text,#1c2a26)}
+html body .app-header::before,html body .app-header::after{display:none!important}
+.app-header .brand{display:none!important}
+.app-header-inner{max-width:none!important;display:flex;align-items:center;justify-content:space-between;padding:22px 34px 10px!important}
+#tbDeskTitle{display:block;margin:0;font-size:26px;font-weight:800;color:var(--text,#1c2a26)}
+.app-header .header-tools{display:flex;align-items:center;gap:12px}
+.app-header .clock-block{color:var(--text,#1c2a26);text-align:end}
+.app-header .clock-block *{color:inherit!important}
+.app-header .icon-btn{background:var(--surface,#fff)!important;color:var(--primary,#0f4a43)!important;border:1px solid var(--border,#e6dcc3)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important;border-radius:14px}
+/* المحتوى */
+html body #tbShell main{max-width:none!important;padding:6px 34px 34px!important;margin:0!important}
+#homeScreen{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+#tbWidgets{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 22px;align-items:start;max-width:none!important;width:100%!important}
+#tbWidgets>.tbw-head,#tbWidgets>.tbw-rail,#tbWidgets>.tb-todaycard,#tbWidgets>.tb-backup{grid-column:1/-1}
+#tbWidgets>#tbwNS,#tbWidgets>.tbw-clock,#tbWidgets>.tb-quick{grid-column:1}
+#tbWidgets>#tbwPr{grid-column:2;grid-row:2/span 4}
+#qaMenu{inset:auto auto 90px auto!important;right:304px!important}
+#saveStatus{padding-inline:34px}
+}
+</style>
+<script id="tb-desk-js">(function(){
+function $(s,r){return (r||document).querySelector(s)}
+function shell(){
+  var nav=$('#bottomNav'),hdr=$('.app-header'),main=$('main');
+  if(!nav||!hdr||!main||$('#tbShell'))return;
+  var sh=document.createElement('div');sh.id='tbShell';
+  hdr.parentNode.insertBefore(sh,hdr);sh.appendChild(hdr);sh.appendChild(main);
+  var f=$('#saveStatus');if(f){var nx=f.nextElementSibling;sh.appendChild(f);if(nx&&nx.tagName==='DIV'&&!nx.id&&!nx.className)sh.appendChild(nx)}
+  var inner=document.createElement('div');inner.className='tb-side-inner';
+  var verse=$('#quranVerseBanner');
+  var br=document.createElement('div');br.className='tb-side-brand';
+  br.innerHTML='<img src="icon-192.png" alt=""><b>تِبيان</b><small>'+(verse?verse.textContent:'')+'</small>';
+  inner.appendChild(br);
+  Array.prototype.slice.call(nav.children).forEach(function(c){if(!c.classList.contains('bn-bubble'))inner.appendChild(c)});
+  nav.insertBefore(inner,nav.firstChild);
+  var inn=$('.app-header-inner');if(inn){var h=document.createElement('h1');h.id='tbDeskTitle';h.textContent='الرئيسية';inn.insertBefore(h,inn.firstChild)}
+  new MutationObserver(title).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+}
+function title(){
+  var a=$('#bottomNav .bn-item.active'),t=$('#tbDeskTitle');if(!a||!t)return;
+  var s=a.querySelector('span');t.textContent=s?s.textContent.trim():(a.getAttribute('aria-label')||'');
+}
+var tries=0;
+function groups(){
+  var sheet=$('#bnSheet'),inner=$('.tb-side-inner');if(!sheet||!inner||inner.querySelector('.tb-side-label'))return;
+  var ds=sheet.querySelectorAll('details');
+  if(!ds.length){if(tries++<20)setTimeout(groups,400);return}
+  var o=10;
+  Array.prototype.forEach.call(ds,function(d){
+    var lab=document.createElement('div');lab.className='tb-side-label';lab.textContent=d.querySelector('summary').textContent.trim();lab.style.order=o;inner.appendChild(lab);
+    Array.prototype.forEach.call(d.querySelectorAll('[data-go]'),function(src){
+      var b=document.createElement('button');b.type='button';b.className='bn-item tb-side-more';b.dataset.go=src.dataset.go;b.style.order=o+1;
+      var sv=src.querySelector('svg');if(sv)b.appendChild(sv.cloneNode(true));
+      var sp=document.createElement('span');sp.textContent=src.textContent.trim();b.appendChild(sp);
+      b.addEventListener('click',function(){var s=sheet.querySelector('[data-go="'+src.dataset.go+'"]');if(s)s.click()});
+      inner.appendChild(b);
+    });o+=2;
+  });
+  title();
+}
+function init(){shell();setTimeout(groups,300);addEventListener('load',function(){setTimeout(groups,600)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+<style id="tb-lite-css">/* v237 الوضع الخفيف للموبايلات الضعيفة */
+html.tb-lite *,html.tb-lite *::before,html.tb-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
+html.tb-lite .joy-petals,html.tb-lite #tbRain,html.tb-lite #tbFx,html.tb-lite body[data-aur="on"]::after{display:none!important}
+html.tb-lite *{filter:none!important}
+html.tb-lite .bottom-nav{background:var(--surface)!important;box-shadow:0 -1px 0 var(--border,#ddd)!important}
+html.tb-lite .panel,html.tb-lite .tbw,html.tb-lite .tbw>*{background-color:var(--surface)!important}
+</style>
+<script id="tb-lite-js">(function(){
+var H=document.documentElement,KEY='tb_lite';
+function set(on){try{H.classList.toggle('tb-lite',!!on)}catch(e){}}
+function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+var s=stored();
+if(s==='1'){set(true);return}
+if(s==='0'){return}
+var m=navigator.deviceMemory,c=navigator.hardwareConcurrency;
+var weak=(m&&m<=4)||(c&&c<=4);
+if(weak){set(true);save('1');return}
+/* قياس فعلي للأداء: لو الإطارات بطيئة نفعّل الخفيف تلقائيًا */
+function probe(){
+  var n=0,slow=0,last=performance.now(),t0=last;
+  function f(t){
+    var d=t-last;last=t;n++;
+    if(d>50)slow++;
+    if(t-t0<3000&&!document.hidden){requestAnimationFrame(f)}
+    else{var fps=n/((t-t0)/1000);if(fps<40||slow>8){set(true);save('1')}else{save('0')}}
+  }
+  requestAnimationFrame(f);
+}
+addEventListener('load',function(){setTimeout(probe,1500)});
+window.tbLite=function(on){set(on);save(on?'1':'0')};
+})();</script>
 </body>
 </html>
