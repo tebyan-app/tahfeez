@@ -1,5 +1,5 @@
-/* تِبيان v160 — © 2026 Moamen Hasib — جميع الحقوق محفوظة. يُمنع النسخ أو إعادة التوزيع دون إذن كتابي. */
-const CACHE = 'tibyan-v235';
+/* تِبيان v236 — © 2026 Moamen Hasib — جميع الحقوق محفوظة. يُمنع النسخ أو إعادة التوزيع دون إذن كتابي. */
+const CACHE = 'tibyan-v236';
 const FILES = ['./', 'index.html', 'student.html', 'stories.html', 'games.html', 'card.html', 'kawaii.js', 'icons.js', 'student.webmanifest', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/Cairo-Bold.woff', 'fonts/Cairo-ExtraBold.woff',
   'fonts/Tajawal-Regular.woff', 'fonts/Tajawal-Medium.woff', 'fonts/Tajawal-Bold.woff', 'fonts/Tajawal-ExtraBold.woff',
@@ -24,7 +24,16 @@ self.addEventListener('fetch', e => {
         const res = await Promise.race([netP, new Promise(r => setTimeout(() => r(null), 1200))]);
         if (res) return res;
       } catch (err) {}
-      try { e.waitUntil(netP.catch(() => {})); } catch (err) {}
+      /* v236: لو فتحنا من النسخة المخزّنة بسبب بطء النت، نقارنها بالنسخة الجديدة بعد وصولها ونبلّغ الصفحة تعرض زر «تحديث الآن» بدل ما يفضل الشكل القديم من غير ما حد يعرف */
+      try {
+        e.waitUntil(netP.then(async fresh => {
+          if (!fresh) return;
+          const [a, b] = await Promise.all([hit.clone().text(), fresh.clone().text()]);
+          if (a === b) return;
+          const cs = await self.clients.matchAll({ type: 'window' });
+          cs.forEach(c => c.postMessage({ type: 'tb-fresh' }));
+        }).catch(() => {}));
+      } catch (err) {}
       return hit;
     })());
     return;

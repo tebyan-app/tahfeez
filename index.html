@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v195 — شمس شتوية
+  تِبيان (Tibyan) — الإصدار v236 — شمس شتوية
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -9989,6 +9989,8 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' || w.state === 'activated') flag(); });
     });
     navigator.serviceWorker.addEventListener('controllerchange', flag);
+    /* v236: الـ SW فتح النسخة المخزّنة لأن النت بطيء، ثم وصلت نسخة أحدث — نعرض بانر التحديث */
+    navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.type === 'tb-fresh') { updated = true; tbShowUpdateBanner(); } });
     /* الفحص عند فتح التطبيق وعند الرجوع إليه فقط (بدون فحص دوري) */
     const check = () => { try { reg.update().catch(() => {}); } catch (e) {} };
     check();
@@ -12657,7 +12659,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v195', REL = 'شمس شتوية';
+  const VER = 'v236', REL = 'شمس شتوية';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
