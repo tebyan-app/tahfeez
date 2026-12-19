@@ -15019,7 +15019,7 @@ try{if(typeof THEMES!=='undefined'&&THEMES.clouds&&!THEMES.clouds.night){THEMES.
 if(location.hash==='#games'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var t=0;(function f(){t++;try{var my=document.getElementById('myGames');if(my){my.click();return}var g=document.querySelector('[data-go=pointsZone]');var pv=document.querySelector('[data-pv=games]');if(g&&pv){g.click();pv.click();return}}catch(e){}if(t<25)setTimeout(f,200)})()}
 })();
 </script>
-<style id="tb-liquid-css">/* v245 شريط تنقل «سائل» — نتوء منحني بيتمدد وبينزلق بين الأيقونات (متحكَّم فيه بالجافاسكربت عشان يشتغل على كل الأجهزة) */
+<style id="tb-liquid-css">/* v246 شريط تنقل «سائل» — نتوء منحني بيتمدد وبينزلق بين الأيقونات (متحكَّم فيه بالجافاسكربت عشان يشتغل على كل الأجهزة) */
 html body nav.bottom-nav.bn-liquid#bottomNav{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
 .bn-liquid#bottomNav::before{display:none!important}
 .bn-shape{position:absolute;left:0;top:0;z-index:-1;overflow:visible;pointer-events:none;display:block;
@@ -15103,7 +15103,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #tbShell{display:contents}
 .tb-side-inner{display:contents}
 .tb-side-brand,.tb-side-label,.tb-side-more,#tbDeskTitle{display:none}
-@media (min-width:1100px){
+@media (min-width:900px){
 html body{--tbd-panel:var(--bg,#f4f1e8)}
 html body{display:grid!important;grid-template-columns:276px minmax(0,1fr);grid-template-rows:auto;align-items:stretch;gap:0;max-width:1760px;margin-inline:auto!important;padding:20px!important;min-height:100vh;
   background:color-mix(in srgb,var(--primary,#0f4a43) 16%,var(--tbd-panel))!important;background-attachment:fixed!important}
@@ -15202,6 +15202,13 @@ function groups(){
 }
 function init(){shell();setTimeout(groups,300);addEventListener('load',function(){setTimeout(groups,600)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+<style id="tb-fit-css">@media (min-width:900px){html body{min-height:calc(100vh / var(--tbz,1))!important}.tb-side-inner{max-height:calc(100vh / var(--tbz,1))!important}}</style>
+<script id="tb-fit-js">(function(){
+/* v246: وضع "موقع سطح المكتب" على الموبايل (~980px) يعرض نفس تصميم الكمبيوتر (عرض 1280) بالتصغير */
+var H=document.documentElement,W=1280;
+function fit(){try{var w=window.innerWidth;var z=(w>=900&&w<W)?(w/W):'';H.style.zoom=z;H.style.setProperty('--tbz',z||1)}catch(e){}}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
 })();</script>
 <style id="tb-lite-css">/* v237 الوضع الخفيف للموبايلات الضعيفة */
 html.tb-lite *,html.tb-lite *::before,html.tb-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
