@@ -1,5 +1,5 @@
-/* تِبيان v237 — © 2026 Moamen Hasib — جميع الحقوق محفوظة. يُمنع النسخ أو إعادة التوزيع دون إذن كتابي. */
-const CACHE = 'tibyan-v237';
+/* تِبيان v240 — © 2026 Moamen Hasib — جميع الحقوق محفوظة. يُمنع النسخ أو إعادة التوزيع دون إذن كتابي. */
+const CACHE = 'tibyan-v242';
 const FILES = ['./', 'index.html', 'student.html', 'stories.html', 'games.html', 'card.html', 'kawaii.js', 'icons.js', 'student.webmanifest', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/Cairo-Bold.woff', 'fonts/Cairo-ExtraBold.woff',
   'fonts/Tajawal-Regular.woff', 'fonts/Tajawal-Medium.woff', 'fonts/Tajawal-Bold.woff', 'fonts/Tajawal-ExtraBold.woff',
@@ -20,19 +20,18 @@ self.addEventListener('fetch', e => {
       netP.catch(() => {});
       const hit = (await caches.match(e.request, { ignoreSearch: true })) || (await caches.match('index.html'));
       if (!hit) return netP;
+      /* v240: مهلة الشبكة 1.2 ثانية زي v235 (v236 رفعتها لـ 4 ثواني فكل صفحة كانت بتستنى لحد 4 ثواني لو النت بطيء فيبان إن التطبيق هنج) */
       try {
         const res = await Promise.race([netP, new Promise(r => setTimeout(() => r(null), 1200))]);
         if (res) return res;
       } catch (err) {}
-      /* v237: لو فتحنا من النسخة المخزّنة بسبب بطء النت، نقارنها بالنسخة الجديدة بعد وصولها ونبلّغ الصفحة تعرض زر «تحديث الآن» بدل ما يفضل الشكل القديم من غير ما حد يعرف */
-      const hitCopy = hit.clone();
+      /* خدمنا النسخة المخزّنة لأن الشبكة بطيئة — لو النسخة الجديدة اختلفت (بالـ ETag/الحجم بدون قراءة الصفحة كلها) نبلّغ الصفحة تعرض بانر «تحديث» */
       try {
-        e.waitUntil(netP.then(async fresh => {
-          if (!fresh) return;
-          const [a, b] = await Promise.all([hitCopy.text(), fresh.clone().text()]);
-          if (a === b) return;
-          const cs = await self.clients.matchAll({ type: 'window' });
-          cs.forEach(c => c.postMessage({ type: 'tb-fresh' }));
+        const sig = r => r ? (r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length') || '') : '';
+        const old = sig(hit);
+        e.waitUntil(netP.then(async res => {
+          if (!res || !res.ok || !old) return;
+          if (sig(res) && sig(res) !== old) { const cs = await self.clients.matchAll(); cs.forEach(c => c.postMessage({ type: 'tb-updated' })); }
         }).catch(() => {}));
       } catch (err) {}
       return hit;
