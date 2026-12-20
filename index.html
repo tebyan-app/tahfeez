@@ -7791,16 +7791,18 @@ const DRIVE_FILE_KEY = 'quran_platform_drive_fileid_v1';
 /* v122: لتفعيل رفع Google Drive ضع هنا Client ID (من Google Cloud Console). يبقى الخيار مخفيًا وهو فارغ. */
 const DRIVE_CLIENT_ID = '';
 const BACKUP_SKIP = [DIRTY_KEY, DRIVE_FILE_KEY, 'quran_platform_ui_lang_v1', 'quran_platform_water_pos_v1', 'quran_platform_last_water_alert_v1', 'quran_platform_water_count_v1', LAST_BACKUP_KEY, 'quran_platform_theme_v1', 'quran_platform_pin_v1', 'quran_platform_ptcache_v1', 'quran_platform_ptcache_v2'];
+/* v251: مفاتيح بيانات المعلم ببادئة مختلفة، لازم تدخل في النسخة الاحتياطية وإلا تضيع عند الاستعادة على جهاز جديد */
+const BACKUP_EXTRA = ['tb_intents', 'tb_tk_local', 'tb_board', 'tb_hj_off', 'tb_pay_remind_day', 'tbk_gender'];
 
 function collectAppStorage() {
   const out = {};
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('quran_platform_')) out[k] = localStorage.getItem(k);
+      if (k && (k.startsWith('quran_platform_') || BACKUP_EXTRA.includes(k))) out[k] = localStorage.getItem(k);
     }
   } catch (e) {
-    Object.keys(memoryStore).forEach(k => { if (k.startsWith('quran_platform_')) out[k] = memoryStore[k]; });
+    Object.keys(memoryStore).forEach(k => { if (k.startsWith('quran_platform_') || BACKUP_EXTRA.includes(k)) out[k] = memoryStore[k]; });
   }
   BACKUP_SKIP.forEach(k => delete out[k]);
   return out;
@@ -7950,10 +7952,12 @@ function importBackup(event) {
       if (!(await tbConfirm('سيتم استبدال كل البيانات الحالية بمحتوى النسخة الاحتياطية. هل تريد المتابعة؟', 'استبدال'))) { event.target.value = ''; return; }
       if (parsed.storage && typeof parsed.storage === 'object') {
         Object.keys(collectAppStorage()).forEach(k => {
-          try { localStorage.removeItem(k); } catch (e) { delete memoryStore[k]; }
-        });
+/* نسخة قديمة ما فيهاش المفاتيح الإضافية: ما نمسحش الموجود عندك */
+if (BACKUP_EXTRA.includes(k) && !(k in parsed.storage)) return;
+try { localStorage.removeItem(k); } catch (e) { delete memoryStore[k]; }
+});
         Object.entries(parsed.storage).forEach(([k, v]) => {
-          if (k.startsWith('quran_platform_') && !BACKUP_SKIP.includes(k) && typeof v === 'string') safeStorageSet(k, v);
+          if ((k.startsWith('quran_platform_') || BACKUP_EXTRA.includes(k)) && !BACKUP_SKIP.includes(k) && typeof v === 'string') safeStorageSet(k, v);
         });
       } else {
         const planArr = (parsed.recitationPlan || []).map(r =>
@@ -8690,6 +8694,104 @@ function toArNum(val) {
   return String(val).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 }
 
+/* ===== v251: ⚡ تحدّي الدقيقة — ٦٠ ثانية أسئلة منوّعة من نفس مولّدات الألعاب المراجَعة. كل ٣ صح متتالية +٤ ثوانٍ، والخطأ −٢ ثانية ===== */
+(function () {
+  if (typeof pxGamesView !== 'function' || typeof gmStart !== 'function') return;
+  const DUR = 60, BONUS = 4, PEN = 2, STREAK = 3, WIN = 8, BEST_KEY = 'blz_best';
+  const MEDALS = [[16, '🥇 ميدالية ذهبية'], [12, '🥈 ميدالية فضية'], [8, '🥉 ميدالية برونزية']];
+  const bestGet = () => { const n = parseInt(safeStorageGet(BEST_KEY) || '0', 10); return isNaN(n) ? 0 : n; };
+  let tm = 0, lastSec = -1;
+  const stop = () => { clearInterval(tm); tm = 0; };
+  const snd = k => { try { if (typeof gmSnd === 'function') gmSnd(k); } catch (e) {} };
+  function pool(g) {
+    const makers = [gmMakeQuiz, gmMakeLaqab, gmMakeStories, gmMakeTaj].filter(f => typeof f === 'function');
+    const fresh = [];
+    for (let r = 0; r < 3; r++) makers.forEach(f => {
+      try { f().forEach(q => { const k = q.q + '|' + q.a + '|' + (q.verse || ''); if (!g.seen.has(k)) { g.seen.add(k); fresh.push(q); } }); } catch (e) {}
+    });
+    g.qs = g.qs.concat(gmShuffle(fresh));
+  }
+  function init() {
+    stop();
+    const g = { state: 'ready', qs: [], seen: new Set(), i: 0, score: 0, wrong: 0, streak: 0, end: 0, pick: null, flash: '', newBest: false, left: false };
+    pxG.mode = 'blz'; pxG.blz = g; pool(g); renderPoints();
+  }
+  function start() {
+    const g = pxG.blz; if (!g || g.state !== 'ready' || !g.qs.length) return;
+    g.state = 'run'; g.end = Date.now() + DUR * 1000; lastSec = -1;
+    stop(); tm = setInterval(tick, 200); renderPoints();
+  }
+  function finish(g, left) {
+    stop(); g.state = 'over'; g.left = !!left;
+    const b = bestGet(); g.newBest = !left && g.score > b && g.score > 0;
+    if (g.newBest) safeStorageSet(BEST_KEY, String(g.score));
+    snd('end'); renderPoints();
+  }
+  function tick() {
+    const g = pxG.blz;
+    if (!g || pxG.mode !== 'blz' || g.state !== 'run') { stop(); return; }
+    const body = document.getElementById('pxBody');
+    if (!body || !body.offsetParent) { finish(g, true); return; }
+    const left = g.end - Date.now();
+    if (left <= 0) { finish(g, false); return; }
+    const sec = Math.ceil(left / 1000), c = document.getElementById('blzClock'), b = document.getElementById('blzBar');
+    if (c) c.textContent = toArNum(sec);
+    if (b) b.style.width = Math.min(100, left / (DUR * 1000) * 100) + '%';
+    if (sec <= 5 && sec !== lastSec) { lastSec = sec; snd('tick'); }
+  }
+  function answer(idx) {
+    const g = pxG.blz; if (!g || g.state !== 'run' || g.pick != null) return;
+    const q = g.qs[g.i]; if (!q || idx < 0 || idx >= q.o.length) return;
+    g.pick = q.o[idx]; const ok = q.o[idx] === q.a;
+    if (ok) { g.score++; g.streak++; g.flash = (g.streak % STREAK === 0) ? '🔥 وقت إضافي +' + toArNum(BONUS) + ' ثوانٍ' : ''; if (g.streak % STREAK === 0) g.end += BONUS * 1000; }
+    else { g.streak = 0; g.wrong++; g.end -= PEN * 1000; g.flash = 'الصح: ' + q.a + ' (−' + toArNum(PEN) + ' ثانية)'; }
+    renderPoints();
+    setTimeout(() => {
+      if (pxG.blz !== g || g.state !== 'run') return;
+      g.i++; g.pick = null; g.flash = '';
+      if (g.i >= g.qs.length - 3) pool(g);
+      if (Date.now() >= g.end) { finish(g, false); return; }
+      renderPoints();
+    }, ok ? 260 : 900);
+  }
+  function view(stu) {
+    const g = pxG.blz;
+    const back = '<div class="gm-top"><button type="button" class="secondary" data-gm="hub">رجوع</button><span class="px-badge">⚡ تحدّي الدقيقة</span></div>';
+    if (g.state === 'ready') {
+      const b = bestGet();
+      return back + '<div class="px-card gm-res"><div class="big">⚡</div><div class="px-sub" style="line-height:1.9">' + toArNum(DUR) + ' ثانية: أجب عن أكبر عدد من الأسئلة. كل ' + toArNum(STREAK) + ' إجابات صح متتالية تزيد ' + toArNum(BONUS) + ' ثوانٍ، والخطأ يخصم ' + toArNum(PEN) + ' ثانية. ' + toArNum(WIN) + ' إجابات صح تكسب مكافأة.</div>' + (b ? '<div class="px-sub">أفضل رقم لك: <b>' + toArNum(b) + '</b></div>' : '') + '</div><button type="button" data-bz="start" style="width:100%">ابدأ الآن</button>';
+    }
+    if (g.state === 'over') {
+      const win = !g.left && g.score >= WIN, md = MEDALS.find(m => g.score >= m[0]);
+      return back.replace(/<\/div>$/, '') + '<span class="px-badge info">انتهى الوقت</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + '</div><div class="px-sub">إجابة صحيحة في دقيقة' + (g.wrong ? ' · ' + toArNum(g.wrong) + ' خطأ' : '') + '</div>' + (md && !g.left ? '<div class="px-sub"><b>' + md[1] + '</b></div>' : '') + (g.newBest ? '<div class="px-sub"><b>🎉 رقم قياسي جديد!</b></div>' : '') + (g.left ? '<div class="px-sub">خرجت قبل انتهاء الوقت، فلا مكافأة لهذه الجولة</div>' : win ? '<div class="px-sub">ممتاز، يستحق مكافأة</div>' : '<div class="px-sub">محاولة جيدة، جرّب مرة أخرى</div>') + '</div>' + (win ? gmAwardBtn(stu, 'تحدّي الدقيقة') : '') + '<button type="button" class="secondary" data-gm="blz">العب مرة أخرى</button>';
+    }
+    const q = g.qs[g.i], left = Math.max(0, g.end - Date.now());
+    return back.replace('</div>', '') + '<span class="px-badge">⏱ <b id="blzClock">' + toArNum(Math.ceil(left / 1000)) + '</b></span><span class="px-badge">الصح ' + toArNum(g.score) + '</span><span class="px-badge">🔥 ' + toArNum(g.streak % STREAK) + '/' + toArNum(STREAK) + '</span></div>' +
+      '<div class="px-bar"><i id="blzBar" style="width:' + Math.min(100, left / (DUR * 1000) * 100) + '%"></i></div>' +
+      '<div class="px-sub" style="text-align:center;min-height:1.7em;font-weight:800">' + escapeHTML(g.flash) + '</div>' +
+      (q.verse ? '<div class="gm-verse">' + q.verse + '</div>' : '') + (q.hints ? '<ol class="gm-hints">' + q.hints.map(h => '<li>' + escapeHTML(h) + '</li>').join('') + '</ol>' : '') +
+      '<p class="gm-q">' + escapeHTML(q.q) + '</p><div class="gm-opts">' +
+      q.o.map((o, i) => '<button type="button" class="gm-opt' + (q.verse ? ' ar' : '') + (g.pick != null ? (o === q.a ? ' right' : o === g.pick ? ' wrong' : '') : '') + '" data-bz="o' + i + '"' + (g.pick != null ? ' disabled' : '') + '>' + escapeHTML(o) + '</button>').join('') + '</div>';
+  }
+  const _v = pxGamesView;
+  pxGamesView = function (stu) {
+    if (pxG.mode === 'blz' && pxG.blz && stu && stu.size) return view(stu);
+    const h = _v.apply(this, arguments);
+    if (pxG.mode !== 'hub' || typeof h !== 'string') return h;
+    const mk = '<button type="button" class="gm-tile" data-gm="ln">', i = h.indexOf(mk);
+    if (i < 0) return h;
+    return h.slice(0, i) + '<button type="button" class="gm-tile wide" data-gm="blz"><b>⚡ تحدّي الدقيقة <span class="px-badge info">جديد</span></b><span>' + toArNum(DUR) + ' ثانية، أسئلة منوّعة، وكل ' + toArNum(STREAK) + ' صح متتالية تزيد وقتك</span></button>' + h.slice(i);
+  };
+  const _gs = gmStart;
+  gmStart = function (m) { if (m === 'blz') { init(); return; } stop(); return _gs.apply(this, arguments); };
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t || !t.closest || !t.closest('#pxBody')) return;
+    const b = t.closest('[data-bz]'); if (!b) return;
+    const v = b.dataset.bz;
+    if (v === 'start') start(); else if (/^o\d+$/.test(v)) answer(Number(v.slice(1)));
+  });
+})();
+
 /* v146: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
 /* v129: ركن الطالب يعمل بدون إنترنت ويُثبَّت كتطبيق، رقم واتساب المعلم داخل الرابط، والواجب داخل رسالة التذكير. */
 /* v128: ركن الطالب (student.html): واجب وموعد تسميع ورابط واتساب، وألعاب للطالب. */
@@ -9133,24 +9235,6 @@ async function fetchSurahVerses(surahNum) {
   } catch (e) {}
   const meta = ALL_114_SURAHS.find(x => x[0] === surahNum) || [surahNum, 'سورة', 1];
   return Array.from({ length: meta[2] }, (_, idx) => 'آية ' + toArNum(idx + 1) + ' — ' + meta[1] + ' (يتطلب اتصالًا بالإنترنت لتحميل نصها الكامل أول مرة)');
-}
-
-async function renderMushafSurah(surahNum) {
-  const meta = ALL_114_SURAHS.find(x => x[0] === surahNum) || ALL_114_SURAHS[0];
-  const sel = document.getElementById('mushafSurah');
-  const titleEl = document.getElementById('mushafSurahTitle');
-  const box = document.getElementById('mushafContent');
-  const stats = document.getElementById('statsMushaf');
-  if (!box || !titleEl) return;
-  if (sel) sel.value = String(meta[0]);
-  titleEl.textContent = 'سورة ' + meta[1];
-  if (stats) stats.innerHTML = '<span class="stat-pill">رقم السورة: ' + toArNum(meta[0]) + '</span><span class="stat-pill">الآيات: ' + toArNum(meta[2]) + '</span>';
-  box.innerHTML = '<div class="hint-text">جاري تحميل الآيات...</div>';
-  const verses = await fetchSurahVerses(meta[0]);
-  box.innerHTML = verses.map((v, i) => {
-    const colored = applyTajweedHighlights(v);
-    return colored + ' <span class="ayah-num" aria-label="آية ' + (i + 1) + '">' + toArNum(i + 1) + '</span> ';
-  }).join('');
 }
 
 (function initMushafPages() {
@@ -13067,7 +13151,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v240', REL = 'شمس شتوية';
+  const VER = 'v252', REL = 'شمس شتوية';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
