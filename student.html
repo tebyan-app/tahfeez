@@ -2050,6 +2050,7 @@ body.night-mode #stuSide{background:color-mix(in srgb,var(--primary) 32%,#0a1412
 </head>
 <body>
 <main style="max-width:640px;margin:0 auto;padding:14px 12px 40px">
+<div id="stuHeroSlot"></div>
 <a href="stories.html" class="st-banner" style="display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:16px;border-radius:22px;background:linear-gradient(135deg,#0d5c4e,#1b8a72);border:3px solid #f2c14e;color:#fff;text-decoration:none;text-align:right;box-shadow:0 8px 20px rgba(13,92,78,.3)"><span style="font-size:46px;line-height:1">📚</span><span style="flex:1"><b style="display:block;font-size:20px">قصص جزء عم <em style="font-style:normal;font-size:12px;background:#f2c14e;color:#3a2a05;border-radius:20px;padding:2px 9px">جديد</em></b><small style="display:block;font-size:13px;opacity:.9">١٣ قصة مصوَّرة، يلا نقرأ!</small></span><span style="background:#f2c14e;color:#3a2a05;border-radius:20px;padding:8px 16px;font-weight:800">افتح</span></a>
 <button type="button" id="myGames" style="display:block;width:100%;margin:0 0 12px;padding:14px;border-radius:20px;border:3px solid #f2c14e;background:#126a5c;color:#fff;font-weight:800;font-size:20px">🎮 ألعابي</button>
 <div id="stuTop"></div>
@@ -3854,7 +3855,7 @@ function renderTop(has){
   const now=new Date(), at=STU.at?new Date(STU.at):null, hasAt=!!at&&!isNaN(at);
   const stale=hasAt&&(now-at)>86400000;
   const age=STU.s?Math.floor((now-new Date(STU.s+'T00:00:00'))/86400000):0;
-  let h=stuHeroHtml(has);
+  let h='';{const sl=document.getElementById('stuHeroSlot');if(sl)sl.innerHTML=stuHeroHtml(has);else h=stuHeroHtml(has);}
   let pts='';
   if(has){
     if(age>=7)h+='<div class="px-card"><p class="px-sub" style="margin:0;line-height:1.9">هذا الرابط قديم (قبل '+toArNum(age)+' يومًا)، فقد لا يكون الواجب أو الموعد أو النقاط محدّثة. يُرجى طلب رابط جديد من معلمك.</p></div>';

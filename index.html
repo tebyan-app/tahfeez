@@ -2652,6 +2652,26 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
 #tbWidgets #tbwNS{display:none !important}
 @media(prefers-reduced-motion:reduce){.tk-card{transition:none}}
 </style>
+<style id="tbHeroCss">
+/* v249: بطاقة ترحيب في الرئيسية */
+.tb-hero{position:relative;overflow:hidden;margin:0 0 14px;padding:18px 18px 16px;border-radius:26px;color:#fff;
+  background:radial-gradient(circle at 12% 18%,rgba(255,219,150,.34) 0,transparent 46%),radial-gradient(circle at 92% 8%,rgba(255,255,255,.14) 0,transparent 40%),linear-gradient(160deg,var(--hero2,#16665a) 0%,var(--hdr1,#0d3b35) 100%);
+  box-shadow:var(--shadow)}
+.tb-hero .tbh-hills{position:absolute;inset-inline:0;bottom:0;width:100%;height:70px;opacity:.15;pointer-events:none}
+.tb-hero .tbh-ic{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.tb-hero .tbh-ic svg{width:25px;height:25px;fill:none;stroke:#ffe29a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb-hero .tbh-hi{position:relative;margin:0;font-size:14px;font-weight:700;opacity:.9}
+.tb-hero .tbh-name{position:relative;margin:2px 0 8px;font-family:"Cairo","Tajawal",sans-serif;font-size:23px;font-weight:800;line-height:1.4;padding-inline-end:52px}
+.tb-hero .tbh-verse{position:relative;margin:0 0 2px;font-family:"Amiri","Tajawal",serif;font-weight:700;font-size:18px;line-height:2;color:#fff7dc}
+.tb-hero .tbh-ref{position:relative;margin:0 0 12px;font-size:12.5px;opacity:.8}
+.tb-hero .tbh-next{position:relative;margin:0 0 12px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.14);font-size:13.5px;line-height:1.7}
+.tb-hero .tbh-row{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-hero .tbh-go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border:0;border-radius:999px;background:#fff;color:var(--primary,#0f4a43);font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.tb-hero .tbh-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tb-hero .tbh-go:active{transform:scale(.97)}
+.tb-hero .tbh-go:focus-visible{outline:3px solid #ffe29a;outline-offset:3px}
+.tb-hero .tbh-chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px;font-weight:700}
+</style>
 </head>
 <body>
 <!-- v243: شاشة الدخول وإنشاء الحساب (تصميم عضوي أخضر/ذهبي) -->
@@ -2993,6 +3013,7 @@ else if(!skipped){
 
   <!-- v82: الرئيسية (موجز اليوم) -->
   <section id="homeScreen" class="panel active" role="tabpanel">
+  <section class="tb-hero" id="tbHero" aria-label="الترحيب"></section>
   <section class="hj-card" id="hjCard" aria-label="التاريخ الهجري">
     <i class="hj-ring a"></i><i class="hj-ring b"></i><i class="hj-ring c"></i>
     <div class="hj-top"><div class="hj-moonwrap"><div class="hj-moon" id="hjMoon" aria-hidden="true"></div><svg class="tb-dial tb-ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><path class="d-arc" fill="none" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/><g class="d-dots"></g><circle class="d-now" r="7" fill="#fff" stroke="#d99a2b" stroke-width="3"/></svg></div>
@@ -11044,7 +11065,45 @@ function renderHomeStart() {
   const hidden = new Set(readHiddenRosterNames());
   el.hidden = allStudentNames().some(n => !hidden.has(studentKey(n)));
 }
-function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets(); try { renderHomeStart(); } catch (e) {} try { updateBackupNudge(); } catch (e) {} }
+/* ===== v249: بطاقة الترحيب في الرئيسية — تحية حسب الوقت، آية أو حديث يتبدّل يوميًا، جلستك القادمة، وزر لتسميع اليوم ===== */
+const TB_HERO_QUOTES=[
+  ['﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾','سورة المزمل'],
+  ['«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»','رواه البخاري'],
+  ['﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾','سورة القمر'],
+  ['﴿وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ﴾','سورة هود'],
+  ['﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾','سورة طه'],
+  ['﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾','سورة الرعد']
+];
+function renderHomeHero() {
+  const el = document.getElementById('tbHero'); if (!el) return;
+  const hr = new Date().getHours(), day = hr >= 5 && hr < 18;
+  const hi = hr >= 5 && hr < 12 ? 'صباح الخير' : hr >= 12 && hr < 18 ? 'نهارك سعيد' : 'مساء الخير';
+  const ICON = day
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+  const q = TB_HERO_QUOTES[Math.floor(Date.now() / 864e5) % TB_HERO_QUOTES.length];
+  let sessions = [], next = null;
+  try {
+    sessions = getSessionsForDay(getArabicDayName(getTodayISO())) || [];
+    const now = new Date(), cur = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    next = sessions.filter(se => se.from && se.from >= cur && !getTodayApptStatus(se.name)).sort((a, b) => a.from < b.from ? -1 : 1)[0] || null;
+  } catch (e) {}
+  const chips = [];
+  chips.push('مواعيد اليوم: ' + toArNum(sessions.length));
+  const nextTxt = next ? 'جلستك القادمة: ' + next.name + ' · ' + formatTime12Ar(next.from) : '';
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  const HILLS = '<svg class="tbh-hills" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C60 10 120 12 190 38S330 62 400 26V70H0Z" fill="#fff"/><path d="M0 56C80 34 150 40 220 54S340 66 400 48V70H0Z" fill="#fff" opacity=".6"/></svg>';
+  const html = HILLS + '<span class="tbh-ic">' + ICON + '</span><p class="tbh-hi">' + hi + '</p><h2 class="tbh-name">أهلًا بك يا معلّم القرآن</h2>' +
+    '<p class="tbh-verse">' + q[0] + '</p><p class="tbh-ref">' + q[1] + '</p>' +
+    (nextTxt ? '<div class="tbh-next">' + escapeHTML(nextTxt) + '</div>' : '') +
+    '<div class="tbh-row"><button type="button" class="tbh-go" id="tbHeroGo">ابدأ تسميع اليوم' + ARROW + '</button>' +
+    chips.map(c => '<span class="tbh-chip">' + escapeHTML(c) + '</span>').join('') + '</div>';
+  if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
+}
+document.addEventListener('click', e => {
+  if (e.target && e.target.closest && e.target.closest('#tbHeroGo')) document.querySelector('.seg-tab[data-tab="recitationPlan"]')?.click();
+});
+function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets(); try { renderHomeHero(); } catch (e) {} try { renderHomeStart(); } catch (e) {} try { updateBackupNudge(); } catch (e) {} }
 (function initHome() {
   const goTab = t => document.querySelector('.seg-tab[data-tab="' + t + '"]')?.click();
   const hero = document.getElementById('hmHero');
@@ -15466,7 +15525,7 @@ window.tbLite=function(on){set(on);save(on?'1':'0')};
     document.getElementById('hmTasksN').textContent = toArNum(pend);
     document.getElementById('hmTasksN').classList.toggle('zero', pend === 0);
     syncNext();
-    document.getElementById('hmTasksSub').textContent = items.length ? (pend ? 'بقي ' + toArNum(pend) + ' من ' + toArNum(items.length) : 'أنجزت كل مهام اليوم') : 'لا توجد مهام اليوم';
+    document.getElementById('hmTasksSub').textContent = items.length ? (pend ? 'بقي ' + toArNum(pend) + ' من ' + toArNum(items.length) : 'أنجزت كل مهام اليوم') : 'لا توجد مهام اليوم'; try { renderHomeHero(); } catch (e) {}
   }
   window.renderTasks = function () {
     try { renderHome(); } catch (e) {}
