@@ -2000,6 +2000,53 @@ body.night-mode #stuSide{background:color-mix(in srgb,var(--primary) 32%,#0a1412
 }
 @media print{#stuSide{display:none!important}}
 </style>
+<style id="stuTodayCss">
+/* === v248: واجبي اليوم (ركن الطالب) === */
+.stu-today{margin:0 0 16px}
+.stu-today .td-h{margin:2px 4px 0;font:800 30px/1.25 'Cairo',system-ui,sans-serif;color:var(--text)}
+.stu-today .td-h span{padding:0 .14em;border-radius:3px;background:linear-gradient(transparent 60%,rgba(242,193,78,.55) 60%)}
+.stu-today .td-sub0{margin:4px 4px 12px;color:var(--muted);font-size:14.5px;line-height:1.7}
+.td-card{--c:70,130,225;position:relative;display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px;min-height:64px;border-radius:22px;background:rgba(var(--c),.17);border:1px solid rgba(var(--c),.32);text-align:start}
+.td-card.t-h{--c:140,110,215}.td-card.t-n{--c:40,170,135}.td-card.t-w{--c:225,170,45}.td-card.t-g{--c:225,95,125}
+.td-card[data-act]{cursor:pointer}
+.td-card:focus-visible,.td-chk:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+#stuToday button.td-chk,#stuToday button.td-chk:hover,#stuToday button.td-chk:active{flex:none;width:36px;height:36px;padding:0;border-radius:12px;border:2px solid rgba(var(--c),.95);background:rgba(255,255,255,.55);background:color-mix(in srgb,var(--surface) 72%,transparent);box-shadow:none;filter:none;transform:none;display:grid;place-items:center}
+.td-chk svg,.td-dot svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.td-dot{flex:none;width:36px;height:36px;border-radius:12px;border:2px solid rgba(var(--c),.95);background:rgba(255,255,255,.55);background:color-mix(in srgb,var(--surface) 72%,transparent);display:grid;place-items:center}
+#stuToday button.td-chk[aria-checked="true"],.td-card.done .td-dot{background:rgb(var(--c))}
+#stuToday button.td-chk[aria-checked="true"] svg,.td-card.done .td-dot svg{opacity:1}
+.td-ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--c),.28)}
+.td-ic svg{width:21px;height:21px;fill:none;stroke:var(--text);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.td-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.td-t{font-size:17px;font-weight:800;line-height:1.4;color:var(--text)}
+.td-card.done .td-t{text-decoration:line-through;opacity:.62}
+.td-sub{font-size:14px;line-height:1.8;color:var(--text);opacity:.82;word-break:break-word}
+.td-pill{flex:none;padding:8px 13px;border-radius:999px;background:var(--hdr1,#0d3b35);color:#fff;font-size:14px;font-weight:800;white-space:nowrap}
+.stu-kpis>[data-z=pts]:only-child{grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){.td-chk svg,.td-dot svg{transition:opacity .15s}}
+</style>
+<style id="stuHeroCss">
+/* v249: بطاقة ترحيب في أعلى ركن الطالب */
+.stu-hero{position:relative;overflow:hidden;margin:0 0 14px;padding:20px 18px 18px;border-radius:26px;color:#fff;
+  background:radial-gradient(circle at 12% 18%,rgba(255,219,150,.38) 0,transparent 46%),radial-gradient(circle at 92% 8%,rgba(255,255,255,.14) 0,transparent 40%),linear-gradient(160deg,var(--primary-2) 0%,var(--primary) 100%);
+  box-shadow:var(--shadow)}
+.stu-hero .sh-hills{position:absolute;inset-inline:0;bottom:0;width:100%;height:70px;opacity:.16;pointer-events:none}
+.stu-hero .sh-ic{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.stu-hero .sh-ic svg{width:26px;height:26px;fill:none;stroke:#ffe29a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stu-hero .sh-hi{position:relative;margin:0;font-size:14px;font-weight:700;opacity:.9}
+.stu-hero .sh-name{position:relative;margin:2px 0 10px;font-family:"Cairo","Tajawal",sans-serif;font-size:25px;font-weight:800;line-height:1.4;padding-inline-end:52px;word-break:break-word}
+.stu-hero .sh-verse{position:relative;margin:0 0 4px;font-family:"Amiri","Tajawal",serif;font-weight:700;font-size:19px;line-height:2;color:#fff7dc}
+.stu-hero .sh-ref{position:relative;margin:0 0 14px;font-size:12.5px;opacity:.8}
+.stu-hero .sh-sub{position:relative;margin:0 0 12px;font-size:13.5px;line-height:1.8;opacity:.92}
+.stu-hero .sh-row{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stu-hero .sh-go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border:0;border-radius:999px;background:#fff;color:var(--primary);font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.stu-hero .sh-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.stu-hero .sh-go:active{transform:scale(.97)}
+.stu-hero .sh-go:focus-visible{outline:3px solid #ffe29a;outline-offset:3px}
+.stu-hero .sh-chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px;font-weight:700}
+.stu-hero.done .sh-go{background:rgba(255,255,255,.92)}
+@media (prefers-reduced-motion:no-preference){.stu-hero .sh-go{transition:transform .12s}}
+</style>
 </head>
 <body>
 <main style="max-width:640px;margin:0 auto;padding:14px 12px 40px">
@@ -3482,7 +3529,7 @@ const gmCounted = new WeakSet();
 function gmToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function gmDayKey(){return 'daily:'+(STU.i||STU.name||'me')+':'+gmToday();}
 function gmDayCount(){const n=parseInt(safeStorageGet(gmDayKey())||'0',10);return isNaN(n)?0:n;}
-function gmDayInc(){safeStorageSet(gmDayKey(),String(gmDayCount()+1));}
+function gmDayInc(){safeStorageSet(gmDayKey(),String(gmDayCount()+1));try{stuTodayRefresh();}catch(e){}}
 function gmLimitHit(){return gmDayCount()>=GM_DAILY_MAX;}
 function gmLimitMsg(){return 'وصلت للحد اليومي ('+toArNum(GM_DAILY_MAX)+' ألعاب فائزة). تعال بكرة بإذن الله';}
 function gmPruneDaily(){try{const t=gmToday();for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf('tbs:daily:')===0&&k.slice(-10)!==t)localStorage.removeItem(k);}}catch(e){}}
@@ -3711,27 +3758,107 @@ function renderMyCard(){
 document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('[data-tbkav],[data-tbkco]');if(!b||!e.target.closest('#tbkMy'))return;
   const l=myLook(),n=[b.dataset.tbkav||l.av,b.dataset.tbkco||l.co];try{localStorage.setItem('tbs:av',JSON.stringify(n));}catch(x){}
   const c=document.getElementById('tbkMy');if(c){const t=document.createElement('div');t.innerHTML=renderMyCard();const nc=t.firstChild;c.replaceWith(nc);}});
+/* ===== v248 ===== */
+/* ===== v248: واجبي اليوم — واجب وتسميع قادم وورد وألعاب في كروت ملوّنة. التعليم محفوظ على جهاز الطالب فقط (tbs:chk:*) ===== */
+function tdKey(k){return 'chk:'+gmToday()+':'+(STU.i||STU.name||'me')+':'+k;}
+function tdOn(k){return safeStorageGet(tdKey(k))==='1';}
+function tdPrune(){try{const t=gmToday();for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf('tbs:chk:')===0&&k.split(':')[2]!==t)localStorage.removeItem(k);}}catch(e){}}
+function tdPlural(n){return n===0?'أنجزت كل مهام اليوم، ما شاء الله!':n===1?'بقيت مهمة واحدة':n===2?'بقيت مهمتان':'بقيت '+toArNum(n)+(n<=10?' مهام':' مهمة');}
+function stuTodayHtml(){
+  if(!window.__tdP){window.__tdP=1;try{tdPrune();}catch(e){}}
+  const now=new Date(), at=STU.at?new Date(STU.at):null, hasAt=!!at&&!isNaN(at), stale=hasAt&&(now-at)>86400000;
+  const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const IC={n:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',w:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg>',g:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4M16 12h.01M18 14h.01"/></svg>'};
+  const items=[];
+  if(!stale&&STU.hw)items.push({k:'hw',c:'t-h',t:'واجبي',s:STU.hw,task:1,chk:1,on:tdOn('hw')});
+  else items.push({k:'hw0',c:'t-h',t:'واجبي',s:stale?'بانتظار الواجب الجديد من معلمك':'لا يوجد واجب مسجّل حاليًا'});
+  let ns='لم يحدّد المعلم موعدًا بعد', pill='';
+  if(hasAt){
+    if(stale)ns='بانتظار تحديد الموعد الجديد من معلمك';
+    else{
+      const days=Math.round((new Date(at.getFullYear(),at.getMonth(),at.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+      const when=at.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+      const left=days>10?'بقي '+toArNum(days)+' يومًا':days>2?'بقي '+toArNum(days)+' أيام':days===2?'بقي يومان':days===1?'غدًا بإذن الله':days===0?'اليوم بإذن الله':'فات الموعد، يُرجى سؤال معلمك';
+      ns=when+'، '+left;
+      if(days>=0)pill=at.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+    }
+  }
+  items.push({k:'next',c:'t-n',t:'تسميعي القادم',s:ns,pill:pill,ic:IC.n});
+  let w=null;try{w=JSON.parse(safeStorageGet('tbs_wird_v1')||'null');}catch(e){}
+  if(w&&typeof w==='object'&&w.p){const n=Math.max(1,w.n|0||2),e=Math.min(604,w.p+n-1);items.push({k:'wird',c:'t-w',t:'وردي اليوم',s:'صفحة '+toArNum(w.p)+(e>w.p?' إلى '+toArNum(e):'')+(w.streak?'، متتالي: '+toArNum(w.streak)+' يوم':''),task:1,act:'wird',on:w.last===gmToday(),ic:IC.w});}
+  const gn=gmDayCount();
+  items.push({k:'games',c:'t-g',t:'ألعابي',s:'فوزك اليوم: '+toArNum(gn)+' من '+toArNum(GM_DAILY_MAX),task:1,act:'games',on:gn>=1,ic:IC.g});
+  const tasks=items.filter(x=>x.task), left=tasks.filter(x=>!x.on).length;
+  let h='<h3 class="td-h">واجبي <span>اليوم</span></h3><p class="td-sub0" aria-live="polite">'+tdPlural(left)+'</p>';
+  items.forEach(x=>{
+    const lead=x.chk?'<button type="button" class="secondary td-chk" role="checkbox" aria-checked="'+(x.on?'true':'false')+'" aria-label="'+escapeHTML((x.on?'إلغاء تعليم ':'تعليم ')+x.t)+'" data-k="'+x.k+'">'+CHK+'</button>':x.task?'<span class="td-dot" aria-hidden="true">'+CHK+'</span>':x.ic?'<span class="td-ic" aria-hidden="true">'+x.ic+'</span>':'';
+    h+='<div class="td-card '+x.c+(x.on?' done':'')+'"'+(x.act?' data-act="'+x.act+'" role="button" tabindex="0"':'')+'>'+lead+'<div class="td-body"><strong class="td-t">'+escapeHTML(x.t)+'</strong><span class="td-sub">'+escapeHTML(x.s).replace(/\n/g,'<br>')+'</span></div>'+(x.pill?'<span class="td-pill">'+escapeHTML(x.pill)+'</span>':'')+'</div>';
+  });
+  return h;
+}
+function stuTodayRefresh(){const el=document.getElementById('stuToday');if(el)el.innerHTML=stuTodayHtml();}
+document.addEventListener('click',function(e){
+  const t=e.target; if(!t||!t.closest)return;
+  const chk=t.closest('#stuToday .td-chk');
+  if(chk){const k=chk.dataset.k,on=!tdOn(k);safeStorageSet(tdKey(k),on?'1':'0');stuTodayRefresh();
+    if(on){const left=document.querySelectorAll('#stuToday .td-card:not(.done) [data-k],#stuToday .td-card[data-act]:not(.done)').length;showToast(left?'ما شاء الله، أحسنت!':'ما شاء الله، أنجزت كل مهام اليوم!');}
+    return;}
+  const card=t.closest('#stuToday .td-card[data-act]');
+  if(card){const a=card.dataset.act;if(a==='wird'){document.getElementById('stuMqOpen')?.click();}else if(a==='games'){document.getElementById('myGames')?.click();}}
+});
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('#stuToday .td-card[data-act]')){e.preventDefault();e.target.click();}
+});
+/* ===== v249: بطاقة الترحيب — تحية حسب الوقت، آية قصيرة تتبدّل يوميًا، وزر مباشر لورد اليوم ===== */
+const STU_VERSES=[
+  ['وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا','سورة المزمل'],
+  ['فَاذْكُرُونِي أَذْكُرْكُمْ','سورة البقرة'],
+  ['وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ','سورة القمر'],
+  ['وَقُل رَّبِّ زِدْنِي عِلْمًا','سورة طه'],
+  ['إِنَّ مَعَ الْعُسْرِ يُسْرًا','سورة الشرح'],
+  ['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','سورة الرعد'],
+  ['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','سورة البقرة']
+];
+function stuHeroHtml(has){
+  const hr=new Date().getHours(), day=hr>=5&&hr<18;
+  const hi=hr>=5&&hr<12?'صباح الخير':hr>=12&&hr<18?'نهارك سعيد':'مساء الخير';
+  const ICON=day
+    ?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>'
+    :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+  const v=STU_VERSES[Math.floor(Date.now()/864e5)%STU_VERSES.length];
+  let w=null;try{w=JSON.parse(safeStorageGet('tbs_wird_v1')||'null');}catch(e){}
+  const done=!!(w&&typeof w==='object'&&w.last===gmToday());
+  const chips=[];
+  if(w&&w.p)chips.push('وردك: صفحة '+toArNum(w.p));
+  if(w&&w.streak&&(done||w.last))chips.push('متتالي: '+toArNum(w.streak)+' يوم');
+  const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  const HILLS='<svg class="sh-hills" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C60 10 120 12 190 38S330 62 400 26V70H0Z" fill="#fff"/><path d="M0 56C80 34 150 40 220 54S340 66 400 48V70H0Z" fill="#fff" opacity=".6"/></svg>';
+  const name=escapeHTML(String(STU.name||'').replace(/^يا /,''));
+  return '<section class="stu-hero'+(done?' done':'')+'" aria-label="الترحيب">'+HILLS+
+    '<span class="sh-ic">'+ICON+'</span>'+
+    '<p class="sh-hi">'+hi+'</p>'+
+    '<h2 class="sh-name">أهلًا بك يا '+name+'</h2>'+
+    '<p class="sh-verse">﴿'+v[0]+'﴾</p><p class="sh-ref">'+v[1]+'</p>'+
+    (has?'':'<p class="sh-sub">يُرجى طلب رابطك الخاص من معلمك، ويمكنك البدء بوردك في الأثناء</p>')+
+    '<div class="sh-row"><button type="button" class="sh-go" id="stuHeroGo">'+(done?'راجع وردك ✓':'ابدأ ورد اليوم')+ARROW+'</button>'+
+    chips.map(c=>'<span class="sh-chip">'+escapeHTML(c)+'</span>').join('')+'</div></section>';
+}
+document.addEventListener('click',function(e){
+  const b=e.target&&e.target.closest&&e.target.closest('#stuHeroGo'); if(!b)return;
+  try{const w=JSON.parse(safeStorageGet('tbs_wird_v1')||'null');if(w&&w.p)localStorage.setItem('tbs_last_v1',JSON.stringify({p:w.p}));}catch(err){}
+  const o=document.getElementById('stuMqOpen'); if(o)o.click();
+  setTimeout(function(){const g=document.getElementById('wirdGo');if(g)g.click();},450);
+});
 function renderTop(has){
   const el=document.getElementById('stuTop');
   const now=new Date(), at=STU.at?new Date(STU.at):null, hasAt=!!at&&!isNaN(at);
   const stale=hasAt&&(now-at)>86400000;
   const age=STU.s?Math.floor((now-new Date(STU.s+'T00:00:00'))/86400000):0;
-  let h='<div class="px-card px-center"><div class="gm-res"><div class="big">أهلًا بك يا '+escapeHTML(STU.name.replace(/^يا /,''))+'</div><div class="px-sub">'+(has?'هنا واجبك وموعد تسميعك القادم، وتحتهما ألعاب مفيدة':'يُرجى طلب رابطك الخاص من معلمك، ويمكنك اللعب في الأثناء')+'</div></div></div>';
+  let h=stuHeroHtml(has);
   let pts='';
   if(has){
     if(age>=7)h+='<div class="px-card"><p class="px-sub" style="margin:0;line-height:1.9">هذا الرابط قديم (قبل '+toArNum(age)+' يومًا)، فقد لا يكون الواجب أو الموعد أو النقاط محدّثة. يُرجى طلب رابط جديد من معلمك.</p></div>';
-    h+='<div class="px-card"><b>واجبي</b><p style="margin:6px 0 0;line-height:1.9">'+(stale?'بانتظار الواجب الجديد من معلمك':STU.hw?escapeHTML(STU.hw).replace(/\n/g,'<br>'):'لا يوجد واجب مسجّل حاليًا')+'</p></div>';
-    let r='لم يحدّد المعلم موعدًا بعد';
-    if(hasAt){
-      if(stale)r='بانتظار تحديد الموعد الجديد من معلمك';
-      else{
-        const days=Math.round((new Date(at.getFullYear(),at.getMonth(),at.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
-        const when=at.toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
-        const left=days>10?'بقي '+toArNum(days)+' يومًا':days>2?'بقي '+toArNum(days)+' أيام':days===2?'بقي يومان':days===1?'غدًا بإذن الله':days===0?'اليوم بإذن الله':'فات الموعد، يُرجى سؤال معلمك';
-        r='<b style="color:var(--primary)">'+escapeHTML(when)+'</b><br><span class="px-sub">'+left+'</span>';
-      }
-    }
-    h+='<div class="px-card"><b>تسميعي القادم</b><p style="margin:6px 0 0;line-height:1.9">'+r+'</p></div>';
+    h+='<section id="stuToday" class="stu-today" data-z="hw" aria-label="واجبي اليوم">'+stuTodayHtml()+'</section>';
     if(STU.p!=null&&!isNaN(STU.p))pts='<div class="px-card px-center"><b>نقاطي</b><div class="big" style="font-size:2em">'+toArNum(STU.p)+'</div>'+(STU.u?'<div class="px-sub">آخر تحديث: '+escapeHTML(STU.u)+'</div>':'')+'</div>';
   }
   el.innerHTML=h+renderMyCard()+renderStar()+renderBoard()+renderNight()+pts+renderGarden()+renderAlbum()+'<div class="px-card px-center"><button type="button" id="stuMqOpen" style="width:100%">📖 المصحف والورد اليومي</button><div class="px-sub" style="margin-top:6px">اقرأ بالصفحات، واسمع القرّاء، وسجّل وردك</div></div>'+'<h3 style="margin:16px 4px 6px">الألعاب</h3>';
@@ -4032,7 +4159,7 @@ function applyTajweedHighlights(text) {
     const w = wd(), t = iso(new Date()), y = iso(new Date(Date.now() - 864e5)); if (w.last === t) return;
     w.streak = (w.last === y ? w.streak : 0) + 1; w.last = t; w.p += w.n;
     if (w.p > MAXP) { w.p -= MAXP; showToast('ما شاء الله، ختمت المصحف!'); } else showToast('تقبّل الله، تم ورد اليوم');
-    wsave(w); wirdPaint();
+    wsave(w); wirdPaint(); try{stuTodayRefresh();}catch(e){}
   };
   wirdPaint();
   function initial() {

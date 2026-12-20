@@ -2590,6 +2590,68 @@ body[data-th="midnightglass"] .hm-hero{background:rgba(47,195,168,.14)!important
   window.tbNewTag=function(el,id){if(!el||!window.tbIsNew(id))return;var e=document.createElement('em');e.className='tb-newb';e.textContent='جديد';el.appendChild(e);el.addEventListener('click',function(){tbNewSeen(id);e.remove()},{once:true})};
 })();
 </script>
+<style id="tkCss">
+/* === v248: مهام اليوم (شاشة موحّدة للمعلم) === */
+#tasksZone{padding:6px 2px 18px}
+.tk-head{padding:6px 4px 0}
+.tk-title{margin:0;font:800 34px/1.2 'Cairo',system-ui,sans-serif;color:var(--text);letter-spacing:0}
+.tk-title mark{color:inherit;padding:0 .14em;background:linear-gradient(transparent 60%,rgba(185,138,62,.38) 60%);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--gold) 42%,transparent) 60%);border-radius:3px}
+.tk-sub{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+.tk-seg{display:flex;gap:4px;padding:4px;margin:14px 0 12px;border-radius:999px;background:var(--btn2-bg);border:1px solid var(--btn2-border)}
+#tasksZone .tk-seg button.secondary,#tasksZone .tk-seg button.secondary:hover,#tasksZone .tk-seg button.secondary:active{flex:1 1 0;min-width:0;border:0;border-radius:999px;padding:10px 4px;background:transparent;color:var(--muted);box-shadow:none;filter:none;transform:none;font-weight:700;font-size:14px;line-height:1.2}
+#tasksZone .tk-seg button.secondary[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+#tasksZone .tk-seg button small{font-weight:700;opacity:.7;margin-inline-start:4px}
+.tk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:14px}
+#tasksZone button.tk-day.secondary,#tasksZone button.tk-day.secondary:hover,#tasksZone button.tk-day.secondary:active{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:8px 0 7px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:none;filter:none;transform:none;font-size:10.5px;font-weight:700;line-height:1.2}
+.tk-day b{font-size:17px;font-weight:800;line-height:1.1}
+.tk-day i{width:5px;height:5px;border-radius:50%;background:transparent}
+.tk-day.has i{background:var(--gold)}
+#tasksZone button.tk-day.secondary.on,#tasksZone button.tk-day.secondary.on:hover{background:var(--text);color:var(--surface);border-color:var(--text)}
+#tasksZone button.tk-day.secondary b,#tasksZone button.tk-day.secondary span{color:inherit}
+.tk-day.on.has i{background:var(--surface)}
+.tk-group{margin:16px 4px 8px;font-size:13.5px;font-weight:800;color:var(--muted)}
+.tk-card{--c:70,130,220;display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px;min-height:58px;border-radius:20px;background:rgba(var(--c),.17);border:1px solid rgba(var(--c),.3);transition:opacity .22s ease,transform .22s ease}
+.tk-card.t-s{--c:40,170,135}.tk-card.t-p{--c:140,110,215}.tk-card.t-a{--c:70,130,225}.tk-card.t-y{--c:225,170,45}.tk-card.t-n{--c:225,95,125}
+.tk-card.out{opacity:0;transform:translateX(-18px)}
+#tasksZone button.tk-chk.secondary,#tasksZone button.tk-chk.secondary:hover,#tasksZone button.tk-chk.secondary:active{flex:none;width:28px;height:28px;padding:0;border-radius:9px;border:2px solid rgba(var(--c),.95);background:rgba(255,255,255,.5);background:color-mix(in srgb,var(--surface) 72%,transparent);box-shadow:none;filter:none;transform:none;display:grid;place-items:center}
+.tk-chk svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+#tasksZone button.tk-chk.secondary[aria-checked="true"],#tasksZone button.tk-chk.secondary[aria-checked="true"]:hover{background:rgb(var(--c))}
+.tk-chk[aria-checked="true"] svg{opacity:1}
+.tk-chk:disabled{opacity:.45;cursor:default}
+.tk-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:start}
+.tk-t{font-size:16px;font-weight:800;line-height:1.4;color:var(--text)}
+.tk-card.done .tk-t{text-decoration:line-through;opacity:.62}
+.tk-meta{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.tk-chip{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
+#tasksZone button.tk-src.secondary,#tasksZone button.tk-src.secondary:hover,#tasksZone button.tk-src.secondary:active{display:inline;padding:0;border:0;background:none;box-shadow:none;filter:none;transform:none;font-size:12px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-align:start;cursor:pointer;line-height:1.6}
+.tk-time{flex:none;padding:8px 13px;border-radius:999px;background:var(--hdr1,#0d3b35);color:#fff;border:1px solid rgba(255,255,255,.14);font-size:13.5px;font-weight:800;white-space:nowrap}
+.tk-empty{padding:36px 14px;text-align:center;color:var(--muted);font-size:15px;line-height:1.9}
+.tk-empty svg{display:block;margin:0 auto 10px;width:46px;height:46px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#homeScreen button.hm-tasks.secondary,#homeScreen button.hm-tasks.secondary:hover,#homeScreen button.hm-tasks.secondary:active{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:14px;padding:14px 16px;border-radius:20px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);box-shadow:var(--shadow);filter:none;transform:none;text-align:start}
+.hm-tasks .hm-tk-ic{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft)}
+.hm-tasks .hm-tk-ic svg{width:22px;height:22px;fill:none;stroke:var(--primary);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hm-tasks .hm-tk-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hm-tasks .hm-tk-t b{font-size:16px;font-weight:800}
+.hm-tasks .hm-tk-t small{font-size:12.5px;color:var(--muted);font-weight:600}
+.hm-tasks .hm-tk-n{flex:none;min-width:34px;height:34px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:var(--text);color:var(--surface);font-weight:800;font-size:15px}
+.hm-tasks .hm-tk-n.zero{background:var(--ok-bg);color:var(--ok)}
+.tk-pls{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#tasksZone button.tk-pl.secondary,#tasksZone button.tk-pl.secondary:hover,#tasksZone button.tk-pl.secondary:active{padding:6px 11px;border-radius:999px;border:1px solid rgba(var(--c),.55);background:rgba(255,255,255,.4);background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--text);box-shadow:none;filter:none;transform:none;font-size:12.5px;font-weight:700;line-height:1.5;text-align:start}
+#tasksZone button.tk-pl.secondary.on{background:rgba(var(--c),.45);border-color:rgb(var(--c))}
+.hm-tasks{flex-direction:column !important;align-items:stretch !important;gap:0 !important}
+.hm-tasks .hm-tk-top{display:flex;align-items:center;gap:12px}
+.hm-tasks .hm-tk-next{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.hm-tasks .hm-tk-next[hidden]{display:none}
+.hm-tasks .hm-tk-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--primary);font-weight:800;font-size:18px}
+.hm-tasks .hm-tk-nx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hm-tasks .hm-tk-nx b{font-size:16px;font-weight:800;color:var(--text)}
+.hm-tasks .hm-tk-nx small{font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
+.hm-tasks .hm-tk-cd{flex:none;min-width:64px;padding:6px 10px;border-radius:16px;background:var(--hdr1,#0d3b35);color:#fff;text-align:center;display:flex;flex-direction:column;line-height:1.2}
+.hm-tasks .hm-tk-cd b{font-size:17px;font-weight:800}
+.hm-tasks .hm-tk-cd small{font-size:11px;opacity:.85}
+#tbWidgets #tbwNS{display:none !important}
+@media(prefers-reduced-motion:reduce){.tk-card{transition:none}}
+</style>
 </head>
 <body>
 <!-- v243: شاشة الدخول وإنشاء الحساب (تصميم عضوي أخضر/ذهبي) -->
@@ -2913,7 +2975,7 @@ else if(!skipped){
   <nav class="seg-nav" role="tablist" aria-label="أقسام النظام">
     <button class="seg-tab active" role="tab" aria-selected="true" data-tab="homeScreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>المواعيد</button>
-    <button class="seg-tab" role="tab" aria-selected="false" data-tab="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>اليوم</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>اليوم</button> <button class="seg-tab" role="tab" aria-selected="false" data-tab="tasksZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>مهام اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="recitationPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg>تسميع اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>الحضور والمتابعة</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg>المحذوفات</button>
@@ -2949,7 +3011,8 @@ else if(!skipped){
       <div class="hm-start-btns"><button type="button" id="hmStartAdd">إضافة طالب</button><button type="button" class="secondary" id="hmStartTour">جولة في التطبيق</button></div>
     </div>
 
-    <div class="hm-hero" id="hmHero" role="button" tabindex="0" aria-label="فتح مواقيت الصلاة">
+    <button type="button" class="secondary hm-tasks" id="hmTasks"><span class="hm-tk-top"><span class="hm-tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg></span><span class="hm-tk-t"><b>مهام اليوم</b><small id="hmTasksSub">—</small></span><span class="hm-tk-n" id="hmTasksN">٠</span></span><span class="hm-tk-next" id="hmTkNext" hidden><span class="hm-tk-av" id="hmTkAv" aria-hidden="true"></span><span class="hm-tk-nx"><small id="hmTkK"></small><b id="hmTkN"></b><small id="hmTkM"></small></span><span class="hm-tk-cd"><b id="hmTkB"></b><small id="hmTkS"></small></span></span></button>
+<div class="hm-hero" id="hmHero" role="button" tabindex="0" aria-label="فتح مواقيت الصلاة">
       <div class="hm-hero-top"><span>الصلاة القادمة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V12h16v8.5M12 4c2.5 2 4 3.5 4 5.5S14.5 12 12 12s-4-.5-4-2.5S9.5 6 12 4zM9 20.5v-4a3 3 0 0 1 6 0v4"/></svg></div>
       <div class="hm-hero-main" id="hmNext">—</div>
       <div class="hm-chips" id="hmChips"></div>
@@ -2991,7 +3054,22 @@ else if(!skipped){
     </div>
   </section>
 
-  <!-- 1. تسجيل المواعيد -->
+  <!-- v248: مهام اليوم -->
+<section id="tasksZone" class="panel" role="tabpanel" aria-label="مهام اليوم">
+  <header class="tk-head">
+    <h2 class="tk-title">مهام <mark>اليوم</mark></h2>
+    <p class="tk-sub" id="tkSub" aria-live="polite"></p>
+  </header>
+  <div class="tk-seg" id="tkSeg" role="tablist" aria-label="عرض المهام">
+    <button type="button" class="secondary" role="tab" data-tk="today" aria-selected="true">اليوم</button>
+    <button type="button" class="secondary" role="tab" data-tk="upcoming" aria-selected="false">القادمة</button>
+    <button type="button" class="secondary" role="tab" data-tk="done" aria-selected="false">تمّت<small id="tkDoneN"></small></button>
+  </div>
+  <div class="tk-days" id="tkDays" role="group" aria-label="أيام الأسبوع"></div>
+  <div id="tkList"></div>
+</section>
+
+<!-- 1. تسجيل المواعيد -->
   <section id="appointments" class="panel" role="tabpanel">
     <div class="panel-top">
       <h2>📅 مواعيد الطلاب الثابتة</h2>
@@ -3553,7 +3631,7 @@ else if(!skipped){
 <div class="bn-backdrop" id="bnBackdrop" hidden></div>
 <div class="bn-sheet" id="bnSheet" role="dialog" aria-label="المزيد" hidden>
   <div class="bn-sheet-title">المزيد</div>
-  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="waterModal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/></svg>الماء</button><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والألعاب</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="curriculaZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h6"/></svg><span>المناهج</span></button><button type="button" class="bn-more-item" data-go="teacherZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg><span>المعلم</span></button><button type="button" class="bn-more-item" data-go="hisnZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>حصن المسلم</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button><button type="button" class="bn-more-item" id="bnTourItem" data-go="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>جولة في التطبيق</span></button></div>
+  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="waterModal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/></svg>الماء</button><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والألعاب</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="tasksZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>مهام اليوم</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="curriculaZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h6"/></svg><span>المناهج</span></button><button type="button" class="bn-more-item" data-go="teacherZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg><span>المعلم</span></button><button type="button" class="bn-more-item" data-go="hisnZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>حصن المسلم</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button><button type="button" class="bn-more-item" id="bnTourItem" data-go="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>جولة في التطبيق</span></button></div>
 </div>
 <div class="qa-back" id="qaBack" hidden></div>
 <div class="qa-menu" id="qaMenu" role="menu" aria-label="إجراءات سريعة" hidden>
@@ -4183,6 +4261,7 @@ function refreshAllViews() {
   fillStudentSelects();
   try { renderHome(); } catch (e) {}
   try { renderPoints(); } catch (e) {}
+  try { renderTasks(); } catch (e) {}
 }
 
 function updateRowHighlight(kind) {
@@ -12754,7 +12833,7 @@ function gmDuelRes(ok) {
 (function () {
   const g = document.querySelector('#bnSheet .bn-more-grid'); if (!g) return;
   const it = {}; g.querySelectorAll('.bn-more-item').forEach(b => it[b.dataset.go] = b);
-  const G = [['الحلقة', ['pointsZone', 'curriculaZone', 'attendance', 'dailySchedule'], true], ['العبادة', ['prayerTimes', 'hisnZone', 'mushafZone'], false], ['أدوات', ['teacherZone', 'backupTools', 'trashZone', 'waterModal', 'tour'], false]];
+  const G = [['الحلقة', ['tasksZone', 'pointsZone', 'curriculaZone', 'attendance', 'dailySchedule'], true], ['العبادة', ['prayerTimes', 'hisnZone', 'mushafZone'], false], ['أدوات', ['teacherZone', 'backupTools', 'trashZone', 'waterModal', 'tour'], false]];
   const FK = 'quran_platform_morefav'; let fav; try { fav = JSON.parse(safeStorageGet(FK) || '{}') || {}; } catch (e) { fav = {}; }
   const wrap = document.createElement('div'); wrap.id = 'bnFav'; wrap.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px';
   g.innerHTML = ''; g.style.display = 'block'; g.appendChild(wrap);
@@ -15242,5 +15321,184 @@ function probe(){
 addEventListener('load',function(){setTimeout(probe,1500)});
 window.tbLite=function(on){set(on);save(on?'1':'0')};
 })();</script>
+<script>
+/* === v248: مهام اليوم — تجمع الحلقات والمواعيد والتسميع والاشتراكات في قائمة واحدة ===
+   لا تخزّن بيانات جديدة للمعلم: التعليم يغيّر نفس صفوف الجداول الموجودة. الاستثناء: «اشتراكات لم تُحصَّل» و«تسميع قادم» (مفتاح محلي tb_tk_local). */
+(function tbTasks() {
+  const S = { tab: 'today', day: '', items: new Map() };
+  const LOCAL_KEY = 'tb_tk_local';
+  const BAD = ['غائب', 'مؤجّل', 'ملغي'];
+  const TYPES = {
+    session: { cls: 't-s', src: 'جدول الحلقات', go: 'dailySchedule', ord: 0 },
+    appt: { cls: 't-a', src: 'المواعيد', go: 'appointments', ord: 1 },
+    plan: { cls: 't-p', src: 'تسميع اليوم', go: 'recitationPlan', ord: 2 },
+    next: { cls: 't-n', src: 'بيانات الطالب', go: 'studentsOverview', ord: 3 },
+    pay: { cls: 't-y', src: 'الطلاب', go: 'studentsOverview', ord: 4 }
+  };
+  const dayISO = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return getTodayISO(d); };
+  const dateOf = iso => { const p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 12); };
+  const readLocal = () => { try { const o = JSON.parse(safeStorageGet(LOCAL_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+  function toggleLocal(id) {
+    const o = readLocal(), t = getTodayISO();
+    Object.keys(o).forEach(k => { if (k.slice(-10) < t) delete o[k]; });
+    if (o[id]) delete o[id]; else o[id] = 1;
+    safeStorageSet(LOCAL_KEY, JSON.stringify(o));
+  }
+  function setCell(kind, i, col, val) {
+    const tr = getTable(kind).tBodies[0].rows[i];
+    const el = tr && tr.cells[col] && tr.cells[col].querySelector('select,input');
+    if (!el) return false;
+    el.value = val;
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    refreshAllViews();
+    return true;
+  }
+  function plural(n) {
+    if (n === 0) return 'لا مهام متبقية، بارك الله في يومك';
+    if (n === 1) return 'بقيت مهمة واحدة';
+    if (n === 2) return 'بقيت مهمتان';
+    return 'بقيت ' + toArNum(n) + (n <= 10 ? ' مهام' : ' مهمة');
+  }
+  function context() {
+    return { appt: readRows('appt'), plan: readRows('plan'), roster: readRosterStudents(), hidden: new Set(readHiddenRosterNames()), local: readLocal() };
+  }
+  function collect(iso, cx) {
+    const today = iso === getTodayISO(), out = [], seen = new Set();
+    const sess = getSessionsForDay(getArabicDayName(iso));
+    const mk = (type, o) => Object.assign({ type, iso, time: '', sub: '', state: '', done: false, closed: false, canAct: false, plans: [] }, o);
+    const plansOf = {};
+    cx.plan.forEach((r, i) => {
+      const nm = normalizeStudentName(r[0]); if (!nm || r[1] !== iso) return;
+      const st = r[4] || '', k = studentKey(nm);
+      (plansOf[k] = plansOf[k] || []).push({ i, text: String(r[3] || '').trim() || 'تسميع اليوم', done: st === RECITE_STATES[0], closed: st === RECITE_STATES[1] });
+    });
+    const withPlans = (o, k) => { const pl = plansOf[k] || []; delete plansOf[k]; o.plans = pl; o.chkOn = o.done; o.done = o.done && pl.every(p => p.done || p.closed); return o; };
+    sess.forEach(se => {
+      const k = studentKey(se.name); seen.add(k);
+      const r = cx.appt.find(x => studentKey(x[0]) === k && x[4] === iso), st = r ? (r[7] || '') : '';
+      out.push(withPlans(mk('session', { id: 's|' + k + '|' + iso, title: 'حصة ' + se.name, name: se.name, time: se.from || '', state: st, done: st === 'تم', closed: BAD.includes(st), canAct: today,
+        act: on => markTodayStatus(se.name, se.from, se.to, on ? 'تم' : 'مؤكد') }), k));
+    });
+    cx.appt.forEach((r, i) => {
+      const k = studentKey(r[0]); if (!k || r[4] !== iso || seen.has(k) || cx.hidden.has(k)) return;
+      seen.add(k);
+      const st = r[7] || '';
+      out.push(withPlans(mk('appt', { id: 'a|' + i + '|' + iso, title: 'موعد ' + normalizeStudentName(r[0]), name: r[0], time: r[5] || '', state: st, done: st === 'تم', closed: BAD.includes(st), canAct: true,
+        act: on => setCell('appt', i, 7, on ? 'تم' : 'مؤكد') }), k));
+    });
+    cx.plan.forEach((r, i) => {
+      const nm = normalizeStudentName(r[0]); if (!nm || r[1] !== iso) return;
+      const k = studentKey(nm), se = sess.find(x => studentKey(x.name) === k), st = r[4] || '';
+      if (!plansOf[k]) return;
+      out.push(mk('plan', { id: 'p|' + i + '|' + iso, title: 'تسميع ' + nm, sub: String(r[3] || '').trim(), name: nm, time: se ? se.from : '', state: st, done: st === RECITE_STATES[0], closed: st === RECITE_STATES[1], canAct: true,
+        act: on => setCell('plan', i, 4, on ? RECITE_STATES[0] : '') }));
+    });
+    cx.roster.forEach(it => {
+      if (!it || !it.next) return;
+      const d = new Date(it.next); if (isNaN(d) || getTodayISO(d) !== iso) return;
+      const k = studentKey(it.name); if (cx.hidden.has(k) || seen.has(k)) return;
+      const id = 'n|' + k + '|' + iso;
+      out.push(mk('next', { id, title: 'تسميع قادم: ' + normalizeStudentName(it.name), name: it.name, time: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), done: !!cx.local[id], canAct: true, act: () => toggleLocal(id) }));
+    });
+    if (today) {
+      const un = cx.roster.filter(it => it && it.paid === 'لم يدفع' && normalizeStudentName(it.name) && !cx.hidden.has(studentKey(it.name))).map(it => normalizeStudentName(it.name));
+      if (un.length) {
+        const id = 'y|all|' + iso;
+        out.push(mk('pay', { id, title: 'اشتراكات لم تُحصَّل (' + toArNum(un.length) + ')', sub: un.slice(0, 3).join('، ') + (un.length > 3 ? ' و' + toArNum(un.length - 3) + ' آخرين' : ''), done: !!cx.local[id], canAct: true, act: () => toggleLocal(id) }));
+      }
+    }
+    return out.sort((a, b) => (timeToMin(a.time) ?? 9999) - (timeToMin(b.time) ?? 9999) || TYPES[a.type].ord - TYPES[b.type].ord);
+  }
+  const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function card(it) {
+    const T = TYPES[it.type], fin = it.done || it.closed;
+    S.items.set(it.id, it);
+    let lt = '';
+    if (it.type === 'session' || it.type === 'plan') { try { const x = tbStudentTime(it.name, it.time, it.iso); if (x) lt = 'عند الطالب: ' + x.ar; } catch (e) {} }
+    const on0 = it.chkOn !== undefined ? it.chkOn : it.done;
+    const chips = it.plans.length && !it.closed ? '<div class="tk-pls">' + it.plans.map(p => '<button type="button" class="secondary tk-pl' + (p.done ? ' on' : '') + '" data-i="' + p.i + '" aria-pressed="' + p.done + '">' + (p.done ? '✓ ' : '') + 'تسميع: ' + escapeHTML(p.text) + '</button>').join('') + '</div>' : '';
+    const chk = '<button type="button" class="secondary tk-chk" role="checkbox" aria-checked="' + (on0 ? 'true' : 'false') + '" aria-label="' + escapeHTML((on0 ? 'إلغاء تعليم: ' : 'تعليم كمنجز: ') + it.title) + '"' + (it.canAct ? '' : ' disabled title="يمكن التعليم في يوم المهمة"') + '>' + CHK + '</button>';
+    return '<article class="tk-card ' + T.cls + (it.done ? ' done' : '') + '" data-id="' + escapeHTML(it.id) + '">' + chk +
+      '<div class="tk-body"><b class="tk-t">' + escapeHTML(it.title) + '</b>' +
+      (it.sub ? '<span class="tk-meta">' + escapeHTML(it.sub) + '</span>' : '') +
+      (lt ? '<span class="tk-meta">' + escapeHTML(lt) + '</span>' : '') +
+      (it.closed ? '<span class="tk-chip">' + escapeHTML(it.state) + '</span>' : '') + chips +
+      '<button type="button" class="secondary tk-src" data-go="' + T.go + '">من: ' + escapeHTML(T.src) + '</button></div>' +
+      (it.time ? '<span class="tk-time">' + escapeHTML(formatTime12Ar(it.time)) + '</span>' : '') + '</article>';
+  }
+  const empty = msg => '<div class="tk-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>' + msg + '</div>';
+  function render() {
+    const z = document.getElementById('tasksZone'); if (!z) return;
+    S.items = new Map();
+    const cx = context(), todayISO = getTodayISO(), iso = S.day && S.day >= todayISO ? S.day : todayISO;
+    const week = []; for (let i = 0; i < 7; i++) { const d = dayISO(i); week.push({ iso: d, items: collect(d, cx) }); }
+    const todayItems = week[0].items, pend = todayItems.filter(x => !x.done && !x.closed), fin = todayItems.filter(x => x.done || x.closed);
+    document.getElementById('tkSub').textContent = 'جُمعت من كل أقسامك، و' + plural(pend.length);
+    document.getElementById('tkDoneN').textContent = fin.length ? toArNum(fin.length) : '';
+    z.querySelectorAll('#tkSeg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tk === S.tab)));
+    const days = document.getElementById('tkDays'), list = document.getElementById('tkList');
+    days.hidden = S.tab !== 'today';
+    if (S.tab === 'today') {
+      days.innerHTML = week.map((w, i) => {
+        const d = dateOf(w.iso), has = w.items.some(x => !x.done && !x.closed);
+        return '<button type="button" class="secondary tk-day' + (w.iso === iso ? ' on' : '') + (has ? ' has' : '') + '" data-day="' + w.iso + '" aria-pressed="' + (w.iso === iso) + '" aria-label="' + escapeHTML(d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + escapeHTML(getArabicDayName(w.iso)) + '</span><b>' + toArNum(d.getDate()) + '</b><i></i></button>';
+      }).join('');
+      const cur = week.find(w => w.iso === iso).items.filter(x => !x.done && !x.closed);
+      list.innerHTML = cur.length ? cur.map(card).join('') : empty(iso === todayISO ? (todayItems.length ? 'أنجزت كل مهام اليوم، تقبّل الله منك' : 'لا توجد مهام لهذا اليوم') : 'لا توجد مهام في هذا اليوم');
+    } else if (S.tab === 'upcoming') {
+      const g = week.slice(1).filter(w => w.items.some(x => !x.done && !x.closed));
+      list.innerHTML = g.length ? g.map(w => '<div class="tk-group">' + escapeHTML(dateOf(w.iso).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })) + '</div>' + w.items.filter(x => !x.done && !x.closed).map(card).join('')).join('') : empty('لا توجد مهام قادمة خلال الأسبوع');
+    } else {
+      list.innerHTML = fin.length ? fin.map(card).join('') : empty('لم تُنجز مهام اليوم بعد');
+    }
+  }
+  function syncNext() {
+    const g = id => document.getElementById(id), src = g('tbwNSn'), row = g('hmTkNext'); if (!row) return;
+    if (!src || !src.textContent.trim() || src.textContent.indexOf('لا توجد حصص') === 0) { row.hidden = true; return; }
+    row.hidden = false;
+    [['hmTkAv', 'tbwNSa'], ['hmTkK', 'tbwNSk'], ['hmTkN', 'tbwNSn'], ['hmTkM', 'tbwNSm'], ['hmTkB', 'tbwNSb'], ['hmTkS', 'tbwNSs']].forEach(p => { const a = g(p[0]), b = g(p[1]); if (a && b && a.textContent !== b.textContent) a.textContent = b.textContent; });
+  }
+  function renderHome() {
+    const b = document.getElementById('hmTasks'); if (!b) return;
+    const w = document.getElementById('tbWidgets');
+    if (w && w.parentNode === b.parentNode && b.nextElementSibling !== w) w.parentNode.insertBefore(b, w);
+    const items = collect(getTodayISO(), context()), pend = items.filter(x => !x.done && !x.closed).length;
+    document.getElementById('hmTasksN').textContent = toArNum(pend);
+    document.getElementById('hmTasksN').classList.toggle('zero', pend === 0);
+    syncNext();
+    document.getElementById('hmTasksSub').textContent = items.length ? (pend ? 'بقي ' + toArNum(pend) + ' من ' + toArNum(items.length) : 'أنجزت كل مهام اليوم') : 'لا توجد مهام اليوم';
+  }
+  window.renderTasks = function () {
+    try { renderHome(); } catch (e) {}
+    const act = !!document.getElementById('tasksZone')?.classList.contains('active');
+    if (act && !S.was) { S.tab = 'today'; S.day = ''; }
+    S.was = act;
+    if (act) { try { render(); } catch (e) { console.error(e); } }
+  };
+  (function init() {
+    const z = document.getElementById('tasksZone'); if (!z) return;
+    z.addEventListener('click', e => {
+      const seg = e.target.closest('#tkSeg button'); if (seg) { S.tab = seg.dataset.tk; render(); return; }
+      const dy = e.target.closest('.tk-day'); if (dy) { S.day = dy.dataset.day; render(); return; }
+      const src = e.target.closest('.tk-src'); if (src) { document.querySelector('.seg-tab[data-tab="' + src.dataset.go + '"]')?.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      const pl = e.target.closest('.tk-pl');
+      if (pl) {
+        const it = S.items.get(pl.closest('.tk-card').dataset.id), p = it && it.plans.find(x => String(x.i) === pl.dataset.i); if (!p) return;
+        setCell('plan', p.i, 4, p.done ? '' : RECITE_STATES[0]); if (!p.done) showToast('سُجّل التسميع: ' + it.name); return;
+      }
+      const chk = e.target.closest('.tk-chk'); if (!chk || chk.disabled) return;
+      const cd = chk.closest('.tk-card'), it = S.items.get(cd.dataset.id); if (!it || !it.act) return;
+      const cur = it.chkOn !== undefined ? it.chkOn : it.done, on = !cur, go = () => { it.act(on); if (on) showToast('تم: ' + it.title); };
+      const leaves = on && it.plans.every(p => p.done || p.closed);
+      if (leaves && !matchMedia('(prefers-reduced-motion:reduce)').matches) { chk.setAttribute('aria-checked', 'true'); cd.classList.add('out'); setTimeout(go, 220); } else go();
+    });
+    document.getElementById('hmTasks')?.addEventListener('click', () => document.querySelector('.seg-tab[data-tab="tasksZone"]')?.click());
+    setInterval(() => { if (z.classList.contains('active') && !document.hidden) { try { render(); } catch (e) {} } }, 60000);
+    setTimeout(() => { try { renderHome(); } catch (e) {} }, 500);
+    const watch = () => { const w = document.getElementById('tbwNS'); if (!w) return false; new MutationObserver(() => { try { syncNext(); } catch (e) {} }).observe(w, { childList: true, subtree: true, characterData: true }); return true; };
+    let tries = 0; const iv = setInterval(() => { if (watch() || ++tries > 20) clearInterval(iv); }, 500);
+  })();
+})();
+</script>
 </body>
 </html>
