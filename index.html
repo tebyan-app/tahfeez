@@ -11139,7 +11139,7 @@ function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets
   function go(tab){
     setSheet(false);
     document.querySelector('.seg-tab[data-tab="'+tab+'"]')?.click();
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:window.innerWidth>=900?'auto':'smooth'});
   }
   nav.querySelectorAll('.bn-item[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
   sheet.querySelectorAll('.bn-more-item').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
@@ -13054,7 +13054,7 @@ function tbSnd(kind) {
   menu.addEventListener('click', e => {
     const b = e.target.closest('button[data-qa]'); if (!b) return;
     setQ(false); try { tbSnd('tab'); } catch (er) {}
-    window.scrollTo({ top: 0, behavior: 'smooth' }); acts[b.dataset.qa] && acts[b.dataset.qa]();
+    window.scrollTo({ top: 0, behavior: window.innerWidth >= 900 ? 'auto' : 'smooth' }); acts[b.dataset.qa] && acts[b.dataset.qa]();
   });
   document.querySelectorAll('.seg-tab,.bn-item').forEach(t => t.addEventListener('click', () => setQ(false)));
   /* «الماء» في المزيد يفتح نافذة الماء */
@@ -13907,7 +13907,7 @@ function tbSnd(kind) {
       var t=e.target.closest&&e.target.closest('.panel,.hm-card,.hm-hero,.hj-card,.icon-btn,.bn-item');
       if(t){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}
       var nav=document.getElementById('bottomNav');
-      if(nav&&nav.contains(e.target)){nav.classList.add('dock');nav.querySelectorAll('.bn-item,.bn-quick').forEach(function(it){var r=it.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));it.style.setProperty('--dock',(1+.32*Math.exp(-Math.pow(d/70,2))).toFixed(3))})}
+      if(nav&&nav.contains(e.target)&&window.innerWidth<900){nav.classList.add('dock');nav.querySelectorAll('.bn-item,.bn-quick').forEach(function(it){var r=it.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));it.style.setProperty('--dock',(1+.32*Math.exp(-Math.pow(d/70,2))).toFixed(3))})}
     },{passive:true});
     var nv=document.getElementById('bottomNav');
     if(nv) nv.addEventListener('pointerleave',function(){nv.classList.remove('dock');nv.querySelectorAll('.bn-item,.bn-quick').forEach(function(it){it.style.removeProperty('--dock')})});
@@ -15242,7 +15242,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .tb-side-inner{display:contents}
 .tb-side-brand,.tb-side-label,.tb-side-more,#tbDeskTitle{display:none}
 @media (min-width:900px){
-html body{--tbd-panel:var(--bg,#f4f1e8)}
+html body{--tbd-panel:var(--bg,#f4f1e8);--tbd-side:color-mix(in srgb,var(--primary,#0f4a43) 84%,#000)}
+body.night-mode{--tbd-side:color-mix(in srgb,var(--primary,#0f4a43) 32%,#0a1412)}
 html body{display:grid!important;grid-template-columns:276px minmax(0,1fr);grid-template-rows:auto;align-items:stretch;gap:0;max-width:1760px;margin-inline:auto!important;padding:20px!important;min-height:100vh;
   background:color-mix(in srgb,var(--primary,#0f4a43) 16%,var(--tbd-panel))!important;background-attachment:fixed!important}
 body.night-mode{background:color-mix(in srgb,var(--primary,#0f4a43) 10%,#000)!important}
@@ -15274,7 +15275,20 @@ html body #bottomNav .bn-item.active::after{bottom:-22px;background:radial-gradi
 .tb-side-label{display:block;order:10;padding:18px 30px 4px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--gold,#c9a24a)}
 .tb-side-more{display:flex;order:11;border:0;cursor:pointer;font-family:inherit}
 html body #bottomNav .bn-quick{order:99;position:sticky!important;bottom:10px;z-index:3;margin:auto 16px 4px!important;margin-top:14px!important;width:auto!important;height:50px!important;border-radius:16px!important;display:flex!important;align-items:center;justify-content:center;gap:9px;
-  background:var(--gold,#b98a3e)!important;color:#1d1a12!important;box-shadow:0 8px 18px rgba(0,0,0,.25)!important}
+  background:var(--gold,#b98a3e)!important;color:#1d1a12!important;box-shadow:0 0 0 14px var(--tbd-side),0 -8px 12px 10px var(--tbd-side)!important;
+  transition:background-color .18s,filter .18s!important;animation:none!important;transform:none!important;overflow:hidden!important}
+html body #bottomNav .bn-quick::before{display:none!important}
+html body #bottomNav .bn-quick:hover{filter:brightness(1.08)!important;transform:none!important}
+html body #bottomNav .bn-quick:active{filter:brightness(.95)!important;transform:none!important}
+html body #bottomNav .bn-quick svg{transform:none!important;animation:none!important}
+html body #bottomNav .bn-quick[aria-expanded="true"] svg{transform:rotate(45deg)!important}
+/* v250: لا تكبير ولا حركات على عناصر القائمة الجانبية (كانت بتتعامل كأنها شريط الموبايل) */
+html body #bottomNav .bn-item,html body #bottomNav .bn-item:hover,html body #bottomNav .bn-item:active,html body #bottomNav.dock .bn-item:not(:hover){transform:none!important;animation:none!important;scale:none!important}
+html body #bottomNav .bn-item svg,html body #bottomNav .bn-item svg *,html body #bottomNav .bn-item:hover svg,html body #bottomNav .bn-item:hover svg *{animation:none!important;transform:none!important}
+html body #bottomNav .bn-item{transition:background-color .18s,color .18s!important}
+/* تبديل الصفحة: ظهور هادئ بدل القفز */
+.panel.active{animation:tbPanelIn .2s ease-out backwards}
+@keyframes tbPanelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 html body #bottomNav .bn-quick::after{content:"إجراء سريع";font-weight:800;font-size:14.5px}
 html body #bottomNav .bn-quick svg{width:20px;height:20px;stroke-width:2.4}
 /* الشريط العلوي */
