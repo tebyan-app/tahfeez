@@ -7047,7 +7047,7 @@ function buildStudentLink(name) {
   try { Object.assign(d, tbkPayload(name)); } catch (e) {}
   if (pr.ag) d.ag = 1;
   try { d.g = tbGardenFor(name); } catch (e) {}
-  if (safeStorageGet('tb_board') !== '0') { try { const bd = tbBoardFor(name); if (bd && bd.r.length) d.b = bd; } catch (e) {} }
+  if (safeStorageGet('tb_board') !== '0') { try { const bd = tbBoardFor(name); if (bd && bd.r.length) d.b = bd; } catch (e) {} try { const zb = tbBlzBoardFor(name); if (zb) d.z = zb; } catch (e) {} }
   const tw = safeStorageGet(TB_TEACHER_WA_KEY) || ''; if (tw) d.w = tw;
   try { const L = ptLoc(); if (L && isFinite(L.lat) && isFinite(L.lng)) d.x = [Math.round(L.lat * 10) / 10, Math.round(L.lng * 10) / 10]; } catch (e) {}
   return location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, '') + 'student.html#d=' + tbB64url(d);
@@ -8703,6 +8703,8 @@ function toArNum(val) {
   let tm = 0, lastSec = -1;
   const stop = () => { clearInterval(tm); tm = 0; };
   const snd = k => { try { if (typeof gmSnd === 'function') gmSnd(k); } catch (e) {} };
+  const TEACH = () => typeof STU === 'undefined'; /* صفحة المعلم: يختار اللاعب قبل البدء وتُسجَّل نتيجته تلقائيًا */
+  const boardHtml = () => { try { return typeof window.tbBlzBoardHtml === 'function' ? window.tbBlzBoardHtml() : ''; } catch (e) { return ''; } };
   function pool(g) {
     const makers = [gmMakeQuiz, gmMakeLaqab, gmMakeStories, gmMakeTaj].filter(f => typeof f === 'function');
     const fresh = [];
@@ -8723,8 +8725,9 @@ function toArNum(val) {
   }
   function finish(g, left) {
     stop(); g.state = 'over'; g.left = !!left;
-    const b = bestGet(); g.newBest = !left && g.score > b && g.score > 0;
+    const b = bestGet(); g.newBest = !left && !TEACH() && g.score > b && g.score > 0;
     if (g.newBest) safeStorageSet(BEST_KEY, String(g.score));
+    if (!left && typeof window.tbBlzOnFinish === 'function') { try { window.tbBlzOnFinish(g); } catch (e) {} }
     snd('end'); renderPoints();
   }
   function tick() {
@@ -8759,11 +8762,11 @@ function toArNum(val) {
     const back = '<div class="gm-top"><button type="button" class="secondary" data-gm="hub">رجوع</button><span class="px-badge">⚡ تحدّي الدقيقة</span></div>';
     if (g.state === 'ready') {
       const b = bestGet();
-      return back + '<div class="px-card gm-res"><div class="big">⚡</div><div class="px-sub" style="line-height:1.9">' + toArNum(DUR) + ' ثانية: أجب عن أكبر عدد من الأسئلة. كل ' + toArNum(STREAK) + ' إجابات صح متتالية تزيد ' + toArNum(BONUS) + ' ثوانٍ، والخطأ يخصم ' + toArNum(PEN) + ' ثانية. ' + toArNum(WIN) + ' إجابات صح تكسب مكافأة.</div>' + (b ? '<div class="px-sub">أفضل رقم لك: <b>' + toArNum(b) + '</b></div>' : '') + '</div><button type="button" data-bz="start" style="width:100%">ابدأ الآن</button>';
+      return back + (TEACH() ? gmStuBar(stu) : '') + '<div class="px-card gm-res"><div class="big">⚡</div><div class="px-sub" style="line-height:1.9">' + toArNum(DUR) + ' ثانية: أجب عن أكبر عدد من الأسئلة. كل ' + toArNum(STREAK) + ' إجابات صح متتالية تزيد ' + toArNum(BONUS) + ' ثوانٍ، والخطأ يخصم ' + toArNum(PEN) + ' ثانية. ' + toArNum(WIN) + ' إجابات صح تكسب مكافأة.</div>' + (b && !TEACH() ? '<div class="px-sub">أفضل رقم لك: <b>' + toArNum(b) + '</b></div>' : '') + '</div>' + boardHtml() + '<button type="button" data-bz="start" style="width:100%">ابدأ الآن</button>';
     }
     if (g.state === 'over') {
       const win = !g.left && g.score >= WIN, md = MEDALS.find(m => g.score >= m[0]);
-      return back.replace(/<\/div>$/, '') + '<span class="px-badge info">انتهى الوقت</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + '</div><div class="px-sub">إجابة صحيحة في دقيقة' + (g.wrong ? ' · ' + toArNum(g.wrong) + ' خطأ' : '') + '</div>' + (md && !g.left ? '<div class="px-sub"><b>' + md[1] + '</b></div>' : '') + (g.newBest ? '<div class="px-sub"><b>🎉 رقم قياسي جديد!</b></div>' : '') + (g.left ? '<div class="px-sub">خرجت قبل انتهاء الوقت، فلا مكافأة لهذه الجولة</div>' : win ? '<div class="px-sub">ممتاز، يستحق مكافأة</div>' : '<div class="px-sub">محاولة جيدة، جرّب مرة أخرى</div>') + '</div>' + (win ? gmAwardBtn(stu, 'تحدّي الدقيقة') : '') + '<button type="button" class="secondary" data-gm="blz">العب مرة أخرى</button>';
+      return back.replace(/<\/div>$/, '') + '<span class="px-badge info">انتهى الوقت</span></div>' + (TEACH() ? '' : gmStuBar(stu)) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + '</div><div class="px-sub">إجابة صحيحة في دقيقة' + (g.wrong ? ' · ' + toArNum(g.wrong) + ' خطأ' : '') + '</div>' + (md && !g.left ? '<div class="px-sub"><b>' + md[1] + '</b></div>' : '') + (g.newBest ? '<div class="px-sub"><b>🎉 رقم قياسي جديد!</b></div>' : '') + (g.rec ? '<div class="px-sub">' + escapeHTML(g.rec) + '</div>' : '') + (g.left ? '<div class="px-sub">خرجت قبل انتهاء الوقت، فلا مكافأة لهذه الجولة</div>' : win ? '<div class="px-sub">ممتاز، يستحق مكافأة</div>' : '<div class="px-sub">محاولة جيدة، جرّب مرة أخرى</div>') + '</div>' + boardHtml() + (win ? gmAwardBtn(stu, 'تحدّي الدقيقة') : '') + '<button type="button" class="secondary" data-gm="blz">العب مرة أخرى</button>';
     }
     const q = g.qs[g.i], left = Math.max(0, g.end - Date.now());
     return back.replace('</div>', '') + '<span class="px-badge">⏱ <b id="blzClock">' + toArNum(Math.ceil(left / 1000)) + '</b></span><span class="px-badge">الصح ' + toArNum(g.score) + '</span><span class="px-badge">🔥 ' + toArNum(g.streak % STREAK) + '/' + toArNum(STREAK) + '</span></div>' +
@@ -8780,7 +8783,7 @@ function toArNum(val) {
     if (pxG.mode !== 'hub' || typeof h !== 'string') return h;
     const mk = '<button type="button" class="gm-tile" data-gm="ln">', i = h.indexOf(mk);
     if (i < 0) return h;
-    return h.slice(0, i) + '<button type="button" class="gm-tile wide" data-gm="blz"><b>⚡ تحدّي الدقيقة <span class="px-badge info">جديد</span></b><span>' + toArNum(DUR) + ' ثانية، أسئلة منوّعة، وكل ' + toArNum(STREAK) + ' صح متتالية تزيد وقتك</span></button>' + h.slice(i);
+    return h.slice(0, i) + '<button type="button" class="gm-tile wide" data-gm="blz"><b>⚡ تحدّي الدقيقة <span class="px-badge info">جديد</span></b><span>' + toArNum(DUR) + ' ثانية، أسئلة منوّعة، وكل ' + toArNum(STREAK) + ' صح متتالية تزيد وقتك</span></button>' + (boardHtml() ? '<div data-blzboard style="grid-column:1/-1">' + boardHtml() + '</div>' : '') + h.slice(i);
   };
   const _gs = gmStart;
   gmStart = function (m) { if (m === 'blz') { init(); return; } stop(); return _gs.apply(this, arguments); };
@@ -8792,6 +8795,405 @@ function toArNum(val) {
   });
 })();
 
+/* ===== v254: ألعاب جديدة: 🎯 الأقرب؟ · 🔗 سلسلة السور · ✔✖ صح أم خطأ — من بيانات السور (الترتيب وعدد الآيات) وحقائق أساسية متفق عليها ===== */
+(function () {
+  if (typeof pxGamesView !== 'function' || typeof gmStart !== 'function') return;
+  const MODES = ['est', 'chn', 'tf'];
+  const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
+  const shuf = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = rnd(i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+  const SU = () => ALL_114_SURAHS;
+  const TEACH = () => typeof STU === 'undefined';
+  const sn = s => 'سورة ' + s[1];
+  const topBar = t => '<div class="gm-top"><button type="button" class="secondary" data-gm="hub">رجوع</button><span class="px-badge">' + t + '</span>';
+  const back = t => topBar(t) + '</div>';
+  const bestGet = k => { const n = parseInt(safeStorageGet(k) || '0', 10); return isNaN(n) ? 0 : n; };
+  const finish = (stu, title, big, lines, win, why, again) => back(title).replace(/<\/div>$/, '') + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) +
+    '<div class="px-card gm-res"><div class="big">' + big + '</div>' + lines.map(l => '<div class="px-sub">' + l + '</div>').join('') + '</div>' +
+    (win ? gmAwardBtn(stu, why) : '') + '<button type="button" class="secondary" data-gm="' + again + '">العب مرة أخرى</button>';
+
+  /* ---------- 🎯 الأقرب؟ (لوحدك · على جهاز واحد · غرفة بالكود) ---------- */
+  const TIERS = [[3, 12], [13, 40], [41, 90], [91, 150], [151, 286]], EST_WIN = 10, ES_MAX = 6;
+  const CODE_AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', RK = 'est_room', MED = ['🥇', '🥈', '🥉'];
+  const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const prng = seed => { let a = hashS(String(seed)); return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  function rsFor(seed) { /* نفس الكود = نفس السور بنفس الترتيب على أي جهاز */
+    const r = prng(seed), p = a => a[Math.floor(r() * a.length)];
+    const picks = TIERS.map(t => p(SU().filter(s => s[2] >= t[0] && s[2] <= t[1])));
+    for (let i = picks.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [picks[i], picks[j]] = [picks[j], picks[i]]; }
+    return picks;
+  }
+  const newCode = () => { let c = ''; for (let i = 0; i < 6; i++) c += CODE_AL[rnd(CODE_AL.length)]; return c; };
+  const clean = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 14);
+  const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const b64d = s => JSON.parse(decodeURIComponent(escape(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')))));
+  const roomLoad = () => { try { const o = JSON.parse(safeStorageGet(RK) || 'null'); return (o && /^[A-Z2-9]{6}$/.test(o.code) && Array.isArray(o.board)) ? o : null; } catch (e) { return null; } };
+  const roomSave = o => safeStorageSet(RK, JSON.stringify(o));
+  const toast = m => { try { if (typeof showToast === 'function') showToast(m); } catch (e) {} };
+  function estStars(a, v) {
+    const e = Math.abs(a - v);
+    return e <= Math.max(1, Math.round(a * 0.1)) ? 3 : e <= Math.max(2, Math.round(a * 0.25)) ? 2 : e <= Math.max(4, Math.round(a * 0.5)) ? 1 : 0;
+  }
+  function score(rs, gs) { let s = 0, e = 0; rs.forEach((r, i) => { s += estStars(r[2], gs[i]); e += Math.abs(r[2] - gs[i]); }); return { s, e }; }
+  function rank(list) {
+    const a = list.slice().sort((x, y) => y.s - x.s || x.e - y.e || x.n.localeCompare(y.n, 'ar')); let rk = 0;
+    a.forEach((x, i) => { if (!i || x.s !== a[i - 1].s || x.e !== a[i - 1].e) rk = i + 1; x.rk = rk; }); return a;
+  }
+  const rankRow = x => '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;margin-top:4px;background:' + (x.rk === 1 ? '#fff3d6' : '#faf5f6') + '"><span>' + (MED[x.rk - 1] || toArNum(x.rk)) + ' ' + escapeHTML(x.n) + '</span><b>' + toArNum(x.s) + ' ⭐</b></div>';
+  const stack = html => '<div style="display:grid;gap:10px;margin-top:10px">' + html + '</div>';
+  const inputStyle = 'width:100%;padding:12px;border-radius:12px;border:2px solid #d9c9a8;font:inherit;font-size:16px;box-sizing:border-box';
+  const val = id => { const e = document.getElementById(id); return e ? e.value : ''; };
+  const TTL = '🎯 الأقرب؟';
+
+  function estMenu() { pxG.mode = 'est'; pxG.est = { kind: 'menu' }; renderPoints(); }
+  function soloStart(room) {
+    const seed = room ? room.code : Math.random().toString(36).slice(2);
+    pxG.mode = 'est'; pxG.est = { kind: 'solo', rs: rsFor(seed), i: 0, val: 50, ph: 'ask', stars: 0, err: 0, gs: [], last: null, done: false, room: room || null, added: false };
+    renderPoints();
+  }
+  const guessUI = (r, who) => '<p class="gm-q">' + (who ? escapeHTML(who) + '، ' : '') + 'كم عدد آيات <b>' + escapeHTML(sn(r)) + '</b>؟</p><div class="px-card gm-res"><div class="big" id="esVal">' + toArNum(50) + '</div><input type="range" id="esRange" min="1" max="300" step="1" value="50" style="width:100%" aria-label="تخمين عدد الآيات"></div>' +
+    '<div class="gm-opts"><button type="button" class="gm-opt" data-es="-10">−١٠</button><button type="button" class="gm-opt" data-es="-1">−١</button><button type="button" class="gm-opt" data-es="1">+١</button><button type="button" class="gm-opt" data-es="10">+١٠</button></div>' +
+    '<button type="button" data-es="ok" style="width:100%">ثبّت إجابتي</button>';
+
+  /* القائمة */
+  function menuView() {
+    const rm = roomLoad();
+    return back(TTL) + '<div class="px-card gm-res"><div class="px-sub" style="line-height:1.9">خمّن عدد آيات السورة: كلما اقتربت زادت نجومك. اختر طريقة اللعب:</div></div>' +
+      stack('<button type="button" data-es="solo">🎯 لوحدك (نقاط ومكافأة)</button><button type="button" class="secondary" data-es="hot">👥 سوا على جهاز واحد</button><button type="button" class="secondary" data-es="rmenu">🔑 غرفة بالكود مع أصحابك' + (rm ? ' (غرفتك ' + rm.code + ')' : '') + '</button>');
+  }
+
+  /* ---------- سوا على جهاز واحد ---------- */
+  function hotSetup() {
+    const g = pxG.est, names = g.names, chips = TEACH() ? (() => { try { return [...pxCompute().values()].map(s => s.name); } catch (e) { return []; } })() : [];
+    return back(TTL) + '<div class="px-card gm-res"><div class="px-sub" style="line-height:1.9">اكتبوا الأسماء (٢ إلى ' + toArNum(ES_MAX) + ' لاعبين). الجهاز يتمرّر بينكم، وكل واحد يخمّن في دوره من غير ما يشوف تخمين غيره.</div></div>' +
+      stack(names.map((n, i) => '<input class="es-name" maxlength="14" placeholder="اسم اللاعب ' + toArNum(i + 1) + '" value="' + escapeHTML(n) + '" style="' + inputStyle + '">').join('')) +
+      (chips.length ? '<div class="px-sub" style="margin-top:8px">أو اضغط على اسم طالب:</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + chips.slice(0, 40).map((c, i) => '<button type="button" class="secondary" data-es="hpick:' + i + '" style="padding:6px 10px">' + escapeHTML(c) + '</button>').join('') + '</div>' : '') +
+      stack((names.length < ES_MAX ? '<button type="button" class="secondary" data-es="hadd">+ إضافة لاعب</button>' : '') + (names.length > 2 ? '<button type="button" class="secondary" data-es="hdel">− إزالة آخر لاعب</button>' : '') + '<button type="button" data-es="hgo">ابدأ اللعب</button>') +
+      (g.msg ? '<div class="px-sub" style="margin-top:8px;color:#c62828">' + escapeHTML(g.msg) + '</div>' : '');
+  }
+  function hotView(stu) {
+    const g = pxG.est;
+    if (g.ph === 'setup') return hotSetup();
+    const head = topBar(TTL) + '<span class="px-badge">' + toArNum(g.round + 1) + ' / ' + toArNum(g.rs.length) + '</span><span class="px-badge">👥 ' + toArNum(g.players.length) + '</span></div>';
+    if (g.ph === 'cover') { const p = g.players[g.turn]; return head + '<div class="px-card gm-res"><div class="big">🔒</div><div class="px-sub" style="font-size:18px;line-height:1.9">مرّر الجهاز إلى<br><b style="font-size:26px">' + escapeHTML(p.n) + '</b></div></div><button type="button" data-es="hready" style="width:100%">جاهز، أرني السؤال</button>'; }
+    if (g.ph === 'guess') return head + guessUI(g.rs[g.round], g.players[g.turn].n).replace('id="esVal">' + toArNum(50), 'id="esVal">' + toArNum(g.val));
+    if (g.ph === 'rev') {
+      const r = g.rs[g.round], rows = rank(g.cur.map(c => ({ n: c.n, s: c.s, e: Math.abs(r[2] - c.v), v: c.v })));
+      return head + '<p class="gm-q">عدد آيات <b>' + escapeHTML(sn(r)) + '</b> هو <b>' + toArNum(r[2]) + '</b></p>' + rows.map(x => '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;margin-top:4px;background:' + (x.rk === 1 ? '#fff3d6' : '#faf5f6') + '"><span>' + (MED[x.rk - 1] || toArNum(x.rk)) + ' ' + escapeHTML(x.n) + ' · خمّن ' + toArNum(x.v) + '</span><b>' + '⭐'.repeat(x.s) + (x.s ? '' : '—') + '</b></div>').join('') +
+        '<button type="button" data-es="hnext" style="width:100%;margin-top:10px">' + (g.round + 1 >= g.rs.length ? 'عرض الترتيب النهائي' : 'الجولة التالية') + '</button>';
+    }
+    const rows = rank(g.players.map(p => ({ n: p.n, s: p.s, e: p.e }))), top = rows.filter(x => x.rk === 1);
+    return back(TTL).replace(/<\/div>$/, '') + '<span class="px-badge info">الترتيب النهائي</span></div><div class="px-card gm-res"><div class="big">🏆</div><div class="px-sub"><b>' + (top.length === 1 ? 'الفائز: ' + escapeHTML(top[0].n) : 'تعادل: ' + top.map(x => escapeHTML(x.n)).join(' و')) + '</b></div></div>' + rows.map(rankRow).join('') +
+      (TEACH() ? gmStuBar(stu) + gmAwardBtn(stu, 'الأقرب (غرفة)') : '') + stack('<button type="button" data-es="hagain">العبوا مرة أخرى بنفس اللاعبين</button><button type="button" class="secondary" data-es="esmenu">قائمة الأقرب</button>');
+  }
+  function hotAct(v) {
+    const g = pxG.est;
+    const readNames = () => { const ins = [...document.querySelectorAll('#pxBody .es-name')]; if (ins.length) g.names = ins.map(i => clean(i.value)); };
+    if (v === 'hadd') { readNames(); if (g.names.length < ES_MAX) g.names.push(''); g.msg = ''; renderPoints(); }
+    else if (v === 'hdel') { readNames(); if (g.names.length > 2) g.names.pop(); g.msg = ''; renderPoints(); }
+    else if (v.startsWith('hpick:')) {
+      readNames(); let chips = []; try { chips = [...pxCompute().values()].map(s => s.name); } catch (e) {}
+      const nm = chips[Number(v.slice(6))]; if (nm && !g.names.includes(clean(nm))) { const k = g.names.findIndex(n => !n); if (k >= 0) g.names[k] = clean(nm); else if (g.names.length < ES_MAX) g.names.push(clean(nm)); }
+      g.msg = ''; renderPoints();
+    }
+    else if (v === 'hgo') {
+      readNames(); const ns = g.names.filter(Boolean);
+      if (ns.length < 2) { g.msg = 'اكتبوا اسمين على الأقل'; renderPoints(); return; }
+      if (new Set(ns).size !== ns.length) { g.msg = 'الأسماء لازم تكون مختلفة'; renderPoints(); return; }
+      g.players = ns.map(n => ({ n, s: 0, e: 0 })); g.rs = rsFor(Math.random().toString(36).slice(2)); g.round = 0; g.turn = 0; g.cur = []; g.val = 50; g.ph = 'cover'; g.msg = ''; renderPoints();
+    }
+    else if (v === 'hready' && g.ph === 'cover') { g.val = 50; g.ph = 'guess'; renderPoints(); }
+    else if (v === 'ok' && g.ph === 'guess') {
+      const r = g.rs[g.round], p = g.players[g.turn], s = estStars(r[2], g.val); p.s += s; p.e += Math.abs(r[2] - g.val); g.cur.push({ n: p.n, v: g.val, s });
+      g.turn++; if (g.turn >= g.players.length) g.ph = 'rev'; else g.ph = 'cover'; renderPoints();
+    }
+    else if (v === 'hnext' && g.ph === 'rev') { g.round++; g.turn = 0; g.cur = []; g.ph = g.round >= g.rs.length ? 'final' : 'cover'; renderPoints(); }
+    else if (v === 'hagain' && g.ph === 'final') { g.players.forEach(p => { p.s = 0; p.e = 0; }); g.rs = rsFor(Math.random().toString(36).slice(2)); g.round = 0; g.turn = 0; g.cur = []; g.ph = 'cover'; renderPoints(); }
+  }
+
+  /* ---------- غرفة بالكود ---------- */
+  function rmenuView() {
+    const rm = roomLoad();
+    return back(TTL) + '<div class="px-card gm-res"><div class="px-sub" style="line-height:1.9">كل اللاعبين يلعبون <b>نفس الأسئلة</b> بنفس الكود، كل واحد على جهازه وفي الوقت اللي يناسبه، ثم يرسل نتيجته برسالة لصاحب الغرفة فيجمعها في ترتيب واحد.</div></div>' +
+      stack((rm ? '<button type="button" data-es="rresume">↩️ ارجع لغرفتي (' + rm.code + ' · ' + toArNum(rm.board.length) + ' لاعب)</button>' : '') + '<button type="button" ' + (rm ? 'class="secondary" ' : '') + 'data-es="rnew">➕ أنشئ غرفة جديدة</button><button type="button" class="secondary" data-es="rjoin">🔑 انضم بكود</button><button type="button" class="secondary" data-es="esmenu">رجوع</button>');
+  }
+  function nameForm(title, withCode, btn, act) {
+    const g = pxG.est;
+    return back(TTL) + '<div class="px-card gm-res"><div class="px-sub"><b>' + title + '</b></div></div>' +
+      stack((withCode ? '<input id="esCode" maxlength="20" placeholder="كود الغرفة (٦ حروف وأرقام)" autocapitalize="characters" style="' + inputStyle + ';text-align:center;letter-spacing:4px;direction:ltr" value="' + escapeHTML(g.codeIn || '') + '">' : '') +
+        '<input id="esName" maxlength="14" placeholder="اسمك" style="' + inputStyle + '" value="' + escapeHTML(g.nameIn || '') + '"><button type="button" data-es="' + act + '">' + btn + '</button><button type="button" class="secondary" data-es="rmenu">رجوع</button>') +
+      (g.msg ? '<div class="px-sub" style="margin-top:8px;color:#c62828">' + escapeHTML(g.msg) + '</div>' : '');
+  }
+  const inviteText = code => '🎯 تعال نلعب «الأقرب؟» في تِبيان!\nافتح التطبيق ← الألعاب ← الأقرب؟ ← غرفة بالكود ← انضم بكود، وأدخل الكود: ' + code + '\nكلنا هنلعب نفس الأسئلة ونشوف مين الأقرب 💪';
+  function lobbyView() {
+    const g = pxG.est, rm = roomLoad(); if (!rm) { return menuView(); }
+    const rows = rank(rm.board.map(b => ({ n: b.n, s: b.s, e: b.e })));
+    const hostPlayed = rm.board.some(b => b.n === rm.host);
+    return back(TTL).replace(/<\/div>$/, '') + '<span class="px-badge">🔑 غرفتك</span></div><div class="px-card gm-res"><div class="px-sub">كود الغرفة</div><div class="big" style="letter-spacing:6px;direction:ltr">' + rm.code + '</div></div>' +
+      stack('<button type="button" data-es="rinvite">📲 ادعُ أصحابك على واتساب</button>' + (hostPlayed ? '' : '<button type="button" class="secondary" data-es="rplay">🎯 العب جولتك (' + escapeHTML(rm.host) + ')</button>')) +
+      '<div class="px-card" style="margin-top:10px"><b>الترتيب (' + toArNum(rows.length) + ')</b>' + (rows.length ? rows.map(rankRow).join('') : '<div class="px-sub" style="margin-top:6px">لسه محدش أرسل نتيجته.</div>') + '</div>' +
+      '<div class="px-card"><b>أضف نتيجة صديق</b><div class="px-sub" style="margin:4px 0">ألصق رسالة النتيجة اللي وصلتك منه:</div><textarea id="esPaste" rows="3" placeholder="🎯 نتيجتي في «الأقرب؟» ... EST1.xxxx" style="' + inputStyle + ';direction:ltr;text-align:left"></textarea><button type="button" data-es="radd" style="width:100%;margin-top:8px">أضف للترتيب</button>' + (g.msg ? '<div class="px-sub" style="margin-top:6px;color:' + (g.ok ? '#2e7d32' : '#c62828') + '">' + escapeHTML(g.msg) + '</div>' : '') + '</div>' +
+      stack('<button type="button" class="secondary" data-es="rend">إنهاء الغرفة ومسحها</button><button type="button" class="secondary" data-es="esmenu">رجوع</button>');
+  }
+  function addResult(rm, text) {
+    const m = /EST1\.([A-Za-z0-9_-]+)/.exec(String(text || '')); if (!m) return 'لم أجد كود النتيجة في الرسالة';
+    let o; try { o = b64d(m[1]); } catch (e) { return 'كود النتيجة تالف، اطلب منه إعادة الإرسال'; }
+    if (!o || o.c !== rm.code) return 'الكود ده لغرفة تانية';
+    const n = clean(o.n), gs = Array.isArray(o.g) ? o.g.map(Number) : [];
+    if (!n || gs.length !== 5 || gs.some(x => !(x >= 1 && x <= 300) || x !== Math.floor(x))) return 'بيانات النتيجة غير صالحة';
+    const sc = score(rsFor(rm.code), gs), i = rm.board.findIndex(b => b.n === n);
+    const e = { n, g: gs, s: sc.s, e: sc.e };
+    if (i >= 0) { if (rm.board[i].s > e.s || (rm.board[i].s === e.s && rm.board[i].e <= e.e)) return n + ' موجود بنتيجة أفضل أو مساوية'; rm.board[i] = e; } else rm.board.push(e);
+    if (rm.board.length > 60) rm.board = rm.board.slice(-60);
+    roomSave(rm); return { n, s: sc.s };
+  }
+  function roomFinal(g) {
+    const rm = roomLoad(), me = g.room;
+    const payload = { c: me.code, n: me.name, g: g.gs }, code = 'EST1.' + b64e(payload);
+    g.share = '🎯 نتيجتي في «الأقرب؟» (غرفة ' + me.code + ')\n' + me.name + ': ⭐ ' + toArNum(g.stars) + ' من ' + toArNum(15) + '\nللصق عند صاحب الغرفة:\n' + code;
+    if (me.role === 'host' && rm && !g.added) { g.added = true; addResult(rm, code); }
+    return back(TTL).replace(/<\/div>$/, '') + '<span class="px-badge info">نتيجتك</span></div><div class="px-card gm-res"><div class="big">' + toArNum(g.stars) + ' / ' + toArNum(15) + '</div><div class="px-sub">' + escapeHTML(me.name) + ' · غرفة ' + me.code + '</div></div>' +
+      (me.role === 'host' ? stack('<button type="button" data-es="rresume">↩️ ارجع لغرفتي وشوف الترتيب</button>') : '<div class="px-sub" style="margin:8px 0;line-height:1.8">أرسل نتيجتك لصاحب الغرفة ليضيفها للترتيب:</div>' + stack('<button type="button" data-es="rshare">📲 أرسل النتيجة على واتساب</button><button type="button" class="secondary" data-es="rcopy">📋 انسخ رسالة النتيجة</button><button type="button" class="secondary" data-es="esmenu">قائمة الأقرب</button>'));
+  }
+
+  function roomAct(v) {
+    const g = pxG.est;
+    if (v === 'rmenu') { pxG.est = { kind: 'rmenu' }; renderPoints(); }
+    else if (v === 'rnew') { pxG.est = { kind: 'rhost', msg: '' }; renderPoints(); }
+    else if (v === 'rjoin') { pxG.est = { kind: 'rjoinf', msg: '' }; renderPoints(); }
+    else if (v === 'rcreate') {
+      const name = clean(val('esName')); if (!name) { g.nameIn = ''; g.msg = 'اكتب اسمك'; renderPoints(); return; }
+      roomSave({ code: newCode(), host: name, board: [], t: Date.now() }); pxG.est = { kind: 'lobby', msg: '' }; renderPoints();
+    }
+    else if (v === 'rresume') { if (roomLoad()) { pxG.est = { kind: 'lobby', msg: '' }; renderPoints(); } else { pxG.est = { kind: 'rmenu' }; renderPoints(); } }
+    else if (v === 'rgo') {
+      const code = val('esCode').toUpperCase().replace(/[^A-Z2-9]/g, ''), name = clean(val('esName'));
+      g.codeIn = code; g.nameIn = name;
+      if (!/^[A-Z2-9]{6}$/.test(code)) { g.msg = 'الكود لازم يكون ٦ حروف وأرقام'; renderPoints(); return; }
+      if (!name) { g.msg = 'اكتب اسمك'; renderPoints(); return; }
+      soloStart({ code, name, role: 'guest' });
+    }
+    else if (v === 'rplay') { const rm = roomLoad(); if (rm) soloStart({ code: rm.code, name: rm.host, role: 'host' }); }
+    else if (v === 'rinvite') { const rm = roomLoad(); if (rm) { try { window.open('https://wa.me/?text=' + encodeURIComponent(inviteText(rm.code)), '_blank'); } catch (e) {} } }
+    else if (v === 'radd') {
+      const rm = roomLoad(); if (!rm) return; const r = addResult(rm, val('esPaste'));
+      if (typeof r === 'string') { g.ok = false; g.msg = r; } else { g.ok = true; g.msg = '✔ أُضيفت نتيجة ' + r.n + ' (' + toArNum(r.s) + ' نجمة)'; }
+      renderPoints();
+    }
+    else if (v === 'rend') { if (confirm0()) { safeStorageSet(RK, ''); pxG.est = { kind: 'rmenu' }; renderPoints(); } }
+    else if (v === 'rshare') { if (g.share) { try { window.open('https://wa.me/?text=' + encodeURIComponent(g.share), '_blank'); } catch (e) {} } }
+    else if (v === 'rcopy') { if (g.share) { try { navigator.clipboard.writeText(g.share).then(() => toast('تم نسخ رسالة النتيجة'), () => toast('تعذّر النسخ، استخدم زر واتساب')); } catch (e) { toast('تعذّر النسخ، استخدم زر واتساب'); } } }
+  }
+  const confirm0 = () => { try { return window.confirm('هتمسح الغرفة وكل النتائج اللي جمعتها. متأكد؟'); } catch (e) { return true; } };
+
+  /* ---------- الفردي + التوجيه ---------- */
+  function estView(stu) {
+    const g = pxG.est;
+    if (g.kind === 'menu') return menuView();
+    if (g.kind === 'hot') return hotView(stu);
+    if (g.kind === 'rmenu') return rmenuView();
+    if (g.kind === 'rhost') return nameForm('اكتب اسمك لتنشئ الغرفة', false, 'أنشئ الغرفة', 'rcreate');
+    if (g.kind === 'rjoinf') return nameForm('أدخل كود الغرفة واسمك', true, 'ابدأ اللعب', 'rgo');
+    if (g.kind === 'lobby') return lobbyView();
+    if (g.done) {
+      if (g.room) return roomFinal(g);
+      const win = g.stars >= EST_WIN;
+      return finish(stu, TTL, toArNum(g.stars) + ' / ' + toArNum(15), ['نجومك في ' + toArNum(g.rs.length) + ' سور', g.stars >= 13 ? '<b>🥇 تقدير ممتاز</b>' : win ? 'أحسنت، يستحق مكافأة' : 'محاولة جيدة، جرّب مرة أخرى'], win, 'الأقرب', 'est').replace('data-gm="est">العب مرة أخرى', 'data-es="solo">العب مرة أخرى');
+    }
+    const r = g.rs[g.i], head = topBar(TTL) + '<span class="px-badge">' + toArNum(g.i + 1) + ' / ' + toArNum(g.rs.length) + '</span><span class="px-badge">⭐ ' + toArNum(g.stars) + '</span>' + (g.room ? '<span class="px-badge">🔑 ' + g.room.code + '</span>' : '') + '</div>';
+    if (g.ph === 'rev') {
+      const st = g.last;
+      return head + '<p class="gm-q">عدد آيات <b>' + escapeHTML(sn(r)) + '</b> هو <b>' + toArNum(r[2]) + '</b></p><div class="px-card gm-res"><div class="big">' + '⭐'.repeat(st.s) + (st.s ? '' : '—') + '</div><div class="px-sub">تخمينك: ' + toArNum(st.v) + (st.v === r[2] ? ' · بالضبط!' : ' · الفرق ' + toArNum(Math.abs(st.v - r[2]))) + '</div></div><button type="button" data-es="next" style="width:100%">' + (g.i + 1 >= g.rs.length ? 'عرض النتيجة' : 'التالي') + '</button>';
+    }
+    return head + guessUI(r, '').replace('id="esVal">' + toArNum(50), 'id="esVal">' + toArNum(g.val)).replace('value="50"', 'value="' + g.val + '"') + '<div class="px-sub" style="text-align:center;margin-top:6px">كلما اقتربت من العدد الصحيح زادت نجومك (حتى ٣)</div>';
+  }
+  function estSet(v) {
+    const g = pxG.est; if (!g || (g.ph !== 'ask' && g.ph !== 'guess')) return;
+    g.val = Math.min(300, Math.max(1, Math.round(v)));
+    const a = document.getElementById('esVal'), b = document.getElementById('esRange');
+    if (a) a.textContent = toArNum(g.val); if (b) b.value = g.val;
+  }
+  function estAct(v) {
+    const g = pxG.est; if (!g) return;
+    if (v === 'esmenu') { estMenu(); return; }
+    if (v === 'solo') { soloStart(null); return; }
+    if (v === 'hot') { pxG.est = { kind: 'hot', ph: 'setup', names: ['', ''], msg: '' }; renderPoints(); return; }
+    if (v === 'rmenu' || v === 'rnew' || v === 'rjoin' || v === 'rcreate' || v === 'rresume' || v === 'rgo' || v === 'rplay' || v === 'rinvite' || v === 'radd' || v === 'rend' || v === 'rshare' || v === 'rcopy') { roomAct(v); return; }
+    if (g.kind === 'hot') { if (/^-?\d+$/.test(v)) estSet(g.val + Number(v)); else hotAct(v); return; }
+    if (g.kind !== 'solo') return;
+    if (v === 'ok' && g.ph === 'ask') { const r = g.rs[g.i], s = estStars(r[2], g.val); g.stars += s; g.err += Math.abs(r[2] - g.val); g.gs.push(g.val); g.last = { v: g.val, s }; g.ph = 'rev'; renderPoints(); }
+    else if (v === 'next' && g.ph === 'rev') { g.i++; g.val = 50; g.ph = 'ask'; if (g.i >= g.rs.length) g.done = true; renderPoints(); }
+    else if (/^-?\d+$/.test(v)) estSet(g.val + Number(v));
+  }
+
+  /* ---------- 🔗 سلسلة السور ---------- */
+  const CH_WIN = 8;
+  function chMake(g) {
+    const n = SU().length, dirs = []; if (g.cur < n) dirs.push('next', 'next'); if (g.cur > 1) dirs.push('prev');
+    const dir = pick(dirs), ans = dir === 'next' ? g.cur + 1 : g.cur - 1;
+    const near = []; for (let k = g.cur - 5; k <= g.cur + 5; k++) if (k >= 1 && k <= n && k !== g.cur && k !== ans) near.push(k);
+    const far = []; for (let k = 1; k <= n; k++) if (k !== g.cur && k !== ans && !near.includes(k)) far.push(k);
+    const ds = shuf(near).slice(0, 2); shuf(far).forEach(k => { if (ds.length < 3) ds.push(k); });
+    g.q = { dir, ans, opts: shuf([ans].concat(ds)) }; g.pick = null;
+  }
+  function chInit() {
+    const g = { cur: 2 + rnd(99), lives: 2, score: 0, pick: null, q: null, over: false, best0: bestGet('chn_best') };
+    chMake(g); pxG.mode = 'chn'; pxG.chn = g; renderPoints();
+  }
+  function chView(stu) {
+    const g = pxG.chn, ttl = '🔗 سلسلة السور';
+    if (g.over) {
+      const win = g.score >= CH_WIN, nb = g.score > g.best0 && g.score > 0;
+      return finish(stu, ttl, toArNum(g.score), ['سورة متتالية صحيحة', nb ? '<b>🎉 رقم قياسي جديد!</b>' : (g.best0 ? 'أفضل رقم لك: ' + toArNum(g.best0) : ''), win ? 'ممتاز، يستحق مكافأة' : 'محاولة جيدة، جرّب مرة أخرى'].filter(Boolean), win, 'سلسلة السور', 'chn');
+    }
+    const cs = SU()[g.cur - 1], q = g.q;
+    return topBar(ttl) + '<span class="px-badge">' + '❤️'.repeat(g.lives) + (g.lives < 2 ? '🤍'.repeat(2 - g.lives) : '') + '</span><span class="px-badge">🔗 ' + toArNum(g.score) + '</span></div>' +
+      '<div class="px-card gm-res"><div class="px-sub">السورة الحالية</div><div class="big">' + toArNum(cs[0]) + '</div><div class="px-sub"><b>' + escapeHTML(sn(cs)) + '</b></div></div>' +
+      '<p class="gm-q">ما السورة التي ' + (q.dir === 'next' ? 'تأتي بعدها' : 'تأتي قبلها') + ' مباشرة في المصحف؟</p><div class="gm-opts">' +
+      q.opts.map((k, i) => '<button type="button" class="gm-opt' + (g.pick != null ? (k === q.ans ? ' right' : k === g.pick ? ' wrong' : '') : '') + '" data-ch="o' + i + '"' + (g.pick != null ? ' disabled' : '') + '>' + escapeHTML(SU()[k - 1][1]) + '</button>').join('') + '</div>';
+  }
+  function chAnswer(i) {
+    const g = pxG.chn; if (!g || g.over || g.pick != null) return;
+    const q = g.q; if (i < 0 || i >= q.opts.length) return;
+    g.pick = q.opts[i]; const ok = g.pick === q.ans;
+    if (ok) g.score++; else g.lives--;
+    renderPoints();
+    setTimeout(() => {
+      if (pxG.chn !== g || g.over) return;
+      if (g.lives <= 0) { g.over = true; if (g.score > g.best0) safeStorageSet('chn_best', String(g.score)); renderPoints(); return; }
+      g.cur = q.ans; chMake(g); renderPoints();
+    }, ok ? 450 : 1100);
+  }
+
+  /* ---------- ✔✖ صح أم خطأ ---------- */
+  const TF_WIN = 8;
+  const BASIC = [
+    ['عدد الصلوات المفروضة في اليوم والليلة خمس صلوات', 1, ''], ['صلاة الفجر ركعتان', 1, ''], ['صلاة الفجر أربع ركعات', 0, 'صلاة الفجر ركعتان'],
+    ['صلاة الظهر أربع ركعات', 1, ''], ['صلاة المغرب ثلاث ركعات', 1, ''], ['صلاة المغرب أربع ركعات', 0, 'صلاة المغرب ثلاث ركعات'],
+    ['صلاة العصر أربع ركعات', 1, ''], ['صلاة العشاء ركعتان', 0, 'صلاة العشاء أربع ركعات'], ['أركان الإسلام خمسة', 1, ''],
+    ['أركان الإيمان ستة', 1, ''], ['أركان الإيمان خمسة', 0, 'أركان الإيمان ستة'], ['صيام شهر رمضان من أركان الإسلام', 1, ''],
+    ['الزكاة من أركان الإسلام', 1, ''], ['الحج من أركان الإسلام', 1, ''], ['شهر رمضان هو الشهر التاسع في السنة الهجرية', 1, ''],
+    ['شهر رمضان هو الشهر الأول في السنة الهجرية', 0, 'الشهر الأول في السنة الهجرية هو المحرّم'], ['ذو الحجة هو آخر شهور السنة الهجرية', 1, ''],
+    ['عدد سور القرآن الكريم مئة وأربع عشرة سورة', 1, ''], ['عدد سور القرآن الكريم مئة وعشرون سورة', 0, 'عدد سور القرآن مئة وأربع عشرة سورة'],
+    ['أول سورة في المصحف هي سورة الفاتحة', 1, ''], ['أول سورة في المصحف هي سورة البقرة', 0, 'أول سورة في المصحف هي الفاتحة']
+  ];
+  function tfData() {
+    const S = SU(), t = rnd(4), truth = rnd(2);
+    if (t === 0) { const s = pick(S); let n = s[0]; if (!truth) { do { n = Math.max(1, Math.min(114, s[0] + (rnd(2) ? 1 : -1) * (1 + rnd(8)))); } while (n === s[0]); } return [sn(s) + ' ترتيبها ' + toArNum(n) + ' في المصحف', truth, 'ترتيب ' + sn(s) + ': ' + toArNum(s[0])]; }
+    if (t === 1) { const s = pick(S); let k = s[2]; if (!truth) { do { k = Math.max(1, s[2] + (rnd(2) ? 1 : -1) * (1 + rnd(Math.max(3, Math.round(s[2] * 0.2))))); } while (k === s[2]); } return ['عدد آيات ' + sn(s) + ' هو ' + toArNum(k), truth, 'عدد آيات ' + sn(s) + ': ' + toArNum(s[2])]; }
+    let a, b; do { a = pick(S); b = pick(S); } while (a === b || a[2] === b[2]);
+    if (t === 2) { const more = a[2] > b[2]; return ['عدد آيات ' + sn(a) + ' أكثر من عدد آيات ' + sn(b), more, sn(a) + ': ' + toArNum(a[2]) + ' آية، و' + sn(b) + ': ' + toArNum(b[2]) + ' آية']; }
+    const bef = a[0] < b[0]; return [sn(a) + ' تأتي قبل ' + sn(b) + ' في المصحف', bef, 'ترتيب ' + sn(a) + ': ' + toArNum(a[0]) + '، وترتيب ' + sn(b) + ': ' + toArNum(b[0])];
+  }
+  function tfInit() {
+    const qs = [], seen = new Set();
+    const add = q => { if (!seen.has(q[0])) { seen.add(q[0]); qs.push({ t: q[0], v: !!q[1], e: q[2] || '' }); return true; } return false; };
+    shuf(BASIC).slice(0, 4).forEach(add);
+    let guard = 0; while (qs.length < 10 && guard++ < 80) add(tfData());
+    pxG.mode = 'tf'; pxG.tf = { qs: shuf(qs), i: 0, score: 0, streak: 0, pick: null, miss: [], done: false }; renderPoints();
+  }
+  function tfView(stu) {
+    const g = pxG.tf, ttl = '✔✖ صح أم خطأ';
+    if (g.done) {
+      const win = g.score >= TF_WIN;
+      const ms = g.miss.slice(0, 3).map(m => '<li>' + escapeHTML(m.t) + '<br><b>' + escapeHTML(m.e || (m.v ? 'العبارة صحيحة' : 'العبارة خاطئة')) + '</b></li>').join('');
+      return finish(stu, ttl, toArNum(g.score) + ' / ' + toArNum(g.qs.length), [win ? 'ممتاز، يستحق مكافأة' : 'محاولة جيدة، جرّب مرة أخرى'], win, 'صح أم خطأ', 'tf').replace('</div></div>', '</div>' + (ms ? '<div class="px-sub" style="text-align:right;line-height:1.9;margin-top:8px">لتتعلّم من أخطائك:<ul style="margin:4px 0 0">' + ms + '</ul></div>' : '') + '</div>');
+    }
+    const q = g.qs[g.i], rv = g.pick != null, ok = rv && g.pick === q.v;
+    const btn = (val, lab, col) => '<button type="button" class="gm-opt' + (rv ? (val === q.v ? ' right' : val === g.pick ? ' wrong' : '') : '') + '" data-tf="' + (val ? 1 : 0) + '" style="flex:1;font-size:20px;font-weight:800' + (rv ? '' : ';border-color:' + col) + '"' + (rv ? ' disabled' : '') + '>' + lab + '</button>';
+    return topBar(ttl) + '<span class="px-badge">' + toArNum(g.i + 1) + ' / ' + toArNum(g.qs.length) + '</span><span class="px-badge">🔥 ' + toArNum(g.streak) + '</span></div>' +
+      '<div class="px-card gm-res"><div class="gm-q" style="font-size:19px;line-height:1.9;margin:6px 0">' + escapeHTML(q.t) + '</div></div>' +
+      '<div class="px-sub" style="text-align:center;min-height:2.6em;font-weight:800;line-height:1.7">' + (rv ? (ok ? 'أحسنت!' : escapeHTML(q.e || (q.v ? 'العبارة صحيحة' : 'العبارة خاطئة'))) : '') + '</div>' +
+      '<div style="display:flex;gap:10px">' + btn(true, '✔ صح', '#2e7d32') + btn(false, '✖ خطأ', '#c62828') + '</div>';
+  }
+  function tfAnswer(v) {
+    const g = pxG.tf; if (!g || g.done || g.pick != null) return;
+    const q = g.qs[g.i]; g.pick = !!v;
+    if (g.pick === q.v) { g.score++; g.streak++; } else { g.streak = 0; g.miss.push(q); }
+    renderPoints();
+    setTimeout(() => { if (pxG.tf !== g || g.done) return; g.i++; g.pick = null; if (g.i >= g.qs.length) g.done = true; renderPoints(); }, g.pick === q.v ? 500 : 1500);
+  }
+
+  /* ---------- ربط الألعاب بالواجهة ---------- */
+  const VIEWS = { est: estView, chn: chView, tf: tfView };
+  const TILES = [
+    ['est', '🎯 الأقرب؟', 'خمّن عدد الآيات: لوحدك، أو سوا على جهاز واحد، أو في غرفة بالكود'],
+    ['chn', '🔗 سلسلة السور', 'كمّل ترتيب المصحف سورة بعد سورة'],
+    ['tf', '✔✖ صح أم خطأ', 'عشر جمل سريعة، وتعرف أخطاءك في الآخر']
+  ];
+  const _v = pxGamesView;
+  pxGamesView = function (stu) {
+    if (MODES.includes(pxG.mode) && pxG[pxG.mode] && stu && stu.size) return VIEWS[pxG.mode](stu);
+    const h = _v.apply(this, arguments);
+    if (pxG.mode !== 'hub' || typeof h !== 'string') return h;
+    const mk = '<button type="button" class="gm-tile" data-gm="ln">', i = h.indexOf(mk);
+    if (i < 0) return h;
+    return h.slice(0, i) + TILES.map(t => '<button type="button" class="gm-tile wide" data-gm="' + t[0] + '"><b>' + t[1] + ' <span class="px-badge info">جديد</span></b><span>' + t[2] + '</span></button>').join('') + h.slice(i);
+  };
+  const _gs = gmStart;
+  gmStart = function (m) { if (m === 'est') { estMenu(); return; } if (m === 'chn') { chInit(); return; } if (m === 'tf') { tfInit(); return; } return _gs.apply(this, arguments); };
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t || !t.closest || !t.closest('#pxBody')) return;
+    let b = t.closest('[data-es]'); if (b) { estAct(b.dataset.es); return; }
+    b = t.closest('[data-ch]'); if (b && /^o\d+$/.test(b.dataset.ch)) { chAnswer(Number(b.dataset.ch.slice(1))); return; }
+    b = t.closest('[data-tf]'); if (b) tfAnswer(b.dataset.tf === '1');
+  });
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'esRange') estSet(Number(e.target.value)); });
+})();
+/* ===== v253: لوحة متصدّري «تحدّي الدقيقة» — المعلم يسجّل نتائج اللاعبين (لعبها بنفسه أو استلمها من ملخص الطالب)، وتظهر في «المتصدرون» وفي رابط الطالب ===== */
+(function () {
+  const KEY = 'quran_platform_blz_v1', MAXS = 60;
+  const rd = () => { try { const a = JSON.parse(safeStorageGet(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  const wr = a => safeStorageSet(KEY, JSON.stringify(a.slice(-800)));
+  window.tbBlzAdd = function (name, score, date) {
+    score = Math.floor(Number(score));
+    if (!name || !(score >= 0 && score <= MAXS) || !/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) return false;
+    const k = studentKey(name), a = rd(), i = a.findIndex(x => x.k === k && x.d === date);
+    if (i >= 0) { if (a[i].s >= score) return false; a[i].s = score; a[i].n = String(name); }
+    else a.push({ k, n: String(name), d: date, s: score });
+    wr(a); return true;
+  };
+  function rows(w) {
+    let roster = null; try { roster = pxCompute(); } catch (e) {}
+    const best = new Map();
+    rd().forEach(x => {
+      if (x.d < w.s || x.d > w.e || (roster && !roster.has(x.k))) return;
+      const c = best.get(x.k);
+      if (!c || x.s > c.s) best.set(x.k, { k: x.k, n: (roster && roster.get(x.k)) ? roster.get(x.k).name : x.n, s: x.s });
+    });
+    const r = [...best.values()].filter(x => x.s > 0).sort((a, b) => b.s - a.s || a.n.localeCompare(b.n, 'ar'));
+    let rk = 0; r.forEach((x, i) => { if (!i || x.s !== r[i - 1].s) rk = i + 1; x.rk = rk; });
+    return r;
+  }
+  function labels(r) {
+    const fn = n => normalizeStudentName(n).split(' ')[0], cnt = {}; r.forEach(x => { const f = fn(x.n); cnt[f] = (cnt[f] || 0) + 1; });
+    return r.map(x => { const f = fn(x.n); if (cnt[f] > 1) { const p = normalizeStudentName(x.n).split(' ')[1]; return f + (p ? ' ' + p[0] + '.' : ''); } return f; });
+  }
+  const M = ['🥇', '🥈', '🥉'];
+  window.tbBlzBoardFor = function (name) {
+    const r = rows(pxWeek(0)); if (!r.length) return null;
+    const lb = labels(r), me = studentKey(name), idx = r.findIndex(x => x.k === me);
+    const b = { r: r.slice(0, 5).map((x, i) => [lb[i], x.s]), c: r.length };
+    if (idx >= 0) { b.me = r[idx].rk; b.mn = r[idx].s; const up = r.filter(x => x.s > r[idx].s).pop(); if (up) b.nx = [lb[r.indexOf(up)], up.s - r[idx].s]; }
+    return b;
+  };
+  window.tbBlzBoardHtml = function () {
+    const r = rows(pxWeek(0)); if (!r.length) return '';
+    const lb = labels(r);
+    return '<div class="px-card"><b>⚡ متصدّرو تحدّي الدقيقة هذا الأسبوع</b>' + r.slice(0, 5).map((x, i) => '<div class="px-row"><span>' + (M[x.rk - 1] || toArNum(x.rk)) + ' ' + escapeHTML(lb[i]) + '</span><b>' + toArNum(x.s) + '</b></div>').join('') + '</div>';
+  };
+  window.tbBlzOnFinish = function (g) {
+    if (!(g.score > 0)) return;
+    let s = null; try { s = pxCompute().get(pxG.stu); } catch (e) {}
+    if (!s) return;
+    g.rec = tbBlzAdd(s.name, g.score, getTodayISO()) ? '✔ سُجّلت نتيجة ' + s.name + ' في لوحة المتصدرين' : 'لم تُسجَّل: لـ ' + s.name + ' رقم أعلى اليوم';
+  };
+  const _pl = pxLeadersView;
+  pxLeadersView = function (stu) {
+    const h = _pl.apply(this, arguments), r = rows(pxWeek(pxWeekOff));
+    if (!r.length) return h;
+    return h + '<div class="px-card"><b>⚡ تحدّي الدقيقة (أفضل نتيجة في الأسبوع)</b>' + r.slice(0, 10).map(x => '<div class="px-row"><span>' + (M[x.rk - 1] || toArNum(x.rk)) + ' ' + escapeHTML(x.n) + '</span><b>' + toArNum(x.s) + '</b></div>').join('') + '</div>';
+  };
+})();
 /* v146: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
 /* v129: ركن الطالب يعمل بدون إنترنت ويُثبَّت كتطبيق، رقم واتساب المعلم داخل الرابط، والواجب داخل رسالة التذكير. */
 /* v128: ركن الطالب (student.html): واجب وموعد تسميع ورابط واتساب، وألعاب للطالب. */
@@ -11411,17 +11813,20 @@ function tbClaimOpen(text) {
     return { name, r: tbClaimCompute(name, p.w) };
   };
   const first = view();
-  const lines = p.w.slice(0, 60).map(r => '<li>' + escapeHTML(String(r[0] || '')) + ' ×' + toArNum(Math.min(20, Number(r[1]) || 0)) + ' (' + pxFmtDate(String(r[2] || '')) + ')</li>').join('');
-  const body = '<p><b>' + escapeHTML(cands.length === 1 ? cands[0] : (p.n || '')) + '</b> يطلب إضافة نقاط عن:</p><ul>' + lines + '</ul>' + sel +
+  const zr = (Array.isArray(p.z) ? p.z : []).slice(0, 14).map(x => [Math.floor(Number(x && x[0])), String((x && x[1]) || '')]).filter(x => x[0] >= 1 && x[0] <= 60 && /^\d{4}-\d{2}-\d{2}$/.test(x[1]) && x[1] >= pxAddDays(getTodayISO(), -14) && x[1] <= pxAddDays(getTodayISO(), 1));
+const zline = zr.length ? '<p>⚡ تحدّي الدقيقة: ' + zr.map(x => '<b>' + toArNum(x[0]) + '</b> (' + pxFmtDate(x[1]) + ')').join('، ') + '<br><span class="px-note">ستُسجَّل في لوحة المتصدرين عند الضغط على «إضافة».</span></p>' : '';
+const lines = p.w.slice(0, 60).map(r => '<li>' + escapeHTML(String(r[0] || '')) + ' ×' + toArNum(Math.min(20, Number(r[1]) || 0)) + ' (' + pxFmtDate(String(r[2] || '')) + ')</li>').join('');
+  const body = '<p><b>' + escapeHTML(cands.length === 1 ? cands[0] : (p.n || '')) + '</b>' + (p.w.length ? ' يطلب إضافة نقاط عن:</p><ul>' + lines + '</ul>' : ' أرسل نتائجه:</p>') + zline + sel +
     '<p id="tbClaimSum"></p><p class="px-note">يُحتسب أول ' + toArNum(TB_CLAIM_PER_GAME_DAY) + ' فوز للعبة في اليوم، وبحد أقصى ' + toArNum(TB_CLAIM_DAY_PTS) + ' نقطة ألعاب يوميًا.</p>';
-  const upd = () => { const v = view(), el = document.getElementById('tbClaimSum'); if (el) el.innerHTML = v.r.total ? 'ستُضاف <b>' + toArNum(v.r.pts) + '</b> نقاط عن ' + toArNum(v.r.total) + ' فوز' + (v.r.total < v.r.asked ? ' (الباقي فوق السقف أو خارج المدة)' : '') : '<b>لا نقاط تُضاف</b>: السقف اليومي مكتمل أو التواريخ خارج المدة.'; };
+  const upd = () => { const v = view(), el = document.getElementById('tbClaimSum'); if (el) el.innerHTML = v.r.total ? 'ستُضاف <b>' + toArNum(v.r.pts) + '</b> نقاط عن ' + toArNum(v.r.total) + ' فوز' + (v.r.total < v.r.asked ? ' (الباقي فوق السقف أو خارج المدة)' : '') : (zr.length && !p.w.length ? 'لا نقاط للإضافة، ستُسجَّل نتيجة تحدّي الدقيقة فقط.' : '<b>لا نقاط تُضاف</b>: السقف اليومي مكتمل أو التواريخ خارج المدة.'); };
   const ov = pxDialog('إضافة نقاط من ملخص الطالب', body, () => {
-    const v = view(); if (!v.r.total) { showToast('لا نقاط للإضافة'); return false; }
+    const v = view(); if (!v.r.total && !zr.length) { showToast('لا نقاط للإضافة'); return false; }
     const b = pxRead(PX.bonus, []);
     v.r.acc.forEach(a => { for (let i = 0; i < a.n; i++) b.push({ id: pxUid(), name: v.name, p: PX_GAME_PTS, why: a.g, date: a.d, cid: p.u }); });
     pxWrite(PX.bonus, b);
+    let zc = 0; zr.forEach(x => { if (tbBlzAdd(v.name, x[0], x[1])) zc++; });
     const dn = pxRead(TB_CLAIMS_KEY, []); dn.push(p.u); pxWrite(TB_CLAIMS_KEY, dn.slice(-300));
-    showToast('تمت إضافة ' + toArNum(v.r.pts) + ' نقاط لـ ' + v.name); renderPoints();
+    showToast((v.r.pts ? 'تمت إضافة ' + toArNum(v.r.pts) + ' نقاط لـ ' + v.name : 'تم تسجيل نتائج ' + v.name) + (zc ? ' وسُجّلت نتيجة تحدّي الدقيقة' : '')); renderPoints();
   }, 'إضافة');
   const s = ov.querySelector('#tbClaimStu'); if (s) s.addEventListener('change', upd);
   upd();
@@ -13151,7 +13556,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v252', REL = 'شمس شتوية';
+  const VER = 'v255', REL = 'شمس شتوية';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -14656,7 +15061,7 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
     ['d','🤝 ألعب مع صاحبي',['g:duel','m:duel','g:team','g:pick']]
   ];
   const key=t=>t.dataset.gm?'g:'+t.dataset.gm:(t.dataset.mg?'m:'+t.dataset.mg:'');
-  const LK='tbTLastGame'; let open='';
+  const LK='tbTLastGame'; let open='n'; const NEWK=['g:blz','g:est','g:chn','g:tf'];
   const el=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
   function arrange(){
     const hub=root.querySelector('.gm-hub'); if(!hub||hub.dataset.arr||!hub.querySelector('[data-mg]')||!hub.querySelector('.gm-tile')) return;
@@ -14664,13 +15069,15 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
     const tiles=[...hub.querySelectorAll('.gm-tile')], by=new Map(tiles.map(t=>[key(t),t]));
     hub.querySelectorAll('.px-lbl').forEach(x=>x.remove());
     const used=new Set(), groups=SEC.map(([id,name,keys])=>{const l=keys.map(k=>by.get(k)).filter(Boolean);l.forEach(t=>used.add(t));return [id,name,l]});
-    tiles.filter(t=>!used.has(t)).forEach(t=>groups[0][2].push(t));
+    tiles.filter(t=>!used.has(t)&&!NEWK.includes(key(t))).forEach(t=>groups[0][2].push(t));
     const top=(title,t)=>{const d=el('<div class="mg-top"><div class="px-lbl">'+title+'</div></div>');const c=t.cloneNode(true);c.classList.add('wide');d.appendChild(c);hub.appendChild(d)};
     const solo=[].concat(groups[0][2],groups[1][2],groups[2][2]);
     const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
     if(solo.length) top('⭐ مفاجأة النهارده',solo[day%solo.length]);
     let lk=null; try{lk=localStorage.getItem(LK)}catch(e){}
     const last=lk&&by.get(lk); if(last) top('↩️ آخر لعبة',last);
+    const nl=NEWK.map(k=>by.get(k)).filter(Boolean);
+    if(nl.length){const d=el('<details class="mg-sec"'+(open==='n'?' open':'')+'><summary>🆕 جديد ('+nl.length.toLocaleString('ar-EG')+')</summary><div></div></details>');nl.forEach(t=>{t.classList.remove('wide');d.lastElementChild.appendChild(t)});d.addEventListener('toggle',()=>{if(d.open){open='n';hub.querySelectorAll('.mg-sec').forEach(o=>{if(o!==d)o.open=false})}else if(open==='n')open=''});hub.appendChild(d);const bb=hub.querySelector('[data-blzboard]');if(bb)hub.appendChild(bb);}
     groups.forEach(([id,name,list])=>{
       if(!list.length) return;
       const d=el('<details class="mg-sec"'+(open===id?' open':'')+'><summary>'+name+' ('+list.length.toLocaleString('ar-EG')+')</summary><div></div></details>');
