@@ -3710,7 +3710,7 @@ document.addEventListener('change',e=>{
 /* ===== v254: ألعاب جديدة: 🎯 الأقرب؟ · 🔗 سلسلة السور · ✔✖ صح أم خطأ — من بيانات السور (الترتيب وعدد الآيات) وحقائق أساسية متفق عليها ===== */
 (function () {
   if (typeof pxGamesView !== 'function' || typeof gmStart !== 'function') return;
-  const MODES = ['est', 'chn', 'tf'];
+  const MODES = ['est', 'chn', 'tf', 'grp'];
   const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
   const shuf = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = rnd(i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; };
   const SU = () => ALL_114_SURAHS;
@@ -4025,12 +4025,219 @@ document.addEventListener('change',e=>{
     setTimeout(() => { if (pxG.tf !== g || g.done) return; g.i++; g.pick = null; if (g.i >= g.qs.length) g.done = true; renderPoints(); }, g.pick === q.v ? 500 : 1500);
   }
 
+  /* ---------- 🏁 تحدّي الأصحاب: أي لعبة أسئلة تتلعب جماعي (جهاز واحد أو غرفة بالكود) ---------- */
+  const GQ = 8, GRK = 'grp_room';
+  const CATS = [
+    ['quiz', 'سؤال وجواب', 'Q', '📖', 'q'], ['ln', 'ألقاب السور', 'L', '🏷️', 'q'], ['wh', 'مَن أنا؟', 'W', '🕵️', 'q'], ['qs', 'قصص القرآن', 'S', '📚', 'q'], ['tj', 'أحكام التجويد', 'T', '🗣️', 'q'], ['tf', 'صح أم خطأ', 'F', '✔✖', 'q'], ['mix', 'مختلط', 'M', '🎲', 'q'],
+    ['pn', 'ما اسم الصورة؟', 'N', '🖼️', 'k'], ['pc', 'ما اللون؟', 'C', '🎨', 'k'], ['pk', 'كم عددها؟', 'P', '🔢', 'k'], ['po', 'أيهما مختلف؟', 'E', '🔍', 'k'], ['sh', 'ظل الصورة', 'D', '🌓', 'k'], ['sn', 'أصوات الحيوانات', 'U', '🔊', 'k'], ['lp', 'من الحرف للصورة', 'H', '🔤', 'k'], ['ak', 'أخلاق وآداب', 'K', '🤝', 'k'], ['ap', 'أكمل النمط', 'A', '🧩', 'k']
+  ];
+  const HOT_ONLY = [['sq', 'أحداث السيرة', '', '🕌', 't'], ['mm', 'مكي أم مدني؟', '', '🕋', 't'], ['mt', 'أكمل المتن', '', '📜', 't']]; /* لعبات المعلم: جهاز واحد فقط (إعداداتها بتختلف بين الأجهزة) */
+  const catOf = id => CATS.concat(HOT_ONLY).find(c => c[0] === id);
+  const catName = id => { const c = catOf(id); return c ? c[3] + ' ' + c[1] : id; };
+  function withSeed(seed, fn) { const o = Math.random; Math.random = prng(seed); try { return fn(); } finally { Math.random = o; } }
+  function capture(m) { /* بنشغّل اللعبة الأصلية على صامت ونقرأ أسئلتها، من غير ما نعرض حاجة */
+    const save = { mode: pxG.mode, quiz: pxG.quiz }, rp = renderPoints; let out = null;
+    renderPoints = function () {};
+    try { pxG.quiz = null; gmStart(m); out = (pxG.mode === 'quiz' && pxG.quiz && Array.isArray(pxG.quiz.qs)) ? pxG.quiz.qs : null; } catch (e) { out = null; }
+    finally { renderPoints = rp; pxG.mode = save.mode; pxG.quiz = save.quiz; }
+    return out;
+  }
+  function tfQs() {
+    const out = [], seen = new Set(), add = q => { if (!seen.has(q[0])) { seen.add(q[0]); out.push({ q: q[0], a: q[1] ? '✔ صح' : '✖ خطأ', o: ['✔ صح', '✖ خطأ'] }); } };
+    shuf(BASIC).slice(0, 3).forEach(add); let n = 0; while (out.length < GQ && n++ < 80) add(tfData());
+    return shuf(out);
+  }
+  function build(cat, seed) {
+    return withSeed(seed, () => {
+      const out = [], seen = new Set();
+      const add = q => {
+        if (!q || !Array.isArray(q.o) || q.o.length < 2 || !q.o.includes(q.a)) return;
+        const k = q.q + '|' + q.a + '|' + (q.verse || ''); if (seen.has(k)) return; seen.add(k);
+        out.push({ q: String(q.q), a: q.a, o: q.o.slice(), verse: q.verse || '', hints: q.hints || null, big: !!q.big });
+      };
+      const mk = c => c === 'tf' ? tfQs() : (capture(c) || []);
+      if (cat === 'mix') { const ord = ['quiz', 'ln', 'qs', 'tj', 'wh', 'tf']; for (let r = 0; r < 6 && out.length < GQ; r++) ord.forEach(c => { if (out.length < GQ) mk(c).slice(0, 2).forEach(add); }); return shuf(out.slice(0, GQ)); }
+      for (let r = 0; r < 8 && out.length < GQ; r++) mk(cat).forEach(add);
+      return out.slice(0, GQ);
+    });
+  }
+  const gScore = (qs, ans) => qs.reduce((s, q, i) => s + (q.o[ans[i]] === q.a ? 1 : 0), 0);
+  const secs = ms => Math.max(0, Math.round(ms / 1000));
+  const optStyle = (q, o) => (q.big || /^[\p{Extended_Pictographic}\u200d\ufe0f\s]+$/u.test(o)) ? ' style="font-size:2em;line-height:1.3"' : '';
+  const grpRows = list => rank(list).map(x => '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;margin-top:4px;background:' + (x.rk === 1 ? '#fff3d6' : '#faf5f6') + '"><span>' + (MED[x.rk - 1] || toArNum(x.rk)) + ' ' + escapeHTML(x.n) + '</span><b>' + toArNum(x.s) + ' / ' + toArNum(GQ) + ' · ' + toArNum(secs(x.e)) + ' ث</b></div>').join('');
+  const gTitle = g => topBar('🏁 ' + (g.cat ? catName(g.cat) : 'تحدّي الأصحاب'));
+  const gBack = () => back('🏁 تحدّي الأصحاب');
+  const gRoomLoad = () => { try { const o = JSON.parse(safeStorageGet(GRK) || 'null'); return (o && /^G[A-Z][A-Z2-9]{5}$/.test(o.code) && Array.isArray(o.board)) ? o : null; } catch (e) { return null; } };
+  const gRoomSave = o => safeStorageSet(GRK, JSON.stringify(o));
+  const codeCat = code => { const c = CATS.find(x => x[2] === code[1]); return c ? c[0] : null; };
+  const newGCode = cat => { let c = 'G' + CATS.find(x => x[0] === cat)[2]; for (let i = 0; i < 5; i++) c += CODE_AL[rnd(CODE_AL.length)]; return c; };
+
+  function grpMenu() { pxG.mode = 'grp'; pxG.grp = { kind: 'menu' }; renderPoints(); }
+  function menuV() {
+    const rm = gRoomLoad(), grid = list => '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">' + list.map(c => '<button type="button" class="secondary" data-gp="cat:' + c[0] + '" style="padding:12px 6px">' + c[3] + ' ' + escapeHTML(c[1]) + '</button>').join('') + '</div>';
+    return gBack() + '<div class="px-card gm-res"><div class="px-sub" style="line-height:1.9">اختر اللعبة اللي تلعبوها سوا، ثم اختر طريقة اللعب. كلكم بتلعبوا <b>نفس الأسئلة</b>، والإجابات الصحيحة تظهر في الآخر.</div></div>' +
+      '<div class="px-sub" style="margin-top:10px"><b>قرآن وعلوم</b></div>' + grid(CATS.filter(c => c[4] === 'q')) + '<div class="px-sub" style="margin-top:12px"><b>للصغار</b></div>' + grid(CATS.filter(c => c[4] === 'k')) +
+      (TEACH() ? '<div class="px-sub" style="margin-top:12px"><b>للمعلم (على جهاز واحد فقط)</b></div>' + grid(HOT_ONLY) : '') +
+      stack((rm ? '<button type="button" data-gp="rresume">↩️ ارجع لغرفتي (' + rm.code + ' · ' + toArNum(rm.board.length) + ' لاعب)</button>' : '') + '<button type="button" class="secondary" data-gp="rjoin">🔑 انضم لغرفة بكود</button>');
+  }
+  function modeV(g) {
+    const room = CATS.some(c => c[0] === g.cat);
+    return gBack().replace(/<\/div>$/, '') + '<span class="px-badge">' + escapeHTML(catName(g.cat)) + '</span></div><div class="px-card gm-res"><div class="px-sub">إزاي تحبوا تلعبوا؟</div></div>' +
+      stack('<button type="button" data-gp="hot">👥 سوا على جهاز واحد</button>' + (room ? '<button type="button" class="secondary" data-gp="rnew">🔑 غرفة بالكود (كل واحد على جهازه)</button>' : '<div class="px-sub">هذه اللعبة للجهاز الواحد فقط.</div>') + '<button type="button" class="secondary" data-gp="menu">رجوع</button>');
+  }
+  const qHtml = (q, ctrl) => (q.verse ? '<div class="gm-verse">' + q.verse + '</div>' : '') + (q.hints ? '<ol class="gm-hints">' + q.hints.map(h => '<li>' + escapeHTML(h) + '</li>').join('') + '</ol>' : '') + '<p class="gm-q">' + escapeHTML(q.q) + '</p><div class="gm-opts">' + ctrl + '</div>';
+  function playV(g) {
+    const p = g.play, q = p.qs[p.i];
+    return gTitle(g) + '<span class="px-badge">' + toArNum(p.i + 1) + ' / ' + toArNum(p.qs.length) + '</span>' + (p.who ? '<span class="px-badge">👤 ' + escapeHTML(p.who) + '</span>' : '') + '</div><div class="px-bar"><i style="width:' + Math.round(p.i / p.qs.length * 100) + '%"></i></div>' +
+      qHtml(q, q.o.map((o, i) => '<button type="button" class="gm-opt' + (q.verse ? ' ar' : '') + '" data-gp="o' + i + '"' + optStyle(q, o) + '>' + escapeHTML(o) + '</button>').join('')) +
+      '<div class="px-sub" style="text-align:center;margin-top:8px">الإجابات الصحيحة تظهر لكم في الآخر</div>';
+  }
+  /* ---- جهاز واحد ---- */
+  function hotSetupV(g) {
+    const chips = TEACH() ? (() => { try { return [...pxCompute().values()].map(s => s.name); } catch (e) { return []; } })() : [];
+    return gTitle(g) + '</div><div class="px-card gm-res"><div class="px-sub" style="line-height:1.9">اكتبوا الأسماء (٢ إلى ' + toArNum(ES_MAX) + '). كل واحد يلعب مجموعته بدوره، والجهاز يتمرّر بينكم. لو تعادلتم يفوز الأسرع.</div></div>' +
+      stack(g.names.map((n, i) => '<input class="es-name" maxlength="14" placeholder="اسم اللاعب ' + toArNum(i + 1) + '" value="' + escapeHTML(n) + '" style="' + inputStyle + '">').join('')) +
+      (chips.length ? '<div class="px-sub" style="margin-top:8px">أو اضغط على اسم طالب:</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + chips.slice(0, 40).map((c, i) => '<button type="button" class="secondary" data-gp="hpick:' + i + '" style="padding:6px 10px">' + escapeHTML(c) + '</button>').join('') + '</div>' : '') +
+      stack((g.names.length < ES_MAX ? '<button type="button" class="secondary" data-gp="hadd">+ إضافة لاعب</button>' : '') + (g.names.length > 2 ? '<button type="button" class="secondary" data-gp="hdel">− إزالة آخر لاعب</button>' : '') + '<button type="button" data-gp="hgo">ابدأ اللعب</button>') +
+      (g.msg ? '<div class="px-sub" style="margin-top:8px;color:#c62828">' + escapeHTML(g.msg) + '</div>' : '');
+  }
+  function hotV(g, stu) {
+    if (g.ph === 'setup') return hotSetupV(g);
+    if (g.ph === 'cover') { const p = g.players[g.turn]; return gTitle(g) + '<span class="px-badge">' + toArNum(g.turn + 1) + ' / ' + toArNum(g.players.length) + '</span></div><div class="px-card gm-res"><div class="big">🔒</div><div class="px-sub" style="font-size:18px;line-height:1.9">مرّر الجهاز إلى<br><b style="font-size:26px">' + escapeHTML(p.n) + '</b></div></div><button type="button" data-gp="hready" style="width:100%">جاهز، ابدأ الأسئلة</button>'; }
+    if (g.ph === 'play') return playV(g);
+    if (g.ph === 'review') {
+      return gTitle(g) + '</div>' + g.qs.map((q, i) => { const miss = g.players.filter(p => q.o[p.ans[i]] !== q.a).map(p => escapeHTML(p.n)); return '<div class="px-card" style="margin-top:8px">' + (q.verse ? '<div class="gm-verse" style="font-size:.7em">' + q.verse + '</div>' : '') + '<div><b>' + toArNum(i + 1) + '.</b> ' + escapeHTML(q.q) + '</div><div class="px-sub" style="margin-top:4px">الصح: <b>' + escapeHTML(q.a) + '</b></div><div class="px-sub">' + (miss.length ? 'أخطأ: ' + miss.join('، ') : '✔ أجاب الكل صح') + '</div></div>'; }).join('') + stack('<button type="button" data-gp="hres">رجوع للترتيب</button>');
+    }
+    const rows = rank(g.players.map(p => ({ n: p.n, s: p.s, e: p.ms }))), top = rows.filter(x => x.rk === 1);
+    return gTitle(g).replace(/<\/div>$/, '') + '<span class="px-badge info">الترتيب النهائي</span></div><div class="px-card gm-res"><div class="big">🏆</div><div class="px-sub"><b>' + (top.length === 1 ? 'الفائز: ' + escapeHTML(top[0].n) : 'تعادل: ' + top.map(x => escapeHTML(x.n)).join(' و')) + '</b></div></div>' + grpRows(g.players.map(p => ({ n: p.n, s: p.s, e: p.ms }))) +
+      (TEACH() ? gmStuBar(stu) + gmAwardBtn(stu, 'تحدّي الأصحاب') : '') + stack('<button type="button" class="secondary" data-gp="hrev">📋 راجع الأسئلة والإجابات الصحيحة</button><button type="button" data-gp="hagain">العبوا مرة أخرى بنفس اللاعبين</button><button type="button" class="secondary" data-gp="menu">قائمة تحدّي الأصحاب</button>');
+  }
+  function startSet(g, who, ctx) { g.play = { qs: g.qs, i: 0, ans: [], t0: Date.now(), who, ctx }; }
+  function gHotAct(v) {
+    const g = pxG.grp;
+    const readNames = () => { const ins = [...document.querySelectorAll('#pxBody .es-name')]; if (ins.length) g.names = ins.map(i => clean(i.value)); };
+    if (v === 'hadd') { readNames(); if (g.names.length < ES_MAX) g.names.push(''); g.msg = ''; renderPoints(); }
+    else if (v === 'hdel') { readNames(); if (g.names.length > 2) g.names.pop(); g.msg = ''; renderPoints(); }
+    else if (v.startsWith('hpick:')) {
+      readNames(); let chips = []; try { chips = [...pxCompute().values()].map(s => s.name); } catch (e) {}
+      const nm = chips[Number(v.slice(6))]; if (nm && !g.names.includes(clean(nm))) { const k = g.names.findIndex(n => !n); if (k >= 0) g.names[k] = clean(nm); else if (g.names.length < ES_MAX) g.names.push(clean(nm)); }
+      g.msg = ''; renderPoints();
+    }
+    else if (v === 'hgo' || v === 'hagain') {
+      if (v === 'hgo') {
+        readNames(); const ns = g.names.filter(Boolean);
+        if (ns.length < 2) { g.msg = 'اكتبوا اسمين على الأقل'; renderPoints(); return; }
+        if (new Set(ns).size !== ns.length) { g.msg = 'الأسماء لازم تكون مختلفة'; renderPoints(); return; }
+        g.players = ns.map(n => ({ n, ans: [], ms: 0, s: 0 }));
+      } else g.players = g.players.map(p => ({ n: p.n, ans: [], ms: 0, s: 0 }));
+      g.qs = build(g.cat, Math.random().toString(36).slice(2));
+      if (g.qs.length < 3) { g.ph = 'setup'; g.msg = 'تعذّر تجهيز الأسئلة، جرّب لعبة تانية'; renderPoints(); return; }
+      g.turn = 0; g.ph = 'cover'; g.msg = ''; renderPoints();
+    }
+    else if (v === 'hready' && g.ph === 'cover') { startSet(g, g.players[g.turn].n, 'hot'); g.ph = 'play'; renderPoints(); }
+    else if (v === 'hrev') { g.ph = 'review'; renderPoints(); }
+    else if (v === 'hres') { g.ph = 'done'; renderPoints(); }
+  }
+  function onPick(i) {
+    const g = pxG.grp; if (!g || !g.play || g.play.i >= g.play.qs.length) return;
+    const p = g.play, q = p.qs[p.i]; if (i < 0 || i >= q.o.length) return;
+    p.ans.push(i); p.i++;
+    if (p.i < p.qs.length) { renderPoints(); return; }
+    const ms = Date.now() - p.t0;
+    if (p.ctx === 'hot') { const pl = g.players[g.turn]; pl.ans = p.ans; pl.ms = ms; pl.s = gScore(p.qs, p.ans); g.play = null; g.turn++; g.ph = g.turn >= g.players.length ? 'done' : 'cover'; }
+    else { g.fin = { ans: p.ans, ms, s: gScore(p.qs, p.ans), qs: p.qs }; g.play = null; g.kind = 'rfinal'; if (p.room.role === 'host') gAddResult(gRoomLoad(), 'GRP1.' + b64e({ c: p.room.code, n: p.room.name, a: p.ans, t: secs(ms) })); }
+    renderPoints();
+  }
+  /* ---- غرفة بالكود ---- */
+  function gNameForm(g, title, withCode, btn, act) {
+    return gBack() + '<div class="px-card gm-res"><div class="px-sub"><b>' + title + '</b></div></div>' + stack((withCode ? '<input id="esCode" maxlength="20" placeholder="كود الغرفة" autocapitalize="characters" style="' + inputStyle + ';text-align:center;letter-spacing:4px;direction:ltr" value="' + escapeHTML(g.codeIn || '') + '">' : '') +
+      '<input id="esName" maxlength="14" placeholder="اسمك" style="' + inputStyle + '" value="' + escapeHTML(g.nameIn || '') + '"><button type="button" data-gp="' + act + '">' + btn + '</button><button type="button" class="secondary" data-gp="menu">رجوع</button>') + (g.msg ? '<div class="px-sub" style="margin-top:8px;color:#c62828">' + escapeHTML(g.msg) + '</div>' : '');
+  }
+  const gInvite = rm => '🏁 تعال نلعب «' + catOf(codeCat(rm.code))[1] + '» في تِبيان!\nافتح التطبيق ← الألعاب ← تحدّي الأصحاب ← انضم لغرفة بكود، وأدخل الكود: ' + rm.code + '\nكلنا هنلعب نفس الأسئلة ونشوف مين الأسرع والأذكى 💪';
+  function lobbyV(g) {
+    const rm = gRoomLoad(); if (!rm) return menuV();
+    const hostPlayed = rm.board.some(b => b.n === rm.host);
+    return gBack().replace(/<\/div>$/, '') + '<span class="px-badge">🔑 غرفتك</span></div><div class="px-card gm-res"><div class="px-sub">' + escapeHTML(catName(codeCat(rm.code))) + ' · كود الغرفة</div><div class="big" style="letter-spacing:4px;direction:ltr">' + rm.code + '</div></div>' +
+      stack('<button type="button" data-gp="rinvite">📲 ادعُ أصحابك على واتساب</button>' + (hostPlayed ? '' : '<button type="button" class="secondary" data-gp="rplay">▶️ العب جولتك (' + escapeHTML(rm.host) + ')</button>')) +
+      '<div class="px-card" style="margin-top:10px"><b>الترتيب (' + toArNum(rm.board.length) + ')</b>' + (rm.board.length ? grpRows(rm.board.map(b => ({ n: b.n, s: b.s, e: b.t * 1000 }))) : '<div class="px-sub" style="margin-top:6px">لسه محدش أرسل نتيجته.</div>') + '</div>' +
+      '<div class="px-card"><b>أضف نتيجة صديق</b><div class="px-sub" style="margin:4px 0">ألصق رسالة النتيجة اللي وصلتك منه:</div><textarea id="esPaste" rows="3" placeholder="🏁 نتيجتي ... GRP1.xxxx" style="' + inputStyle + ';direction:ltr;text-align:left"></textarea><button type="button" data-gp="radd" style="width:100%;margin-top:8px">أضف للترتيب</button>' + (g.msg ? '<div class="px-sub" style="margin-top:6px;color:' + (g.ok ? '#2e7d32' : '#c62828') + '">' + escapeHTML(g.msg) + '</div>' : '') + '</div>' +
+      stack('<button type="button" class="secondary" data-gp="rend">إنهاء الغرفة ومسحها</button><button type="button" class="secondary" data-gp="menu">رجوع</button>');
+  }
+  function gAddResult(rm, text) {
+    if (!rm) return 'لا توجد غرفة';
+    const m = /GRP1\.([A-Za-z0-9_-]+)/.exec(String(text || '')); if (!m) return 'لم أجد كود النتيجة في الرسالة';
+    let o; try { o = b64d(m[1]); } catch (e) { return 'كود النتيجة تالف، اطلب منه إعادة الإرسال'; }
+    if (!o || o.c !== rm.code) return 'الكود ده لغرفة تانية';
+    const qs = build(codeCat(rm.code), rm.code), n = clean(o.n), a = Array.isArray(o.a) ? o.a.map(Number) : [], t = Number(o.t);
+    if (!n || !qs.length || a.length !== qs.length || a.some((x, i) => !(x >= 0 && x < qs[i].o.length) || x !== Math.floor(x)) || !(t >= 0 && t <= 3600)) return 'بيانات النتيجة غير صالحة';
+    const e = { n, a, s: gScore(qs, a), t: Math.round(t) }, i = rm.board.findIndex(b => b.n === n);
+    if (i >= 0) { if (rm.board[i].s > e.s || (rm.board[i].s === e.s && rm.board[i].t <= e.t)) return n + ' موجود بنتيجة أفضل أو مساوية'; rm.board[i] = e; } else rm.board.push(e);
+    if (rm.board.length > 60) rm.board = rm.board.slice(-60);
+    gRoomSave(rm); return { n, s: e.s };
+  }
+  function rfinalV(g) {
+    const me = g.me, f = g.fin, code = 'GRP1.' + b64e({ c: me.code, n: me.name, a: f.ans, t: secs(f.ms) });
+    g.share = '🏁 نتيجتي في «' + catOf(codeCat(me.code))[1] + '» (غرفة ' + me.code + ')\n' + me.name + ': ' + toArNum(f.s) + ' من ' + toArNum(f.qs.length) + ' في ' + toArNum(secs(f.ms)) + ' ثانية\nللصق عند صاحب الغرفة:\n' + code;
+    return gBack().replace(/<\/div>$/, '') + '<span class="px-badge info">نتيجتك</span></div><div class="px-card gm-res"><div class="big">' + toArNum(f.s) + ' / ' + toArNum(f.qs.length) + '</div><div class="px-sub">' + escapeHTML(me.name) + ' · ' + toArNum(secs(f.ms)) + ' ثانية · غرفة ' + me.code + '</div></div>' +
+      '<div style="margin-top:8px">' + f.qs.map((q, i) => '<div class="px-card" style="margin-top:6px"><div><b>' + toArNum(i + 1) + '.</b> ' + escapeHTML(q.q) + '</div><div class="px-sub">الصح: <b>' + escapeHTML(q.a) + '</b> · ' + (q.o[f.ans[i]] === q.a ? '✔ إجابتك صح' : '✖ إجابتك: ' + escapeHTML(q.o[f.ans[i]])) + '</div></div>').join('') + '</div>' +
+      (me.role === 'host' ? stack('<button type="button" data-gp="rresume">↩️ ارجع لغرفتي وشوف الترتيب</button>') : '<div class="px-sub" style="margin:8px 0;line-height:1.8">أرسل نتيجتك لصاحب الغرفة ليضيفها للترتيب:</div>' + stack('<button type="button" data-gp="rshare">📲 أرسل النتيجة على واتساب</button><button type="button" class="secondary" data-gp="rcopy">📋 انسخ رسالة النتيجة</button><button type="button" class="secondary" data-gp="menu">قائمة تحدّي الأصحاب</button>'));
+  }
+  function gRoomAct(v) {
+    const g = pxG.grp;
+    if (v === 'rnew') { pxG.grp = { kind: 'rhost', cat: g.cat, msg: '' }; renderPoints(); }
+    else if (v === 'rjoin') { pxG.grp = { kind: 'rjoinf', msg: '' }; renderPoints(); }
+    else if (v === 'rcreate') {
+      const name = clean(val('esName')); if (!name) { g.msg = 'اكتب اسمك'; renderPoints(); return; }
+      gRoomSave({ code: newGCode(g.cat), host: name, board: [], t: Date.now() }); pxG.grp = { kind: 'lobby', msg: '' }; renderPoints();
+    }
+    else if (v === 'rresume') { if (gRoomLoad()) pxG.grp = { kind: 'lobby', msg: '' }; else pxG.grp = { kind: 'menu' }; renderPoints(); }
+    else if (v === 'rgo') {
+      const code = val('esCode').toUpperCase().replace(/[^A-Z2-9]/g, ''), name = clean(val('esName'));
+      g.codeIn = code; g.nameIn = name;
+      if (!/^G[A-Z][A-Z2-9]{5}$/.test(code) || !codeCat(code)) { g.msg = 'الكود ده غير صحيح. لازم يبدأ بحرف G ويكون ٧ حروف وأرقام'; renderPoints(); return; }
+      if (!name) { g.msg = 'اكتب اسمك'; renderPoints(); return; }
+      const qs = build(codeCat(code), code); if (qs.length < 3) { g.msg = 'اللعبة دي مش متاحة في تطبيقك'; renderPoints(); return; }
+      pxG.grp = { kind: 'rplay', qs, me: { code, name, role: 'guest' } }; pxG.grp.play = { qs, i: 0, ans: [], t0: Date.now(), who: name, ctx: 'room', room: pxG.grp.me }; renderPoints();
+    }
+    else if (v === 'rplay') {
+      const rm = gRoomLoad(); if (!rm) return; const qs = build(codeCat(rm.code), rm.code); if (qs.length < 3) return;
+      const me = { code: rm.code, name: rm.host, role: 'host' }; pxG.grp = { kind: 'rplay', qs, me }; pxG.grp.play = { qs, i: 0, ans: [], t0: Date.now(), who: rm.host, ctx: 'room', room: me }; renderPoints();
+    }
+    else if (v === 'rinvite') { const rm = gRoomLoad(); if (rm) { try { window.open('https://wa.me/?text=' + encodeURIComponent(gInvite(rm)), '_blank'); } catch (e) {} } }
+    else if (v === 'radd') { const rm = gRoomLoad(); if (!rm) return; const r = gAddResult(rm, val('esPaste')); if (typeof r === 'string') { g.ok = false; g.msg = r; } else { g.ok = true; g.msg = '✔ أُضيفت نتيجة ' + r.n + ' (' + toArNum(r.s) + ' من ' + toArNum(GQ) + ')'; } renderPoints(); }
+    else if (v === 'rend') { if (confirm0()) { safeStorageSet(GRK, ''); pxG.grp = { kind: 'menu' }; renderPoints(); } }
+    else if (v === 'rshare') { if (g.share) { try { window.open('https://wa.me/?text=' + encodeURIComponent(g.share), '_blank'); } catch (e) {} } }
+    else if (v === 'rcopy') { if (g.share) { try { navigator.clipboard.writeText(g.share).then(() => toast('تم نسخ رسالة النتيجة'), () => toast('تعذّر النسخ، استخدم زر واتساب')); } catch (e) { toast('تعذّر النسخ، استخدم زر واتساب'); } } }
+  }
+  function grpView(stu) {
+    const g = pxG.grp;
+    if (g.kind === 'menu') return menuV();
+    if (g.kind === 'mode') return modeV(g);
+    if (g.kind === 'hot') return hotV(g, stu);
+    if (g.kind === 'rhost') return gNameForm(g, 'اكتب اسمك لتنشئ الغرفة', false, 'أنشئ الغرفة', 'rcreate');
+    if (g.kind === 'rjoinf') return gNameForm(g, 'أدخل كود الغرفة واسمك', true, 'ابدأ اللعب', 'rgo');
+    if (g.kind === 'lobby') return lobbyV(g);
+    if (g.kind === 'rplay') return g.play ? playV(g) : menuV();
+    if (g.kind === 'rfinal') return rfinalV(g);
+    return menuV();
+  }
+  function grpAct(v) {
+    const g = pxG.grp; if (!g) return;
+    if (v === 'menu') { grpMenu(); return; }
+    if (v.startsWith('cat:')) { const id = v.slice(4); if (catOf(id)) { pxG.grp = { kind: 'mode', cat: id }; renderPoints(); } return; }
+    if (v === 'hot') { pxG.grp = { kind: 'hot', ph: 'setup', cat: g.cat, names: ['', ''], msg: '' }; renderPoints(); return; }
+    if (/^o\d+$/.test(v)) { onPick(Number(v.slice(1))); return; }
+    if (v[0] === 'h') { if (g.kind === 'hot') gHotAct(v); return; }
+    if (v[0] === 'r') gRoomAct(v);
+  }
+
   /* ---------- ربط الألعاب بالواجهة ---------- */
-  const VIEWS = { est: estView, chn: chView, tf: tfView };
+  const VIEWS = { est: estView, chn: chView, tf: tfView, grp: grpView };
   const TILES = [
     ['est', '🎯 الأقرب؟', 'خمّن عدد الآيات: لوحدك، أو سوا على جهاز واحد، أو في غرفة بالكود'],
     ['chn', '🔗 سلسلة السور', 'كمّل ترتيب المصحف سورة بعد سورة'],
-    ['tf', '✔✖ صح أم خطأ', 'عشر جمل سريعة، وتعرف أخطاءك في الآخر']
+    ['tf', '✔✖ صح أم خطأ', 'عشر جمل سريعة، وتعرف أخطاءك في الآخر'],
+    ['grp', '🏁 تحدّي الأصحاب', 'العبوا أي لعبة أسئلة سوا: على جهاز واحد أو بغرفة بالكود']
   ];
   const _v = pxGamesView;
   pxGamesView = function (stu) {
@@ -4042,12 +4249,13 @@ document.addEventListener('change',e=>{
     return h.slice(0, i) + TILES.map(t => '<button type="button" class="gm-tile wide" data-gm="' + t[0] + '"><b>' + t[1] + ' <span class="px-badge info">جديد</span></b><span>' + t[2] + '</span></button>').join('') + h.slice(i);
   };
   const _gs = gmStart;
-  gmStart = function (m) { if (m === 'est') { estMenu(); return; } if (m === 'chn') { chInit(); return; } if (m === 'tf') { tfInit(); return; } return _gs.apply(this, arguments); };
+  gmStart = function (m) { if (m === 'est') { estMenu(); return; } if (m === 'chn') { chInit(); return; } if (m === 'tf') { tfInit(); return; } if (m === 'grp') { grpMenu(); return; } return _gs.apply(this, arguments); };
   document.addEventListener('click', e => {
     const t = e.target; if (!t || !t.closest || !t.closest('#pxBody')) return;
     let b = t.closest('[data-es]'); if (b) { estAct(b.dataset.es); return; }
     b = t.closest('[data-ch]'); if (b && /^o\d+$/.test(b.dataset.ch)) { chAnswer(Number(b.dataset.ch.slice(1))); return; }
-    b = t.closest('[data-tf]'); if (b) tfAnswer(b.dataset.tf === '1');
+    b = t.closest('[data-tf]'); if (b) { tfAnswer(b.dataset.tf === '1'); return; }
+    b = t.closest('[data-gp]'); if (b) grpAct(b.dataset.gp);
   });
   document.addEventListener('input', e => { if (e.target && e.target.id === 'esRange') estSet(Number(e.target.value)); });
 })();
@@ -4775,7 +4983,7 @@ document.addEventListener('click', e => {
 /* ألعابي: لعبة النهارده + آخر لعبة + ٣ أقسام */
 (function(){
   const root=document.getElementById('pxBody'); let open='n';
-  const NEWK=['blz','est','chn','tf'];
+  const NEWK=['blz','est','chn','tf','grp'];
 const LEARN=['qs','wh','sq','sto','ak','lp','ap','pn','pc','pk','po','sh','sn'];
   const el=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
   const get=()=>{try{return localStorage.getItem('tbLastGame')}catch(e){return null}};
@@ -4878,5 +5086,6 @@ function side(){
 function init(){side();tag();var el=document.getElementById('stuTop');if(el&&window.MutationObserver)new MutationObserver(tag).observe(el,{childList:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
+<script src="scrollfx.js"></script>
 </body>
 </html>
