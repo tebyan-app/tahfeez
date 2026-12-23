@@ -1,6 +1,6 @@
 /* تِبيان v263 — © 2026 Moamen Hasib — جميع الحقوق محفوظة. يُمنع النسخ أو إعادة التوزيع دون إذن كتابي. */
-const CACHE = 'tibyan-v263';
-const FILES = ['./', 'index.html', 'student.html', 'stories.html', 'games.html', 'card.html', 'kawaii.js', 'icons.js', 'scrollfx.js', 'student.webmanifest', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+const CACHE = 'tibyan-v267';
+const FILES = ['./', 'index.html', 'student.html', 'stories.html', 'games.html', 'card.html', 'kawaii.js', 'icons.js', 'scrollfx.js', 'reminders.js', 'student.webmanifest', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/Cairo-Bold.woff', 'fonts/Cairo-ExtraBold.woff',
   'fonts/Tajawal-Regular.woff', 'fonts/Tajawal-Medium.woff', 'fonts/Tajawal-Bold.woff', 'fonts/Tajawal-ExtraBold.woff',
   'fonts/Amiri-Bold.woff'];
@@ -43,3 +43,7 @@ self.addEventListener('fetch', e => {
     return hit || net;
   }));
 });
+
+self.addEventListener('push', e => { let d = {}; try { d = e.data.json(); } catch (err) {} const n = d.notification || d.data || {};
+  e.waitUntil(self.registration.showNotification(n.title || 'تِبيان', { body: n.body || 'سبحان الله وبحمده', icon: 'icon-192.png', tag: 'tb-dhikr', dir: 'rtl' })); });
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(cs => cs.length ? cs[0].focus() : self.clients.openWindow('./'))); });

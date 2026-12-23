@@ -13786,7 +13786,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v256', REL = 'شمس شتوية';
+  const VER = 'v267', REL = 'شمس شتوية';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -13808,6 +13808,7 @@ function tbSnd(kind) {
       '<p style="font-size:.9em">الترخيص: جميع الحقوق محفوظة. يُمنع النسخ أو التعديل أو إعادة التوزيع أو البيع أو إزالة هذا الإشعار دون إذن كتابي من المالك.</p>' +
       '<details style="font-size:.85em;opacity:.85"><summary style="cursor:pointer">الاعتمادات</summary><p style="margin:6px 0 0">أصوات الأذان من AlAdhan.com (Islamic Network) وحقوقها لأصحابها. الخطوط Cairo وTajawal وAmiri برخصة SIL OFL — نص المصحف من واجهة Al Quran Cloud — مواقيت الصلاة من AlAdhan API.</p></details>');
   }
+  window.tbAbout = about;
   function build(kind) {
     const host = document.createElement('div');
     host.setAttribute('data-tb-own', kind);
@@ -16483,6 +16484,7 @@ window.tbLite=function(on){set(on);save(on?'1':'0')};
   render();
 })();
 </script>
+<script src="reminders.js" defer></script>
 <script src="scrollfx.js"></script>
 </body>
 </html>
