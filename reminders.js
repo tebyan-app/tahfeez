@@ -9,7 +9,6 @@ const css=document.createElement('style');
 css.textContent=`#tbDh{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));max-width:430px;margin:auto;z-index:99999;display:flex;align-items:center;gap:10px;padding:10px 18px;border:0;border-radius:999px;background:#10302b;color:#fff;box-shadow:0 8px 24px #0004;cursor:pointer;font:700 17px/1.9 Amiri,serif;animation:tbIn .35s ease;direction:rtl}
 #tbDh span.t{flex:1;text-align:right}
 @keyframes tbIn{from{opacity:0;transform:translateY(-16px)}}
-#tbBell{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff44;background:#0f4a43;color:#fff;font-size:20px;cursor:pointer}
 #tbSet{position:fixed;inset:0;z-index:99998;background:#0005;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl}
 #tbSet>div{background:var(--surface,#fff);color:var(--text,#1c2a26);border-radius:16px;padding:12px 14px;width:100%;max-width:320px;max-height:90vh;overflow:auto;font:700 13px Tajawal,sans-serif;box-shadow:0 10px 30px #0004}
 #tbSet h2{margin:0 0 4px;font-size:15px}#tbSet .r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;min-height:40px}
@@ -49,7 +48,7 @@ function settings(){const w=document.createElement('div');w.id='tbSet';
  w.onclick=e=>{const a=e.target.dataset.a;if(a==='try'){w.remove();toast(LIST[0])}else if(a==='ok'||e.target===w)w.remove()};
  document.body.appendChild(w)}
 const host=document.querySelector('.header-tools');
-if(host){const b=document.createElement('button');b.id='tbBell';b.type='button';b.textContent='🔔';b.setAttribute('aria-label','التذكيرات');b.onclick=settings;host.appendChild(b)}
+if(host){const b=document.createElement('button');b.id='tbBell';b.type='button';b.className='icon-btn';b.title='التذكيرات';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';b.setAttribute('aria-label','التذكيرات');b.onclick=settings;host.appendChild(b)}
 function addAbout(){if(document.getElementById('tbAboutSide'))return;const side=document.querySelector('.tb-side-inner'),ref=side&&side.querySelector('[data-go="appointments"]');
 if(ref){const x=document.createElement('button');x.type='button';x.id='tbAboutSide';x.className=ref.className.replace('active','');x.innerHTML='<span aria-hidden="true">ⓘ</span><span>عن التطبيق</span>';x.onclick=e=>{e.stopPropagation();if(window.tbAbout)window.tbAbout()};side.appendChild(x)}}
 setInterval(addAbout,1000);
