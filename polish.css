@@ -1,0 +1,5 @@
+/* وضوح الأزرار الأساسية في الوضع الليلي */
+body.night-mode:not([data-th="burgundy"]):not([data-th="wintersun"]) :is(#hmStartAdd,#btnAddAppt,#btnSyncAll,#btnAddRosterStudent,.secondary.active-filter,#studentsOverview button:not([class])),
+body.night-mode:not([data-th="burgundy"]):not([data-th="wintersun"]) :is(#hmStartAdd,#btnAddAppt,#btnSyncAll,#btnAddRosterStudent,.secondary.active-filter,#studentsOverview button:not([class])) *{color:#052e27!important}
+/* مساحة لمس أكبر لدوائر الصلاة بنفس حجمها الظاهر */
+.tbw-pc .lg{position:relative}.tbw-pc .lg::after{content:'';position:absolute;inset:-6px}

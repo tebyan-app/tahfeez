@@ -17,7 +17,7 @@ var css=`
 #gsb .tg{position:absolute;top:20px;left:-11px;width:26px;height:26px;border-radius:50%;background:#fff;color:#0f4a43;font-size:18px;line-height:1;box-shadow:0 2px 8px #0004}
 #gsb .q{background:#b98a3e;margin-top:8px}
 body.gsb-on #bottomNav{visibility:hidden!important;pointer-events:none!important}
-@media(max-width:899px){#gsb:not(.wide){transform:translateX(60px);box-shadow:none}#gsb:not(.wide) .tg{left:-32px;top:50%;width:26px;height:52px;border-radius:14px 0 0 14px;background:#0f4a43;color:#fff}}
+@media(max-width:899px){#gsb:not(.wide){transform:translateX(60px);box-shadow:none}#gsb:not(.wide) .tg{left:-32px;top:50%;width:26px;height:52px;border-radius:14px 0 0 14px;background:var(--h,#0f4a43);color:#fff}}
 @media(min-width:900px){#gsb{right:10px}}
 #gsb .g[hidden]{display:none!important}
 #gsb .find{flex:none;width:100%;height:38px;margin:0;border-radius:14px;border:1px solid #fff4;background:#ffffff1c;color:#fff;padding:0 12px;font:inherit;font-size:14px}#gsb .find::placeholder{color:#fffb}
@@ -29,6 +29,7 @@ body.gsb-on #bottomNav{visibility:hidden!important;pointer-events:none!important
 #gsb.finding .sub{max-height:none;visibility:visible}#gsb.finding small,#gsb.finding .grp{display:none}
 #gsb .nt{display:none;flex:1;flex-direction:column;gap:8px;overflow:auto}#gsb.notes .sc{display:none}#gsb.notes .nt{display:flex}
 #gsb .nt p{margin:0;padding:12px;border-radius:16px;background:#ffffff1f;font-size:14px;animation:gsin .4s both}@keyframes gsin{from{opacity:0;transform:translateX(-30px)}}`;
+css+='body.night-mode #tbHeroGo,body.night-mode #tbHeroGo svg{color:#0f4a43!important;stroke:#0f4a43}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var LIST=[['homeScreen','الرئيسية'],['appointments','المواعيد'],
 ['الحلقة'],['tasksZone','مهام اليوم'],['curriculaZone','المناهج'],['dailySchedule','اليوم'],
@@ -70,7 +71,11 @@ find.oninput=function(){var v=find.value.trim().replace(/[أإآ]/g,'ا');a.clas
 var quick=$('#bnQuick');
 if(quick){var q=button('إجراء سريع');q.classList.add('q');q.onclick=function(e){e.stopPropagation();wide(false);quick.click()};a.appendChild(q)}
 function mark(id){a.querySelectorAll('.g').forEach(function(b){b.classList.toggle('on',b.dataset.id===id)})}
-function wide(v){a.classList.toggle('wide',v);if(!v){a.classList.remove('notes','finding');find.value='';sc.querySelectorAll('.g').forEach(function(b){b.hidden=false})}tg.textContent=v?'›':'‹'}
+function paint(){var h=$('.app-header');if(!h)return;var c=getComputedStyle(h),m=c.backgroundImage.split('linear-gradient(').pop(),k=c.backgroundImage.indexOf('linear-gradient(')>=0?m.match(/rgba?\([^)]*\)/g):null;
+ if(!k&&c.backgroundColor!=='rgba(0, 0, 0, 0)')k=[c.backgroundColor];if(!k)return;
+ var solid=function(x){var n=x.match(/[\d.]+/g);return 'rgba('+n[0]+','+n[1]+','+n[2]+',1)'};
+ var bg='linear-gradient(165deg,'+solid(k[0])+','+solid(k[k.length-1])+')';a.style.background=bg;tg.style.setProperty('--h',solid(k[0]))}
+function wide(v){if(v)paint();a.classList.toggle('wide',v);if(!v){a.classList.remove('notes','finding');find.value='';sc.querySelectorAll('.g').forEach(function(b){b.hidden=false})}tg.textContent=v?'›':'‹'}
 tg.onclick=function(){wide(!a.classList.contains('wide'))};
 document.addEventListener('click',function(e){if(innerWidth<900&&!a.contains(e.target))wide(false)},true);
 document.body.appendChild(a);mark('homeScreen');
@@ -79,5 +84,6 @@ function sync(){var s=getComputedStyle(nav),show=s.display!=='none';a.style.disp
 var c=nav.querySelector('.active[data-go]');if(c)mark(c.dataset.go)}
 new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['class','style']});
 var last=document.body.className;new MutationObserver(function(){var n=document.body.className.replace(/\s*gsb-on/,'');if(n!==last){last=n;sync()}}).observe(document.body,{attributes:true,attributeFilter:['class']});
-if(innerWidth>=900)wide(true);sync();
+if(innerWidth>=900)wide(true);sync();paint();
+var pt;var later=function(){clearTimeout(pt);pt=setTimeout(paint,350)};[document.body,document.documentElement].forEach(function(n){new MutationObserver(later).observe(n,{attributes:true})});document.addEventListener('click',later,true);
 })();
