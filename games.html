@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#972b52"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6"><title>ألعاب تِبيان</title>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#972b52"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=7"><title>ألعاب تِبيان</title>
 <style>
 @font-face{font-family:T;src:url(fonts/Tajawal-Medium.woff)}@font-face{font-family:T;font-weight:700;src:url(fonts/Tajawal-Bold.woff)}@font-face{font-family:C;src:url(fonts/Cairo-ExtraBold.woff)}
 :root{--bg:#f6f3ec;--card:#fff;--ink:#24324a;--mute:#6b7688;--pri:#126a5c;--pri2:#1b9e75;--acc:#972b52;--line:#e6dfd0;--ok:#1b9e5a;--no:#d9534f;--sh:0 6px 18px rgba(36,50,74,.08)}
@@ -129,3 +129,5 @@ function hit(p,b){if(locked[p])return;const ok=b.textContent==q;b.className=ok?'
 onhashchange=()=>location.reload();
 if(location.hash==="#listen"){GAME='listen';scopeScreen()}else if(location.hash==="#duel"){GAME='duel';scopeScreen()}else menu()
 </script><script src="icons.js" defer></script>
+
+<script src="ambience.js" defer></script>

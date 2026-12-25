@@ -19,6 +19,7 @@ var css=`
 body.gsb-on #bottomNav{visibility:hidden!important;pointer-events:none!important}
 @media(max-width:899px){#gsb:not(.wide){transform:translateX(60px);box-shadow:none}#gsb:not(.wide) .tg{left:-32px;top:50%;width:26px;height:52px;border-radius:14px 0 0 14px;background:var(--h,#0f4a43);color:#fff}}
 @media(min-width:900px){#gsb{right:10px}}
+@media(min-width:900px){html body.gsb-on:has(>#gsb:not(.wide)){grid-template-columns:64px minmax(0,1fr)!important}html body.gsb-on:has(>#gsb:not(.wide)) #bottomNav{width:64px!important;min-width:0!important;overflow:hidden!important}}
 #gsb .g[hidden]{display:none!important}
 #gsb .find{flex:none;width:100%;height:38px;margin:0;border-radius:14px;border:1px solid #fff4;background:#ffffff1c;color:#fff;padding:0 12px;font:inherit;font-size:14px}#gsb .find::placeholder{color:#fffb}
 #gsb:not(.wide) .find,#gsb.wide .fb{display:none}
@@ -74,6 +75,9 @@ function mark(id){a.querySelectorAll('.g').forEach(function(b){b.classList.toggl
 function paint(){var h=$('.app-header');if(!h)return;var c=getComputedStyle(h),m=c.backgroundImage.split('linear-gradient(').pop(),k=c.backgroundImage.indexOf('linear-gradient(')>=0?m.match(/rgba?\([^)]*\)/g):null;
  if(!k&&c.backgroundColor!=='rgba(0, 0, 0, 0)')k=[c.backgroundColor];if(!k)return;
  var solid=function(x){var n=x.match(/[\d.]+/g);return 'rgba('+n[0]+','+n[1]+','+n[2]+',1)'};
+ /* الكلام أبيض: لو لون الشريط العلوي فاتح نسيب الخلفية الداكنة الأصلية */
+ var light=function(x){var n=x.match(/[\d.]+/g);return .299*n[0]+.587*n[1]+.114*n[2]>140};
+ if(light(k[0])||light(k[k.length-1])){a.style.background='';tg.style.removeProperty('--h');return}
  var bg='linear-gradient(165deg,'+solid(k[0])+','+solid(k[k.length-1])+')';a.style.background=bg;tg.style.setProperty('--h',solid(k[0]))}
 function wide(v){if(v)paint();a.classList.toggle('wide',v);if(!v){a.classList.remove('notes','finding');find.value='';sc.querySelectorAll('.g').forEach(function(b){b.hidden=false})}tg.textContent=v?'›':'‹'}
 tg.onclick=function(){wide(!a.classList.contains('wide'))};
