@@ -16,7 +16,7 @@ var css=`
 #gsb:not(.wide) small{font-size:0;padding:0}
 #gsb .tg{position:absolute;top:20px;left:-11px;width:26px;height:26px;border-radius:50%;background:#fff;color:#0f4a43;font-size:18px;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.22)}
 #gsb .q{background:linear-gradient(135deg,#c89a42,#b0822d);color:#142824!important;margin-top:8px;font-weight:800}
-body.gsb-on #bottomNav{visibility:hidden!important;pointer-events:none!important}
+@media(min-width:900px){body.gsb-on #bottomNav{visibility:hidden!important;pointer-events:none!important}}
 html:is(.tb-lite,.tb-perf) #gsb{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(165deg,#0f4a43,#0a332e 65%,#123a35)}
 @media(max-width:899px){#gsb:not(.wide){transform:translateX(60px);box-shadow:none}#gsb:not(.wide) .tg{left:-24px;top:auto;bottom:108px;width:22px;height:46px;border-radius:12px 0 0 12px;background:var(--h,#0f4a43);color:#fff;opacity:.92;box-shadow:-2px 4px 12px rgba(0,0,0,.22)}}
 @media(min-width:900px){#gsb{right:10px}}
