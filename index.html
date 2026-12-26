@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded',function(){
   div.addEventListener('click',function(e){var b=e.target.closest('[data-perf]');if(b)window.tbPerfSet(b.dataset.perf)});}
  paint()});
 })();</script>
-<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="polish.css?v=304">
 <script src="kawaii.js"></script>
 <script>/* v105: هل هذا مستخدم جديد؟ تُحسب قبل أن يكتب التطبيق أي بيانات */
 window.__tbFresh=(function(){try{for(var i=0;i<localStorage.length;i++){if((localStorage.key(i)||'').indexOf('quran_platform_')===0)return false;}return true;}catch(e){return false;}})();
@@ -2747,17 +2747,23 @@ html.tba-open #tbAuth{display:flex}
 #tbAuth .tba-foot{position:absolute;bottom:14px;right:0;width:44%;text-align:center;font-size:12px;color:rgba(255,255,255,.5);z-index:2;pointer-events:none}
 #tbAuth [hidden]{display:none!important}
 @media (max-width:820px){
- #tbAuth{padding:12px;align-items:flex-start}
- #tbAuth .tba-card{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0;border-radius:26px;margin:auto 0}
- #tbAuth .tba-art{order:-1;min-height:210px}
+ #tbAuth{padding:10px;align-items:center}
+ #tbAuth .tba-card{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0;border-radius:26px;margin:auto 0;max-height:calc(100dvh - 20px);overflow:auto}
+ #tbAuth .tba-art{order:-1;min-height:150px}
  #tbAuth .tba-blob-d{display:none}
  #tbAuth .tba-blob-m{display:block}
- #tbAuth .tba-art-in{padding:18px 20px 46px;gap:4px}
- #tbAuth .tba-art svg.ill{width:130px}
+ #tbAuth .tba-art-in{padding:14px 20px 30px;gap:2px}
+ #tbAuth .tba-art svg.ill{width:110px}
  #tbAuth .tba-verse{display:none}
- #tbAuth .tba-form{padding:4px 26px 34px}
+ #tbAuth .tba-form{padding:2px 22px 22px}
+ #tbAuth label{margin:9px 0 4px;font-size:14px}
+ #tbAuth input{height:44px;font-size:15px}
+ #tbAuth .tba-err{min-height:16px;margin:6px 4px 0}
+ #tbAuth .tba-btn{height:46px;margin-top:4px;font-size:17px}
+ #tbAuth .tba-sw{margin:12px 0 0;font-size:14px}
+ #tbAuth .tba-skip{margin:4px auto 0;font-size:13.5px}
  #tbAuth .tba-foot{display:none}
- #tbAuth h2{font-size:28px;margin-bottom:10px}
+ #tbAuth h2{font-size:24px;margin-bottom:6px}
 }
 @media (prefers-reduced-motion:reduce){#tbAuth *{transition:none!important}}
 .tba-side{order:99;display:flex;gap:12px;margin-top:6px}
@@ -2767,7 +2773,7 @@ html.tba-open #tbAuth{display:flex}
 <style>@font-face{font-family:'Aref Ruqaa';src:url('fonts/ArefRuqaa-Bold.woff') format('woff');font-weight:700;font-display:block}
 #tbAuth .tba-brand{flex-direction:column;gap:2px}#tbAuth .tba-brand img{width:150px;height:150px;border-radius:34px}
 #tbAuth .tba-brand b{font-family:'Aref Ruqaa','Amiri',serif;font-weight:700;font-size:54px;line-height:1.6}
-@media (max-width:820px){#tbAuth .tba-brand img{width:104px;height:104px;border-radius:24px}#tbAuth .tba-brand b{font-size:44px;line-height:1.5}#tbAuth .tba-art-in{padding-bottom:52px}}</style>
+@media (max-width:820px){#tbAuth .tba-brand img{width:82px;height:82px;border-radius:20px}#tbAuth .tba-brand b{font-size:36px;line-height:1.35}#tbAuth .tba-art-in{padding-bottom:32px}}</style>
 <div id="tbAuth" role="dialog" aria-modal="true" aria-labelledby="tbaTitle">
  <i class="tba-bk" style="width:260px;height:260px;top:-70px;right:-60px"></i>
  <i class="tba-bk" style="width:140px;height:140px;bottom:40px;left:6%"></i>
@@ -2868,16 +2874,16 @@ $('tbaEye').addEventListener('click',function(){
  var p=$('tbaPass'),on=p.type==='password';p.type=on?'text':'password';
  this.setAttribute('aria-label',on?'إخفاء كلمة المرور':'إظهار كلمة المرور');
 });
-$('tbaSkip').addEventListener('click',function(){try{sessionStorage.setItem('tbaSkip','1')}catch(e){}hide()});
+$('tbaSkip').addEventListener('click',function(){try{localStorage.setItem('tbaSkip','1')}catch(e){}hide()});
 window.tbLogout=function(){
- try{localStorage.removeItem(SK);sessionStorage.removeItem('tbaSkip')}catch(e){}
+ try{localStorage.removeItem(SK);localStorage.removeItem('tbaSkip')}catch(e){}
  de.classList.remove('tba-in');$('tbaPass').value='';$('tbaPass2').value='';setMode('login');show();
 };
 window.tbAuthUser=function(){return session()};
 var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>';
 function lbl(){var u=session();return u?'تسجيل الخروج':'تسجيل الدخول'}
 function navSync(){Array.prototype.forEach.call(document.querySelectorAll('.tba-nav'),function(b){var sp=b.querySelector('span');if(sp)sp.textContent=lbl();var u=session();b.title=u?('الحساب: '+u.name):''})}
-function act(){if(session()){window.tbLogout()}else{try{sessionStorage.removeItem('tbaSkip')}catch(e){}setMode(Object.keys(rd(UK,{})).length?'login':'register');show()}}
+function act(){if(session()){window.tbLogout()}else{try{localStorage.removeItem('tbaSkip')}catch(e){}setMode(Object.keys(rd(UK,{})).length?'login':'register');show()}}
 function mkBtn(cls){var b=document.createElement('button');b.type='button';b.className=cls+' tba-nav';b.innerHTML=ICON+'<span></span>';b.addEventListener('click',function(){var sh=document.getElementById('bnSheet');if(sh&&!sh.hidden){var bd=document.getElementById('bnBackdrop');if(bd)bd.click()}act()});return b}
 var tries=0;
 function place(){
@@ -2890,7 +2896,7 @@ function place(){
 window.addEventListener('tb-auth',navSync);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
 /* أول فتح: لو مفيش جلسة محفوظة ولا تخطّي في الجلسة دي، نعرض الشاشة */
-var skipped=false;try{skipped=sessionStorage.getItem('tbaSkip')==='1'}catch(e){}
+var skipped=false;try{skipped=localStorage.getItem('tbaSkip')==='1'}catch(e){}
 if(session()){de.classList.add('tba-in')}
 else if(!skipped){
  setMode(Object.keys(rd(UK,{})).length?'login':'register');show();
@@ -10500,7 +10506,7 @@ function ptTick() {
     const sec = document.getElementById('prayerTimes');
     if (sec) {
       sec.dataset.p = (i === 0 || i === 5) ? 'night' : i === 1 ? (now < +t.sunrise ? 'dawn' : 'morning') : i === 2 ? 'noon' : i === 3 ? 'afternoon' : 'sunset';
-      sec.dataset.mood = localStorage.getItem('tbWidgetsMood') !== '0' ? '1' : '0';
+      sec.dataset.mood = localStorage.getItem('tbWidgetsMood') === '1' ? '1' : '0';
     }
   } catch (e) {}
   const left = Math.max(0, Math.floor((+next[1] - now) / 1000));
@@ -11112,8 +11118,11 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       const r = el.getBoundingClientRect(), h = spot.firstChild.style;
       h.left = (r.left - 4) + 'px'; h.top = (r.top - 4) + 'px'; h.width = (r.width + 8) + 'px'; h.height = (r.height + 8) + 'px';
     };
-    window.addEventListener('resize', place);
-    const finish = () => { box.remove(); if (spot) spot.remove(); window.removeEventListener('resize', place); onDone(); };
+    let spotRaf = 0;
+    const onScroll = () => { if (!spotRaf) spotRaf = requestAnimationFrame(() => { spotRaf = 0; place(); }); };
+    window.addEventListener('resize', place, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    const finish = () => { box.remove(); if (spot) spot.remove(); window.removeEventListener('resize', place); window.removeEventListener('scroll', onScroll, { capture: true }); if (spotRaf) cancelAnimationFrame(spotRaf); onDone(); };
 
     const render = () => {
       const s = list[i], last = i === list.length - 1;
@@ -13816,7 +13825,7 @@ function tbSnd(kind) {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v270', REL = 'دقات قلوب';
+  const VER = 'v304', REL = 'تصليحات';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -14005,8 +14014,14 @@ function tbSnd(kind) {
   try {
     const mo = new Date().getMonth();
     if ((mo === 11 || mo <= 1) && !safeStorageGet('quran_platform_winter_hint_v1') && document.body.getAttribute('data-th') !== 'wintersun') {
-      safeStorageSet('quran_platform_winter_hint_v1', '1');
-      setTimeout(() => { if (typeof showToast === 'function') showToast('☁ جرّب ثيم «شمس شتوية» (شتاء مصري) من الثيمات'); }, 5000);
+      /* v303: التلميحة تستنى لحد ما شاشة الدخول تتقفل عشان ما تغطيش أزرارها */
+      const hint = () => {
+        const a = document.getElementById('tbAuth');
+        if (a && a.getClientRects().length) { setTimeout(hint, 3000); return; }
+        safeStorageSet('quran_platform_winter_hint_v1', '1');
+        if (typeof showToast === 'function') showToast('☁ جرّب ثيم «شمس شتوية» (شتاء مصري) من الثيمات');
+      };
+      setTimeout(hint, 5000);
     }
   } catch (e) {}
   if (get('auto') === 'on') applyPhase();
@@ -15438,7 +15453,7 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
   if(!root){root=document.createElement('section');root.id='tbWidgets';root.className='tbw';root.setAttribute('aria-label','ودجات اليوم');
     const hj=document.getElementById('hjCard'); if(hj&&hj.parentNode===home)hj.insertAdjacentElement('afterend',root); else home.prepend(root)}
   const isOff=()=>false;
-  const moodOn=()=>{try{return localStorage.getItem(MOOD)!=='0'}catch(e){return true}};
+  const moodOn=()=>{try{return localStorage.getItem(MOOD)==='1'}catch(e){return false}};
   const ring=id=>'<div class="tbw-ring" id="'+id+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42"/></svg><div class="c"><b></b><small></small></div></div>';
   let nmOff=0;
   function build(){
@@ -15607,10 +15622,10 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
   });
   root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'){e.preventDefault();e.target.click()}});
   build();
-  setInterval(upd,15000);
+  setInterval(()=>{if(!document.hidden)upd()},15000);
   setInterval(()=>{const p=$('tbwPr');if(!p||!p.dataset.t||document.hidden)return;const l=+p.dataset.t-Date.now();if(l<=0){upd();return}const e=$('tbwPrL');if(e)e.textContent=cd(l)},1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});
-  document.addEventListener('click',()=>setTimeout(upd,600),true);
+  let updT=0;document.addEventListener('click',()=>{clearTimeout(updT);updT=setTimeout(upd,600)},true);
 })();
 </script>
 <script>
@@ -15618,7 +15633,7 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
 (function(){
   const sec=document.getElementById('prayerTimes'),top=sec&&sec.querySelector('.panel-top'); if(!top)return;
   const b=document.createElement('button'); b.type='button'; b.id='ptMoodBtn'; b.className='pt-mood';
-  const on=()=>{try{return localStorage.getItem('tbWidgetsMood')!=='0'}catch(e){return true}};
+  const on=()=>{try{return localStorage.getItem('tbWidgetsMood')==='1'}catch(e){return false}};
   const paint=()=>{b.textContent=on()?'ألوان: الصلاة':'ألوان: الثيم';sec.dataset.mood=on()?'1':'0'};
   b.addEventListener('click',()=>{try{localStorage.setItem('tbWidgetsMood',on()?'0':'1')}catch(e){}paint()});
   top.appendChild(b); paint();
@@ -16516,7 +16531,7 @@ window.tbLite=function(on){set(on);save(on?'1':'0')};
 })();
 </script>
 <script src="reminders.js" defer></script>
-<script src="scrollfx.js"></script>
-<script src="glass.js"></script>
+<script src="scrollfx.js" defer></script>
+<script src="glass.js" defer></script>
 </body>
 </html>

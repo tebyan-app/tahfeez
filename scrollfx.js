@@ -27,19 +27,23 @@
     const f=FX.find(x=>el.matches(x[0]));
     if(f) el.animate(f[1],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'}); else count(el);
   }),{threshold:.2});
-  const scan=()=>{ document.querySelectorAll('.hm-card,.td-card,#hmTasksN,.stat-pill').forEach(el=>{ if(!seen.has(el)){seen.add(el);io.observe(el);} }); };
+  let scanTimer=0;
+  const scan=()=>{ if(document.hidden) return; document.querySelectorAll('.hm-card,.td-card,#hmTasksN,.stat-pill').forEach(el=>{ if(!seen.has(el)){seen.add(el);io.observe(el);} }); };
   const title=document.createElement('div'); title.id='fxTitle'; title.setAttribute('aria-hidden','true'); document.body.append(title);
   let wait=false;
   function scroll(){
     wait=false;
-    const h=[...document.querySelectorAll('#tasksZone.active .tk-title,#recitationPlan.active h2')][0];
+    if(document.hidden) return;
+    const h=document.querySelector('#tasksZone.active .tk-title,#recitationPlan.active h2');
     const gone=h&&h.getBoundingClientRect().bottom<10;
     if(gone) title.textContent=h.textContent.trim();
     title.classList.toggle('on',!!gone);
-    document.querySelectorAll('.hm-hero,.stu-hero').forEach(x=>{ const k=calm()?0:Math.min(Math.max(scrollY/260,0),1); x.style.scale=k?String(1-k*.22):''; x.style.opacity=k?String(1-k*.35):''; });
+    const heroes=document.querySelectorAll('.hm-hero,.stu-hero');
+    const k=calm()?0:Math.min(Math.max(scrollY/260,0),1);
+    const sc=k?String(1-k*.22):'', op=k?String(1-k*.35):'';
+    heroes.forEach(x=>{ if(!x.offsetParent&&scrollY>0) return; if(x.style.scale!==sc) x.style.scale=sc; if(x.style.opacity!==op) x.style.opacity=op; });
   }
   addEventListener('scroll',()=>{ if(!wait){wait=true;requestAnimationFrame(scroll);} },{passive:true,capture:true});
-  let pending=false;
-  new MutationObserver(()=>{ if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;scan();});} }).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(()=>{ if(scanTimer) return; scanTimer=setTimeout(()=>{ scanTimer=0; scan(); },180); }).observe(document.body,{childList:true,subtree:true});
   scan();
 })();

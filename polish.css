@@ -1,5 +1,143 @@
+/* تِبيان v302 — انسجام بصري وأداء محسّن */
+
 /* وضوح الأزرار الأساسية في الوضع الليلي */
 body.night-mode:not([data-th="burgundy"]):not([data-th="wintersun"]) :is(#hmStartAdd,#btnAddAppt,#btnSyncAll,#btnAddRosterStudent,.secondary.active-filter,#studentsOverview button:not([class])),
 body.night-mode:not([data-th="burgundy"]):not([data-th="wintersun"]) :is(#hmStartAdd,#btnAddAppt,#btnSyncAll,#btnAddRosterStudent,.secondary.active-filter,#studentsOverview button:not([class])) *{color:#052e27!important}
+
 /* مساحة لمس أكبر لدوائر الصلاة بنفس حجمها الظاهر */
 .tbw-pc .lg{position:relative}.tbw-pc .lg::after{content:'';position:absolute;inset:-6px}
+
+/* ====== الأداء: الرسم الكسول وتخفيف عبء GPU ====== */
+section.panel:not(.active){content-visibility:auto;contain-intrinsic-size:0 600px}
+main .hm-card,main .td-card,#ptList .pt-row{contain:layout style}
+html:is(.tb-lite,.tb-perf) .tbw-glass,
+html:is(.tb-lite,.tb-perf) .hm-card,
+html:is(.tb-lite,.tb-perf) .tbw-clock,
+html:is(.tb-lite,.tb-perf) .tbw-pr,
+html:is(.tb-lite,.tb-perf) .qb-ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:is(.tb-lite,.tb-perf) .tbw-time i,
+html:is(.tb-lite,.tb-perf) .tbw-ns.live .tbw-nsc{animation:none!important}
+
+/* ====== التصميم الموحّد: حواف وظلال وأرقام متناسقة ====== */
+html body .tbw-glass{
+  border-radius:22px!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:0 10px 26px -14px rgba(8,36,31,.42),inset 0 1px 0 rgba(255,255,255,.26)!important;
+}
+html body .tbw-glass::before{
+  background:radial-gradient(95% 65% at 88% -12%,rgba(232,194,122,.22),transparent 58%)!important;
+}
+html body .tbw-time,
+html body .tbw-pr-cd span,
+html body .tbw-pc em,
+html body .tbw-nsc b,
+html body .hm-pt,
+html body #ptCount{font-variant-numeric:tabular-nums}
+
+/* تناغم بطاقة الترحيب (أكثر رشاقة ووضوحًا على الموبايل) */
+html body .tb-hero{
+  border-radius:22px!important;
+  box-shadow:0 12px 28px -16px rgba(10,48,42,.55),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+}
+@media (max-width:640px){
+  html body .tb-hero{padding:16px 18px!important}
+  html body .tb-hero .tbh-t,html body .tb-hero h2{font-size:21px!important;line-height:1.35!important}
+  html body .tbw-time{font-size:44px!important}
+  html body .tbw-clock{min-height:118px!important;padding:14px 16px!important}
+}
+
+/* تناغم بطاقة مهام اليوم والإجراءات السريعة */
+html body .hm-tasks{
+  border-radius:20px!important;
+  border:1px solid rgba(15,74,67,.12)!important;
+  box-shadow:0 6px 18px -12px rgba(15,74,67,.18)!important;
+  transition:transform .16s ease,box-shadow .2s ease!important;
+}
+html body.night-mode .hm-tasks{border-color:rgba(241,237,226,.11)!important}
+html body .hm-tasks:active{transform:scale(.985)}
+html body .tb-quick button,
+html body .tb-quick a{
+  border-radius:18px!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  box-shadow:0 6px 16px -10px rgba(8,36,31,.38)!important;
+  transition:transform .14s ease,filter .18s ease!important;
+}
+html body .tb-quick button:active,
+html body .tb-quick a:active{transform:scale(.97)}
+
+/* تناغم ودجة الساعة والهجري والصلاة مع الهوية الزمردية-الذهبية (في الثيم الافتراضي فقط) */
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-pr,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-pr{
+  background:linear-gradient(155deg,#0f4a43 0%,#135d53 58%,#0b3631 100%)!important;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-pr-bar i,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-pr-bar i{
+  background:linear-gradient(90deg,#e6be6c,#fff3cf)!important;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-pc.nx,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-pc.nx{
+  background:rgba(230,190,108,.18)!important;
+  box-shadow:inset 0 0 0 1.5px #e6be6c!important;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-clock,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-clock{
+  background:linear-gradient(to left,var(--surface) 0,var(--surface) 58%,transparent 86%),linear-gradient(135deg,#0f4a43,#1b6e61)!important;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-clock .tbw-hj,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-clock .tbw-hj{
+  position:relative;z-index:2;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-clock .tbw-hj span,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-clock .tbw-hj span{
+  color:var(--text)!important;opacity:.78;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-clock.merged .hj-card,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-clock.merged .hj-card{
+  background:linear-gradient(135deg,#0f4a43,#186157)!important;
+  border-color:rgba(230,190,108,.34)!important;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-sm,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-sm{
+  background:linear-gradient(155deg,#12534a,#0b3732)!important;
+  border-color:rgba(230,190,108,.22)!important;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-ns,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-ns{
+  background:linear-gradient(145deg,#145c52,#0d3d37)!important;
+}
+html body[data-th="islamic"] .tbw[data-mood="0"] .tbw-ring .p,
+html body:not([data-th]) .tbw[data-mood="0"] .tbw-ring .p{stroke:#e6be6c!important}
+
+/* تحسين التباين في بطاقات الرئيسية والطلاب */
+html body .hm-card{
+  border-radius:20px!important;
+  border:1px solid rgba(15,74,67,.1)!important;
+  box-shadow:0 8px 22px -16px rgba(15,74,67,.22)!important;
+}
+html body.night-mode .hm-card{border-color:rgba(241,237,226,.09)!important}
+html body .tbw-head button{
+  background:var(--surface)!important;
+  border:1px solid rgba(15,74,67,.16)!important;
+  font-weight:800!important;
+}
+html body.night-mode .tbw-head button{border-color:rgba(241,237,226,.16)!important}
+
+/* زر ابدأ تسميع اليوم بوضوح أعلى */
+html body #tbHeroGo{
+  box-shadow:0 6px 18px -6px rgba(0,0,0,.35)!important;
+  transition:transform .14s ease,box-shadow .18s ease!important;
+}
+html body #tbHeroGo:active{transform:scale(.97)}
+
+/* تحسين مظهر شريط التمرير الأفقي */
+html body .tbw-rail{padding-bottom:6px}
+html body .tbw-sm{border-radius:20px!important}
+
+/* تحسين بطاقة الجولة التعريفية */
+html body #tbTour{
+  border-radius:22px!important;
+  box-shadow:0 18px 46px rgba(8,28,24,.36)!important;
+  border:1px solid rgba(15,74,67,.12)!important;
+}
+html body #tbSpot>i{transition:left .12s ease-out,top .12s ease-out,width .12s ease-out,height .12s ease-out}
