@@ -31,11 +31,12 @@ body.gsb-on #bottomNav{visibility:hidden!important;pointer-events:none!important
 #gsb .nt{display:none;flex:1;flex-direction:column;gap:8px;overflow:auto}#gsb.notes .sc{display:none}#gsb.notes .nt{display:flex}
 #gsb .nt p{margin:0;padding:12px;border-radius:16px;background:#ffffff1f;font-size:14px;animation:gsin .4s both}@keyframes gsin{from{opacity:0;transform:translateX(-30px)}}`;
 css+='body.night-mode #tbHeroGo,body.night-mode #tbHeroGo svg{color:#0f4a43!important;stroke:#0f4a43}';
+css+='body.gsb-on #bnMore{display:none!important}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var LIST=[['homeScreen','الرئيسية'],['appointments','المواعيد'],
 ['الحلقة'],['tasksZone','مهام اليوم'],['curriculaZone','المناهج'],['dailySchedule','اليوم'],
 ['العبادة'],['prayerTimes','الصلاة'],['hisnZone','حصن المسلم'],['mushafZone','المصحف'],
-['أدوات'],['teacherZone','المعلم'],['backupTools','النسخ والطباعة'],['trashZone','المحذوفات']];
+['أدوات'],['teacherZone','المعلم'],['backupTools','النسخ والطباعة'],['trashZone','المحذوفات'],['waterModal','الماء'],['tour','جولة في التطبيق']];
 var a=document.createElement('aside');a.id='gsb';a.setAttribute('aria-label','القائمة الجانبية');
 a.innerHTML='<button type="button" class="tg" aria-label="فتح وقفل القائمة">‹</button><div class="sc"></div>';
 var sc=a.querySelector('.sc'),tg=a.querySelector('.tg');
