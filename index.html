@@ -9,12 +9,7 @@
   notice without written permission is prohibited.
 -->
 <html lang="ar" dir="rtl">
-<head><script>/* v296: رابط الإصلاح ?fix=1 — يمسح الكاش ويشغّل وضع الأداء، وبيانات الطلاب لا تُمس */
-if(/[?&]fix=1/.test(location.search)){(async function(){try{localStorage.setItem('tbPerfMode','on');localStorage.setItem('tb_lite','1')}catch(e){}
-try{var r=await navigator.serviceWorker.getRegistrations();for(var x of r)await x.unregister()}catch(e){}
-try{for(var k of await caches.keys())if(k.indexOf('tibyan-audio'))await caches.delete(k)}catch(e){}
-location.replace(location.pathname)})()}</script>
-<link rel="preload" href="fonts/ArefRuqaa-Bold.woff" as="font" type="font/woff" crossorigin><script>try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,v=localStorage.getItem('tb_lite');if(v==='1'||(v===null&&((m&&m<=4)||(c&&c<=4))))document.documentElement.classList.add('tb-lite')}catch(e){}</script>
+<head><link rel="preload" href="fonts/ArefRuqaa-Bold.woff" as="font" type="font/woff" crossorigin><script>try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,v=localStorage.getItem('tb_lite');if(v==='1'||(v===null&&((m&&m<=4)||(c&&c<=4))))document.documentElement.classList.add('tb-lite')}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="author" content="Moamen Hasib">
 <meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
@@ -156,11 +151,6 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 #tbTour .tbt-dots i{width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
 #tbTour .tbt-dots i.on{background:var(--gold);width:20px;border-radius:999px}
 #tbTour button{font:inherit;font-size:13.5px;font-weight:800;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--primary);color:var(--surface)}
-#tbSpot{position:fixed;inset:0;z-index:9999}
-#tbSpot>i{position:fixed;border-radius:18px;box-shadow:0 0 0 200vmax rgba(5,20,18,.72),0 0 0 2px var(--gold);transition:all .35s ease}
-#tbSpot b{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:var(--gold);animation:tbBeacon 1.4s infinite}
-@keyframes tbBeacon{0%{box-shadow:0 0 0 0 rgba(242,193,78,.8)}100%{box-shadow:0 0 0 14px rgba(242,193,78,0)}}
-#tbTour small{color:var(--muted);font-weight:800;white-space:nowrap}
 #tbTour button.skip{background:transparent;color:var(--muted);padding:8px 10px}
 #tbTour button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
@@ -2868,16 +2858,16 @@ $('tbaEye').addEventListener('click',function(){
  var p=$('tbaPass'),on=p.type==='password';p.type=on?'text':'password';
  this.setAttribute('aria-label',on?'إخفاء كلمة المرور':'إظهار كلمة المرور');
 });
-$('tbaSkip').addEventListener('click',function(){try{sessionStorage.setItem('tbaSkip','1')}catch(e){}hide()});
+$('tbaSkip').addEventListener('click',function(){try{localStorage.setItem('tbaSkip','1')}catch(e){}hide()});
 window.tbLogout=function(){
- try{localStorage.removeItem(SK);sessionStorage.removeItem('tbaSkip')}catch(e){}
+ try{localStorage.removeItem(SK);localStorage.removeItem('tbaSkip')}catch(e){}
  de.classList.remove('tba-in');$('tbaPass').value='';$('tbaPass2').value='';setMode('login');show();
 };
 window.tbAuthUser=function(){return session()};
 var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>';
 function lbl(){var u=session();return u?'تسجيل الخروج':'تسجيل الدخول'}
 function navSync(){Array.prototype.forEach.call(document.querySelectorAll('.tba-nav'),function(b){var sp=b.querySelector('span');if(sp)sp.textContent=lbl();var u=session();b.title=u?('الحساب: '+u.name):''})}
-function act(){if(session()){window.tbLogout()}else{try{sessionStorage.removeItem('tbaSkip')}catch(e){}setMode(Object.keys(rd(UK,{})).length?'login':'register');show()}}
+function act(){if(session()){window.tbLogout()}else{try{localStorage.removeItem('tbaSkip')}catch(e){}setMode(Object.keys(rd(UK,{})).length?'login':'register');show()}}
 function mkBtn(cls){var b=document.createElement('button');b.type='button';b.className=cls+' tba-nav';b.innerHTML=ICON+'<span></span>';b.addEventListener('click',function(){var sh=document.getElementById('bnSheet');if(sh&&!sh.hidden){var bd=document.getElementById('bnBackdrop');if(bd)bd.click()}act()});return b}
 var tries=0;
 function place(){
@@ -2890,7 +2880,7 @@ function place(){
 window.addEventListener('tb-auth',navSync);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
 /* أول فتح: لو مفيش جلسة محفوظة ولا تخطّي في الجلسة دي، نعرض الشاشة */
-var skipped=false;try{skipped=sessionStorage.getItem('tbaSkip')==='1'}catch(e){}
+var skipped=false;try{skipped=localStorage.getItem('tbaSkip')==='1'}catch(e){}
 if(session()){de.classList.add('tba-in')}
 else if(!skipped){
  setMode(Object.keys(rd(UK,{})).length?'login':'register');show();
@@ -2956,11 +2946,6 @@ else if(!skipped){
           </div>
           <details class="mx-row" id="mxRow">
             <summary>✨ مظهر متقدم</summary>
-            <div class="mx-line"><span class="mx-lbl">أجواء المواسم ❄️</span>
-              <div class="mx-btns" role="radiogroup" aria-label="أجواء المواسم">
-                <button type="button" class="secondary" data-amb="1" role="radio">تشغيل</button>
-                <button type="button" class="secondary" data-amb="0" role="radio">إيقاف</button>
-              </div></div>
             <div class="mx-line"><span class="mx-lbl">شكل الأسطح</span>
               <div class="mx-btns" role="radiogroup" aria-label="نمط الأسطح">
                 <button type="button" class="secondary" data-mx="surf:flat" role="radio">عادي</button>
@@ -11093,39 +11078,23 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 /* بطاقة الجولة: جولة كاملة للمستخدم الجديد، و«الجديد» للمستخدم القديم بعد التحديث (مرة لكل نسخة) */
 (function tbTour() {
   const TOUR_KEY = 'quran_platform_tour_v1', VER_KEY = 'quran_platform_seenver_v1';
-  /* جولة بإضاءة (Coach Marks): sel = العنصر اللي بينوّر */
   const steps = [
-    { sel: '#tbHeroGo', t: 'تسميع اليوم', d: 'من هنا تبدأ تسميع طلاب اليوم بضغطة واحدة.' },
-    { sel: '#gsb .tg', t: 'القائمة الجانبية', d: 'افتحها لتصل إلى الطلاب والتسميع والحضور وباقي الأقسام.' },
-    { sel: '#btnPalette', t: 'ألوان التطبيق', d: 'غيّر الثيم والأصوات على ذوقك.' }
+    { tab: 'studentsOverview', t: 'كشف الطلاب', d: 'ابدأ من هنا: أضف طلاب حلقتك من «＋ إضافة للكشف»، وتابع اشتراك كل طالب وغيابه.' },
+    { tab: 'recitationPlan', t: 'تسميع اليوم', d: 'اضغط «تحديد تسميع جديد» واكتب المقرر. بعد التسميع اختر الإتقان وقيّم الحفظ والتجويد.' },
+    { tab: 'attendance', t: 'الحضور والغياب', d: 'سجّل الغياب بسرعة، وشاهد من سمّع اليوم ومن لم يسمّع بعد.' },
+    { tab: 'pointsZone', t: 'النقاط والألعاب', d: 'نقاط وأوائل ومتجر ومجموعات لتحفيز الطلاب.' },
+    { tab: 'backupTools', t: 'النسخ الاحتياطي', d: 'بياناتك محفوظة على جهازك، فاحفظ نسخة احتياطية من هنا بين وقت وآخر.' }
   ];
   const go = tab => { try { document.querySelector('.seg-tab[data-tab="' + tab + '"]')?.click(); } catch (e) {} };
   function show(list, endLabel, onDone) {
     let i = 0;
     const box = document.createElement('div'); box.id = 'tbTour'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'جولة تعريفية');
     document.body.appendChild(box);
-    let spot = null;
-    if (list[0].sel) { spot = document.createElement('div'); spot.id = 'tbSpot'; spot.innerHTML = '<i><b></b></i>'; document.body.appendChild(spot); }
-    const place = () => {
-      if (!spot) return;
-      const el = document.querySelector(list[i].sel); if (!el) return;
-      const r = el.getBoundingClientRect(), h = spot.firstChild.style;
-      h.left = (r.left - 4) + 'px'; h.top = (r.top - 4) + 'px'; h.width = (r.width + 8) + 'px'; h.height = (r.height + 8) + 'px';
-    };
-    window.addEventListener('resize', place);
-    const finish = () => { box.remove(); if (spot) spot.remove(); window.removeEventListener('resize', place); onDone(); };
-
+    const finish = () => { box.remove(); onDone(); };
     const render = () => {
       const s = list[i], last = i === list.length - 1;
       if (s.tab) go(s.tab);
       box.innerHTML = '<h3></h3><p></p><div class="tbt-row"><div class="tbt-dots" aria-hidden="true">' + (list.length > 1 ? list.map((_, k) => '<i class="' + (k === i ? 'on' : '') + '"></i>').join('') : '') + '</div>' + (last ? '' : '<button type="button" class="skip" id="tbtSkip">تخطَّ</button>') + '<button type="button" id="tbtNext">' + (last ? endLabel : 'التالي') + '</button></div>';
-      if (spot) {
-        const row = box.querySelector('.tbt-row'), next = box.querySelector('#tbtNext');
-        const n = document.createElement('small'); n.textContent = (i + 1).toLocaleString('ar-EG') + ' من ' + list.length.toLocaleString('ar-EG'); row.prepend(n);
-        if (i > 0) { const back = document.createElement('button'); back.type = 'button'; back.className = 'skip'; back.textContent = 'رجوع'; back.addEventListener('click', () => { i--; render(); }); row.insertBefore(back, next); }
-        const d = row.querySelector('.tbt-dots'); if (d) d.style.visibility = 'hidden';
-        place();
-      }
       box.querySelector('h3').textContent = s.t;
       box.querySelector('p').textContent = s.d;
       box.querySelector('#tbtNext').addEventListener('click', () => { if (last) finish(); else { i++; render(); } });
@@ -11138,19 +11107,11 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   window.tbQuiet = () => { try { let t = Number(safeStorageGet('quran_platform_firstrun_v1')); if (!t) { t = window.__tbFresh ? Date.now() : 1; safeStorageSet('quran_platform_firstrun_v1', String(t)); } return Date.now() - t < 48 * 36e5; } catch (e) { return false; } };
   window.tbReplayTour = () => { if (!document.getElementById('tbTour')) show(steps, 'تمام', () => go('homeScreen')); };
   const markSeen = () => safeStorageSet(VER_KEY, TB_NEWS_ID);
-  const PEND_KEY = 'quran_platform_tourpend_v1';
-  const waitForApp = setInterval(() => {
-    if (safeStorageGet(PEND_KEY) !== '1') return;
-    const t = document.querySelector('#gsb .tg'); if (!t) return;
-    const r = t.getBoundingClientRect(), top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-    if (!top || !t.contains(top) || document.getElementById('tbTour')) return; /* لسه فيه شاشة دخول أو نافذة */
-    safeStorageSet(PEND_KEY, '0'); clearInterval(waitForApp); window.tbReplayTour();
-  }, 800);
   window.addEventListener('load', () => setTimeout(() => {
     window.tbQuiet();
     if (window.__tbFresh && !safeStorageGet(TOUR_KEY)) {
-      /* المستخدم الجديد: الجولة تظهر مرة واحدة أول ما يدخل التطبيق */
-      markSeen(); safeStorageSet(TOUR_KEY, '1'); safeStorageSet(PEND_KEY, '1');
+      /* v170: بدون جولة تلقائية — كارت «ابدأ من هنا» في الرئيسية فيه زر «جولة في التطبيق» لمن يريدها */
+      markSeen(); safeStorageSet(TOUR_KEY, '1');
     } else if (!window.__tbFresh && safeStorageGet(VER_KEY) !== TB_NEWS_ID) {
       /* مستخدم قديم فتح نسخة جديدة: يعرف الجديد مرة واحدة */
       markSeen();
@@ -15804,7 +15765,6 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
   const bk=document.querySelector('.seg-tab[data-tab="backupTools"]');
   if(bk)new MutationObserver(paint).observe(bk,{attributes:true,attributeFilter:['class']});
   setInterval(paint,60000);
-  addEventListener('load',()=>{const t=document.querySelector('#gsb .tg');if(t){t.appendChild(dm);t.addEventListener('click',()=>mark('m'))}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
   paint();
 })();
