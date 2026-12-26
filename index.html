@@ -24,6 +24,7 @@ html.tb-perf *,html.tb-perf *::before,html.tb-perf *::after{animation:none!impor
 html.tb-perf .joy-petals,html.tb-perf #tbRain,html.tb-perf #tbFx,html.tb-perf body[data-aur="on"]::after{display:none!important}
 html.tb-perf .bottom-nav{background:color-mix(in srgb,var(--surface) 97%,#000)!important}
 .tb-perf-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bn-sheet{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 </style>
 <script id="tb-perf-js">(function(){
 var K='tbPerfMode',A='tbPerfAuto',L='tbLive',C='tbCrashN',de=document.documentElement;
@@ -11102,7 +11103,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   /* جولة بإضاءة (Coach Marks): sel = العنصر اللي بينوّر */
   const steps = [
     { sel: '#tbHeroGo', t: 'تسميع اليوم', d: 'من هنا تبدأ تسميع طلاب اليوم بضغطة واحدة.' },
-    { sel: '#gsb .tg', t: 'القائمة الجانبية', d: 'افتحها لتصل إلى الطلاب والتسميع والحضور وباقي الأقسام.' },
+    { sel: innerWidth < 900 ? '#bnMore' : '#gsb .tg', t: 'المزيد', d: 'من هنا باقي الأقسام: المصحف وحصن المسلم والنسخ والإعدادات.' },
     { sel: '#btnPalette', t: 'ألوان التطبيق', d: 'غيّر الثيم والأصوات على ذوقك.' }
   ];
   const go = tab => { try { document.querySelector('.seg-tab[data-tab="' + tab + '"]')?.click(); } catch (e) {} };
@@ -11150,7 +11151,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   const PEND_KEY = 'quran_platform_tourpend_v1';
   const waitForApp = setInterval(() => {
     if (safeStorageGet(PEND_KEY) !== '1') return;
-    const t = document.querySelector('#gsb .tg'); if (!t) return;
+    const t = document.querySelector(innerWidth < 900 ? '#bnMore' : '#gsb .tg'); if (!t) return;
     const r = t.getBoundingClientRect(), top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
     if (!top || !t.contains(top) || document.getElementById('tbTour')) return; /* لسه فيه شاشة دخول أو نافذة */
     safeStorageSet(PEND_KEY, '0'); clearInterval(waitForApp); window.tbReplayTour();

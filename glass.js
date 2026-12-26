@@ -1,6 +1,7 @@
 (function(){
 'use strict';
 var nav=document.getElementById('bottomNav'); if(!nav) return;
+if(innerWidth<900){document.body.classList.remove('gsb-on');return}
 var $=function(s){return document.querySelector(s)};
 var css=`
 #gsb{position:fixed;top:12px;bottom:12px;right:6px;width:52px;z-index:85;display:flex;flex-direction:column;padding:10px 5px;border-radius:28px;color:#fff;background:linear-gradient(165deg,#0f4a43f2,#0a332ef5 60%,#123a35f2);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid #ffffff38;box-shadow:0 16px 38px rgba(8,28,24,.36),inset 0 1px #ffffff38;transition:width .36s cubic-bezier(.3,1.2,.5,1),transform .28s ease;direction:rtl}
@@ -32,7 +33,7 @@ html:is(.tb-lite,.tb-perf) #gsb{backdrop-filter:none;-webkit-backdrop-filter:non
 #gsb .nt{display:none;flex:1;flex-direction:column;gap:8px;overflow:auto}#gsb.notes .sc{display:none}#gsb.notes .nt{display:flex}
 #gsb .nt p{margin:0;padding:12px;border-radius:16px;background:#ffffff1f;font-size:14px;animation:gsin .4s both}@keyframes gsin{from{opacity:0;transform:translateX(-30px)}}`;
 css+='body.night-mode #tbHeroGo,body.night-mode #tbHeroGo svg{color:#0f4a43!important;stroke:#0f4a43}';
-css+='body.gsb-on #bnMore{display:none!important}';
+css+='@media(min-width:900px){body.gsb-on #bnMore{display:none!important}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var LIST=[['homeScreen','الرئيسية'],['appointments','المواعيد'],
 ['الحلقة'],['tasksZone','مهام اليوم'],['curriculaZone','المناهج'],['dailySchedule','اليوم'],
@@ -89,6 +90,7 @@ function wide(v){if(v){paint();accSync()}a.classList.toggle('wide',v);if(!v){a.c
 tg.onclick=function(){wide(!a.classList.contains('wide'))};
 document.addEventListener('click',function(e){if(innerWidth<900&&!a.contains(e.target))wide(false)},true);
 document.body.appendChild(a);mark('homeScreen');
+
 /* تظهر فقط لما شريط التنقل الأصلي يكون ظاهر (يعني بعد الدخول) */
 function sync(){var s=getComputedStyle(nav),show=s.display!=='none';a.style.display=show?'':'none';document.body.classList.toggle('gsb-on',show);
 var c=nav.querySelector('.active[data-go]');if(c)mark(c.dataset.go)}
