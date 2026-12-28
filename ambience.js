@@ -25,6 +25,8 @@
     if(m<=8)return'summer';
     return'autumn';
   }
+  /* المطر الظاهر له الأولوية: مفيش جزيئات موسم فوقه */
+  function raining(){var r=D.getElementById('tbRain');return!!r&&getComputedStyle(r).display!=='none'}
   var cv=D.createElement('canvas'),g=cv.getContext('2d'),W,H,P=[],cur,raf=0;
   cv.setAttribute('aria-hidden','true');
   cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100000';
@@ -218,7 +220,7 @@
     raf=requestAnimationFrame(tick);
   }
   function start(){
-    cancelAnimationFrame(raf);P=[];cur=off()?'off':season();size();g.clearRect(0,0,W,H);
+    cancelAnimationFrame(raf);P=[];cur=off()||raining()?'off':season();size();g.clearRect(0,0,W,H);
     caps=[];seen=new WeakMap();frame=0;balls=[];held=null;
     if(cur==='off')return;
     var snow=cur==='winter',n=Math.min(snow?90:70,Math.round(W*H/(snow?4200:7000)));if(cur==='ramadan')n=Math.round(n/2);if(cur==='summer')n=8;
@@ -227,6 +229,9 @@
   function init(){
     D.body.appendChild(cv);watchTilt();start();
     var was=off();new MutationObserver(function(){var n=off();if(n!==was){was=n;start()}}).observe(H0,{attributes:true,attributeFilter:['class']});
+    var wet=raining(),mo=new MutationObserver(function(){var r=raining();if(r!==wet){wet=r;start()}});
+    mo.observe(D.body,{attributes:true,attributeFilter:['class','data-rain','data-th','data-wx','data-winter']});
+    var rn=D.getElementById('tbRain');if(rn)mo.observe(rn,{attributes:true,attributeFilter:['class']});
     /* زر «أجواء المواسم» في المظهر المتقدم */
     var btns=D.querySelectorAll('[data-amb]');
     function paint(){[].forEach.call(btns,function(b){b.setAttribute('aria-checked',String((b.getAttribute('data-amb')==='0')===off()))})}
