@@ -2708,8 +2708,14 @@ html.tb-lite #tasksZone .tk-row.peek .tk-card{transform:translateX(56px)}
 <script src="ambience.js" defer></script>
 <link rel="stylesheet" href="balcony.css">
 <script src="balcony.js" defer></script>
-<style>html.tb-boot::after{content:"";position:fixed;inset:0;z-index:99998;background:#0a332e url(icon-192.png) center/104px no-repeat}</style>
-<script>/* شاشة بداية لحد ما الرئيسية تجهز فعلًا، عشان الهيكل الفاضي ما يبانش */
+<style>/* أثناء التجهيز: التطبيق ظاهر، والأجزاء اللي لسه فاضية مربعات بتلمع */
+html.tb-boot #homeScreen>*{background:linear-gradient(100deg,rgba(130,120,100,.10) 40%,rgba(130,120,100,.22) 50%,rgba(130,120,100,.10) 60%) 0 0/300% 100%!important;border:0!important;box-shadow:none!important;border-radius:22px!important;min-height:76px;animation:tbSh 1.1s linear infinite!important;pointer-events:none}
+html.tb-boot #homeScreen>#tbHero{min-height:200px}
+html.tb-boot #homeScreen>* *,html.tb-boot #homeScreen>*::before,html.tb-boot #homeScreen>*::after{visibility:hidden!important}
+html.tb-boot #homeScreen>#hjCard,html.tb-boot #homeScreen>[hidden]{display:none!important}
+html.tb-boot #liveDateBanner{visibility:hidden}
+@keyframes tbSh{from{background-position:100% 0}to{background-position:0 0}}</style>
+<script>/* نشيل مربعات التجهيز أول ما الرئيسية تتملي */
 (function(){var D=document,c=D.documentElement.classList;c.add('tb-boot');var t0=Date.now();
 (function chk(){var w=D.getElementById('hmWaterVal'),h=D.getElementById('liveDateBanner');
 var ok=D.readyState!=='loading'&&D.querySelector('#tbWidgets .tbw-clock.merged')&&w&&w.textContent.trim()!=='—'&&h&&/بعد/.test(h.textContent);
