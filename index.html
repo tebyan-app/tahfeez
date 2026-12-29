@@ -6178,7 +6178,7 @@ function fit(){try{var w=window.innerWidth;var z=(w>=900&&w<W)?(w/W):'';H.style.
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
 })();</script>
 <style id="tb-lite-css">/* v237 الوضع الخفيف للموبايلات الضعيفة */
-html.tb-lite *,html.tb-lite *::before,html.tb-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
+html.tb-lite *:not(#bkScene *),html.tb-lite *:not(#bkScene *)::before,html.tb-lite *:not(#bkScene *)::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
 html.tb-lite .joy-petals,html.tb-lite #tbRain,html.tb-lite #tbFx,html.tb-lite body[data-aur="on"]::after{display:none!important}
 html.tb-lite *{filter:none!important}
 html.tb-lite .bottom-nav{background:var(--surface)!important;box-shadow:0 -1px 0 var(--border,#ddd)!important}

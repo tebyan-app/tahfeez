@@ -27,3 +27,67 @@ body[data-th="balcony"][data-wx="rain"]:not([data-rain="off"]) #bkScene .bk-sun,
 body[data-th="balcony"][data-wx="rain"]:not([data-rain="off"]) #bkScene .bk-sky,body[data-th="balcony"][data-rain="on"] #bkScene .bk-sky{fill:#9fb0c3}
 .bk-drops{animation:bkRain .7s linear infinite}
 @keyframes bkRain{from{transform:translateY(-22px)}to{transform:translateY(0)}}
+/* الشاشات الواسعة: نفس المشهد مكمّل يمين وشمال */
+.bk-wide{display:none}
+@media (min-width:700px){.bk-wide{display:inline}.bk-shut{display:none}}
+/* أوقات اليوم */
+.bk-only,.bk-moon,.bk-sleep{display:none}
+#bkScene[data-t="morning"] .bk-sun{fill:#fff0a8;transform:translate(-105px,15px)}
+#bkScene[data-t="morning"] .bk-morning{display:inline}
+#bkScene[data-t="noon"] .bk-sun{fill:#ffe270;transform:translate(0,-18px)}
+#bkScene[data-t="noon"] .bk-noon{display:inline}
+#bkScene[data-t="asr"] .bk-sun{fill:#ffe4a8;transform:none}
+#bkScene[data-t="asr"] .bk-asr{display:inline}
+#bkScene[data-t="night"] .bk-sun{fill:#000;transform:none}
+#bkScene[data-t="night"] .bk-night{display:inline}
+#bkScene[data-t="night"] .bk-sun{display:none}
+#bkScene[data-t="night"] .bk-moon{display:inline}
+#bkScene[data-t="night"] .bk-sleep{display:inline}
+#bkScene[data-t="night"] .bk-awake{display:none}
+#bkScene[data-t="night"] [fill="#7d8f91"]{fill:#ffd976}
+#bkScene[data-t="night"] #bkHello{color:#fff1c4}
+body[data-wx="rain"] #bkScene .bk-moon,body[data-wx="rain"] #bkScene .bk-asr{display:none}
+/* تصرفات العيلة التلقائية */
+.bk-a{display:none;pointer-events:none}
+.bk-ball{animation:bkBall 1.6s ease-in-out infinite alternate}@keyframes bkBall{0%{transform:translate(0,0)}50%{transform:translate(34px,-46px)}100%{transform:translate(68px,-18px)}}
+.bk-pot{transform-origin:202px 292px;animation:bkPot 3s ease-in-out infinite}@keyframes bkPot{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(-22deg)}}
+.bk-pour{animation:bkPour 3s linear infinite}@keyframes bkPour{0%,25%,75%,100%{opacity:0}35%,65%{opacity:1;stroke-dashoffset:-18}}
+.bk-plane{animation:bkPlane 5.5s linear infinite}@keyframes bkPlane{0%{transform:translate(20px,20px)}50%{transform:translate(200px,-40px)}100%{transform:translate(390px,10px)}}
+.bk-heart{opacity:0;animation:bkHeart 2.4s ease-out infinite}@keyframes bkHeart{20%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
+@keyframes bkJump{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes bkTilt{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+#bkScene[data-act="ball"] .bk-a-ball{display:inline}
+#bkScene[data-act="tea"] .bk-a-tea{display:inline}
+#bkScene[data-act="plane"] .bk-a-plane{display:inline}
+#bkScene[data-act="love"] .bk-a-love{display:inline}
+#bkScene[data-act="jump"] .bk-kids>g{animation:bkJump .7s ease-in-out infinite}
+#bkScene[data-act="jump"] .bk-kids>g:nth-child(2){animation-delay:.35s}
+#bkScene[data-act="ball"] .bk-kids>g{animation:bkTilt 1.6s ease-in-out infinite alternate}
+#bkScene[data-act="love"] .bk-kids>g{animation:bkTilt 2.4s ease-in-out infinite}
+#bkScene[data-act="rest"] .bk-awake{display:none}
+#bkScene[data-act="rest"] .bk-sleep{display:inline}
+/* تحريك كامل: دراعات ورمش وميل ومشي */
+.bk-arm{animation:bkIdle 2.6s ease-in-out infinite alternate}.bk-r{animation-name:bkIdleR}
+@keyframes bkIdle{to{transform:rotate(14deg)}}@keyframes bkIdleR{to{transform:rotate(-14deg)}}
+.bk-awake circle{transform-box:fill-box;transform-origin:center;animation:bkBlink 3.8s infinite}@keyframes bkBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bkUpL{from{transform:rotate(95deg)}to{transform:rotate(150deg)}}@keyframes bkUpR{from{transform:rotate(-95deg)}to{transform:rotate(-150deg)}}
+@keyframes bkWalk{0%,100%{transform:translate(0,0)}12%{transform:translate(8px,-5px)}25%{transform:translate(16px,0)}37%{transform:translate(24px,-5px)}50%{transform:translate(30px,0)}75%{transform:translate(12px,-4px)}}
+@keyframes bkWalkB{0%,100%{transform:translate(0,0)}25%{transform:translate(-12px,-6px)}50%{transform:translate(12px,0)}75%{transform:translate(22px,-6px)}}
+#bkScene[data-act="jump"] .bk-l.bk-girl{animation:bkUpL .35s ease-in-out infinite alternate}
+#bkScene[data-act="jump"] .bk-r.bk-girl{animation:bkUpR .35s ease-in-out infinite alternate}
+#bkScene[data-act="jump"] .bk-l.bk-boy{animation:bkUpL .35s ease-in-out infinite alternate}
+#bkScene[data-act="jump"] .bk-r.bk-boy{animation:bkUpR .35s ease-in-out infinite alternate}
+#bkScene[data-act="ball"] .bk-l.bk-girl{animation:bkUpL 1.6s ease-in-out infinite alternate}
+#bkScene[data-act="ball"] .bk-r.bk-girl{animation:bkUpR 1.6s ease-in-out infinite alternate}
+#bkScene[data-act="ball"] .bk-l.bk-boy{animation:bkUpL 1.6s ease-in-out infinite alternate}
+#bkScene[data-act="ball"] .bk-r.bk-boy{animation:bkUpR 1.6s ease-in-out infinite alternate}
+#bkScene[data-act="love"] .bk-l.bk-mom{animation:bkUpL 1.2s ease-in-out infinite alternate}
+#bkScene[data-act="love"] .bk-r.bk-mom{animation:bkUpR 1.2s ease-in-out infinite alternate}
+#bkScene[data-act="love"] .bk-l.bk-dad{animation:bkUpL 1.2s ease-in-out infinite alternate}
+#bkScene[data-act="love"] .bk-r.bk-dad{animation:bkUpR 1.2s ease-in-out infinite alternate}
+#bkScene[data-act="tea"] .bk-r.bk-mom,#bkScene[data-act="tea"] .bk-r.bk-dad{animation:bkUpR 3s ease-in-out infinite alternate}
+#bkScene[data-act="talk"] .bk-r{animation:bkUpR .8s ease-in-out infinite alternate}
+#bkScene[data-act="plane"] .bk-r.bk-boy{animation:bkUpR .5s ease-in-out infinite alternate}
+#bkScene[data-act="walk"] .bk-kids>g:nth-child(1){animation:bkWalk 6s ease-in-out}
+#bkScene[data-act="walk"] .bk-kids>g:nth-child(2){animation:bkWalkB 6s ease-in-out}
+#bkScene[data-act="walk"] .bk-arm{animation-duration:.4s}
