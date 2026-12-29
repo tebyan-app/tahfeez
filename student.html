@@ -2049,6 +2049,8 @@ body.night-mode #stuSide{background:color-mix(in srgb,var(--primary) 32%,#0a1412
 @media (prefers-reduced-motion:no-preference){.stu-hero .sh-go{transition:transform .12s}}
 </style>
 <script src="ambience.js" defer></script>
+<link rel="stylesheet" href="balcony.css">
+<script src="balcony.js" defer></script>
 </head>
 <body>
 <main style="max-width:640px;margin:0 auto;padding:14px 12px 40px">
@@ -5089,5 +5091,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();</script>
 <script src="scrollfx.js" defer></script>
 <link rel="stylesheet" href="student-glass.css?v=304">
+<button type="button" id="stuBk" aria-label="ثيم البلكونة" style="position:fixed;left:12px;bottom:92px;z-index:60;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#3f7568;color:#fff;font-size:22px">🪟</button>
+<script>(function(){var b=document.body,K='tb_stu_bk',old=b.getAttribute('data-th'),on=false;try{on=localStorage.getItem(K)==='1'}catch(e){}
+function set(){if(on)b.setAttribute('data-th','balcony');else if(old)b.setAttribute('data-th',old);else b.removeAttribute('data-th')}
+set();document.getElementById('stuBk').onclick=function(){on=!on;set();try{localStorage.setItem(K,on?'1':'0')}catch(e){}if(on)scrollTo(0,0)}})();</script>
 </body>
 </html>

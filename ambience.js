@@ -26,7 +26,7 @@
     return'autumn';
   }
   /* المطر الظاهر له الأولوية: مفيش جزيئات موسم فوقه */
-  function raining(){var r=D.getElementById('tbRain');return!!r&&getComputedStyle(r).display!=='none'}
+  function raining(){var b=D.body;if(b.getAttribute('data-th')==='balcony'&&b.getAttribute('data-rain')!=='off'&&(b.getAttribute('data-wx')==='rain'||b.getAttribute('data-rain')==='on'))return true;var r=D.getElementById('tbRain');return!!r&&getComputedStyle(r).display!=='none'}
   var cv=D.createElement('canvas'),g=cv.getContext('2d'),W,H,P=[],cur,raf=0;
   cv.setAttribute('aria-hidden','true');
   cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100000';
@@ -214,7 +214,8 @@
         draw({x:r.left+q.dx,y:r.top,r:q.r,a:q.a,c:q.c});}});
     var max=cur==='summer'?8:Math.min(70,Math.round(W*H/7000));if(P.length>max)P.length=max;
   }
-  function tick(){
+  function tick(t){
+    if(D.hidden||t-last<30){raf=requestAnimationFrame(tick);return}
     g.clearRect(0,0,W,H);
     if(cur==='winter')snow();else others();
     raf=requestAnimationFrame(tick);

@@ -17,3 +17,13 @@ body[data-th="balcony"] .bottom-nav{border:2.5px solid #4a2e26;border-radius:26p
 #bkGate label{display:flex;flex-direction:column;gap:4px;font-weight:800}
 #bkGate input,#bkGate select,#bkGate button{font:inherit;padding:12px;border-radius:14px;border:2px solid #4a2e26;background:#fff;color:#4a2e26}
 #bkGate button{background:#3f7568;color:#fff;font-weight:800}#gE{color:#b3261e;margin:0;min-height:1em}
+/* ليلي: طبقة تعتيم (بتشتغل حتى في وضع تخفيف المؤثرات) + تباين زر التسميع */
+body[data-th="balcony"].night-mode #bkScene::after{content:"";position:absolute;inset:0;background:rgba(18,22,55,.48);pointer-events:none}
+body[data-th="balcony"].night-mode #tbHeroGo,body[data-th="balcony"].night-mode #tbHeroGo *{color:#4a2e26!important}
+/* وقت المطر: سما غايمة من غير شمس، والمطر برّه البلكونة بس */
+.bk-weather{display:none}
+body[data-th="balcony"][data-wx="rain"]:not([data-rain="off"]) #bkScene .bk-weather,body[data-th="balcony"][data-rain="on"] #bkScene .bk-weather{display:inline}
+body[data-th="balcony"][data-wx="rain"]:not([data-rain="off"]) #bkScene .bk-sun,body[data-th="balcony"][data-rain="on"] #bkScene .bk-sun{display:none}
+body[data-th="balcony"][data-wx="rain"]:not([data-rain="off"]) #bkScene .bk-sky,body[data-th="balcony"][data-rain="on"] #bkScene .bk-sky{fill:#9fb0c3}
+.bk-drops{animation:bkRain .7s linear infinite}
+@keyframes bkRain{from{transform:translateY(-22px)}to{transform:translateY(0)}}
