@@ -1054,6 +1054,7 @@ function confirmStudentWeeklySlot(studentName, chosenTime, chosenEnd) {
     apptRows.push([clean, '', 'حفظ عادي', daysArr[0] || '', dateForDay, targetTime, targetEnd, 'مؤكد', notesText]);
   }
   safeStorageSet(storageKey('appt'), JSON.stringify(apptRows));
+  loadKind('appt'); // v340: الجدول لازم يتحدّث، وإلا أي حفظ بعده بيمسح الموعد الجديد
 
   refreshAllViews();
   showToast(`تم تأكيد مواعيد «${clean}»: ${describeStudentSchedule({ ...cur, days: daysArr }) || daysLabel}`);
