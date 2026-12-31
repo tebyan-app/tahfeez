@@ -20,7 +20,7 @@ location.replace(location.pathname)})()}</script>
 <meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
 <style id="tb-perf-css">
 /* v240: وضع الأداء — يطفّي الحركات والتمويه والظلال الثقيلة على الأجهزة اللي بتهنّج */
-html.tb-perf *,html.tb-perf *::before,html.tb-perf *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;will-change:auto!important;scroll-behavior:auto!important}
+html.tb-perf *:not(#tbAuth,#tbAuth *),html.tb-perf *:not(#tbAuth,#tbAuth *)::before,html.tb-perf *:not(#tbAuth,#tbAuth *)::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;will-change:auto!important;scroll-behavior:auto!important}
 html.tb-perf .joy-petals,html.tb-perf #tbRain,html.tb-perf #tbFx,html.tb-perf body[data-aur="on"]::after{display:none!important}
 html.tb-perf .bottom-nav{background:color-mix(in srgb,var(--surface) 97%,#000)!important}
 .tb-perf-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -2812,6 +2812,7 @@ html.tba-open #tbAuth{display:flex}
    <p class="tba-err" id="tbaErr" role="alert" aria-live="polite"></p>
    <button class="tba-btn" id="tbaGo" type="submit">دخول</button>
    <p class="tba-sw"><span id="tbaSwTxt">ليس لديك حساب؟</span><button type="button" class="tba-link" id="tbaSw">إنشاء حساب</button></p>
+   <button type="button" class="tba-link tba-skip" id="tbaSkipBtn">الدخول كضيف</button>
   </form>
   <div class="tba-art" aria-hidden="true">
    <svg class="tba-blob tba-blob-d" viewBox="0 0 640 620" preserveAspectRatio="none"><path d="M0 0H470C380 70 540 150 470 250C400 350 520 430 440 520C410 555 430 590 450 620H0Z" fill="#fff"/><path d="M0 40H430C350 100 500 170 440 260C380 350 480 430 405 520" fill="none" stroke="#e7e1d3" stroke-width="2" opacity=".0"/></svg>
@@ -2896,6 +2897,7 @@ $('tbaEye').addEventListener('click',function(){
  var p=$('tbaPass'),on=p.type==='password';p.type=on?'text':'password';
  this.setAttribute('aria-label',on?'إخفاء كلمة المرور':'إظهار كلمة المرور');
 });
+$('tbaSkipBtn').addEventListener('click',function(){wr('tbaSkip',1);err('');hide()});
 window.tbLogout=function(){
  try{localStorage.removeItem(SK);localStorage.removeItem('tbaSkip')}catch(e){}
  de.classList.remove('tba-in');$('tbaPass').value='';$('tbaPass2').value='';setMode('login');show();
@@ -2917,12 +2919,67 @@ function place(){
 window.addEventListener('tb-auth',navSync);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
 /* أول فتح: لو مفيش جلسة محفوظة ولا تخطّي في الجلسة دي، نعرض الشاشة */
-var skipped=false;if(session()&&!rd('tb_profile',null)){try{localStorage.removeItem(SK)}catch(e){}}
+var skipped=!!rd('tbaSkip',0);if(session()&&!rd('tb_profile',null)){try{localStorage.removeItem(SK)}catch(e){}}
 if(session()){de.classList.add('tba-in')}
 else if(!skipped){
  setMode(Object.keys(rd(UK,{})).length?'login':'register');show();
 }
 })();</script>
+<style id="tba-motion-css">
+#tbAuth{animation:tbaFade .45s ease both}@keyframes tbaFade{from{opacity:0}}
+#tbAuth .tba-bk{animation:tbaDrift 9s ease-in-out infinite alternate}#tbAuth .tba-bk+.tba-bk{animation-duration:7s;animation-delay:-3s}
+@keyframes tbaDrift{to{transform:translate(26px,34px) scale(1.14)}}
+#tbAuth .tba-brand img{animation:tbaFloat 4.5s ease-in-out infinite}@keyframes tbaFloat{50%{transform:translateY(-7px) rotate(-1.5deg);box-shadow:0 14px 24px rgba(15,74,67,.22)}}
+#tbAuth input,#tbAuth select{transition:box-shadow .3s,transform .3s,border-color .3s}
+#tbAuth input:focus,#tbAuth select:focus{box-shadow:0 0 0 5px rgba(217,169,90,.22);transform:translateY(-1px)}
+#tbAuth .tba-btn{position:relative;overflow:hidden}
+#tbAuth .tba-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-100%);animation:tbaShine 4s 1.4s ease-in-out infinite}
+@keyframes tbaShine{30%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#tbAuth,#tbAuth *,#tbAuth *::after{animation:none!important}}
+</style>
+<script id="tba-motion">(function(){
+var root=document.getElementById('tbAuth'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!root||calm||!root.animate)return;
+var card=root.querySelector('.tba-card'),form=root.querySelector('.tba-form'),de=document.documentElement,EASE='cubic-bezier(.2,.8,.2,1)';
+function rise(els,base){els.forEach(function(el,i){el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:520,delay:base+i*55,easing:EASE,fill:'backwards'})})}
+function shown(){return Array.prototype.filter.call(form.children,function(el){return !el.hidden})}
+function intro(){
+ card.animate([{opacity:0,transform:'translateY(60px) scale(.94)'},{opacity:1,transform:'none'}],{duration:750,easing:EASE,fill:'backwards'});
+ rise(shown(),220);rise([].slice.call(root.querySelectorAll('.tba-art-in>*')),300);
+}
+/* موجة الفاصل بتتحرك، وتحتها طبقتين شفافين */
+function wave(p,list,dur){var a=document.createElementNS('http://www.w3.org/2000/svg','animate');
+ a.setAttribute('attributeName','d');a.setAttribute('dur',dur+'s');a.setAttribute('repeatCount','indefinite');
+ a.setAttribute('values',list.concat(list[0]).join(';'));a.setAttribute('calcMode','spline');a.setAttribute('keyTimes','0;.333;.667;1');
+ a.setAttribute('keySplines','.4 0 .6 1;.4 0 .6 1;.4 0 .6 1');p.appendChild(a)}
+function m(y,a,b,c,d){return 'M0 0H400V'+y+'C340 '+a+' 270 '+b+' 200 '+(y-4)+'C130 '+c+' 66 '+d+' 0 '+(y+8)+'Z'}
+function dk(a,b,c){return 'M0 0H470C380 70 '+a+' 150 470 250C400 350 '+b+' 430 440 520C410 555 '+c+' 590 450 620H0Z'}
+[['.tba-blob-m',[m(196,220,176,214,178),m(198,176,218,180,216),m(194,206,196,202,196)],function(i){return 'translate(0 '+i*9+')'}],
+ ['.tba-blob-d',[dk(540,520,430),dk(490,570,470),dk(565,485,410)],function(i){return 'translate('+i*22+' 0)'}]].forEach(function(cfg){
+ var svg=root.querySelector(cfg[0]),main=svg.querySelector('path');svg.style.overflow='visible';
+ [2,1].forEach(function(i){var p=main.cloneNode(false);p.setAttribute('opacity',i===1?'.35':'.18');p.setAttribute('transform',cfg[2](i));svg.insertBefore(p,main);wave(p,cfg[1].slice(i).concat(cfg[1].slice(0,i)),6+i*1.5)});
+ wave(main,cfg[1],7);
+});
+/* التبديل بين الدخول والتسجيل: الكارت بيطول بنعومة والخانات تنزل ورا بعض */
+var h=0;
+['tbaSw'].forEach(function(id){var b=document.getElementById(id);
+ b.addEventListener('click',function(){h=card.offsetHeight},true);
+ b.addEventListener('click',function(){card.animate([{height:h+'px'},{height:card.offsetHeight+'px'}],{duration:480,easing:EASE});rise(shown(),80)})});
+/* رسالة الخطأ: هزة خفيفة */
+var err=document.getElementById('tbaErr');
+new MutationObserver(function(){if(err.textContent)form.animate([0,-10,9,-6,4,0].map(function(x){return{transform:'translateX('+x+'px)'}}),{duration:420})}).observe(err,{childList:true});
+/* فتح الشاشة، وقفلها بدايرة بتلم على زرار الدخول */
+var was=de.classList.contains('tba-open'),out=null;
+new MutationObserver(function(){var is=de.classList.contains('tba-open');if(is===was)return;was=is;
+ if(is){if(out){out.cancel();out=null}root.style.display='';intro();return}
+ var r=document.getElementById('tbaGo').getBoundingClientRect(),at=' at '+(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px)';
+ root.style.display='flex';
+ out=root.animate([{clipPath:'circle(150%'+at},{clipPath:'circle(0%'+at}],{duration:750,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+ out.onfinish=function(){root.style.display='';out.cancel();out=null};
+}).observe(de,{attributes:true,attributeFilter:['class']});
+if(was)intro();
+})();</script>
+
 
 
 <div class="ptr-indicator" id="ptrIndicator" aria-hidden="true">
@@ -3887,7 +3944,7 @@ else if(!skipped){
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v334', REL = 'تحسينات الموبايل';
+  const VER = 'v339', REL = 'إصلاح أمان صفحة الطالب';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -5501,13 +5558,13 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
   if(!root){root=document.createElement('section');root.id='tbWidgets';root.className='tbw';root.setAttribute('aria-label','ودجات اليوم');
     const hj=document.getElementById('hjCard'); if(hj&&hj.parentNode===home)hj.insertAdjacentElement('afterend',root); else home.prepend(root)}
   const isOff=()=>false;
-  const moodOn=()=>{try{return localStorage.getItem(MOOD)==='1'}catch(e){return false}};
+  const moodOn=()=>false; /* v338: ألوان الودجات مع الثيم دايمًا */
   const ring=id=>'<div class="tbw-ring" id="'+id+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42"/></svg><div class="c"><b></b><small></small></div></div>';
   let nmOff=0;
   function build(){
     if(isOff()){root.innerHTML='<button type="button" class="tbw-show" id="tbwShow">إظهار ودجات اليوم</button>';return}
     root.innerHTML=
-     '<div class="tbw-head"><b>ودجات اليوم</b><span><button type="button" id="tbwMood"></button></span></div>'+
+     '<div class="tbw-head"><b>ودجات اليوم</b></div>'+
      '<div class="tbw-glass tbw-clock" aria-label="الساعة والتاريخ"><div class="tbw-timebox"><div class="tbw-time" id="tbwTime"></div><div class="tbw-date" id="tbwDate"></div></div>'+
        '<div class="tbw-orb" aria-hidden="true"><svg id="tbwOrbI" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 14 7.5 7.5 0 0 1-6-14z"/></svg></div>'+
        '<div class="tbw-hj"><b id="tbwHjD"></b><span id="tbwHjY"></span></div></div>'+
@@ -5674,17 +5731,6 @@ body[data-th="balloons"] .mg-top .gm-tile{border:3px solid #FF7B7B!important}
   setInterval(()=>{const p=$('tbwPr');if(!p||!p.dataset.t||document.hidden)return;const l=+p.dataset.t-Date.now();if(l<=0){upd();return}const e=$('tbwPrL');if(e)e.textContent=cd(l)},1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});
   let updT=0;document.addEventListener('click',()=>{clearTimeout(updT);updT=setTimeout(upd,600)},true);
-})();
-</script>
-<script>
-/* v231: زرار تبديل ألوان صفحة المواقيت (الصلاة / الثيم) — نفس إعداد الودجات */
-(function(){
-  const sec=document.getElementById('prayerTimes'),top=sec&&sec.querySelector('.panel-top'); if(!top)return;
-  const b=document.createElement('button'); b.type='button'; b.id='ptMoodBtn'; b.className='pt-mood';
-  const on=()=>{try{return localStorage.getItem('tbWidgetsMood')==='1'}catch(e){return false}};
-  const paint=()=>{b.textContent=on()?'ألوان: الصلاة':'ألوان: الثيم';sec.dataset.mood=on()?'1':'0'};
-  b.addEventListener('click',()=>{try{localStorage.setItem('tbWidgetsMood',on()?'0':'1')}catch(e){}paint()});
-  top.appendChild(b); paint();
 })();
 </script>
 <style id="tb-v232">
@@ -6179,7 +6225,7 @@ function fit(){try{var w=window.innerWidth;var z=(w>=900&&w<W)?(w/W):'';H.style.
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
 })();</script>
 <style id="tb-lite-css">/* v237 الوضع الخفيف للموبايلات الضعيفة */
-html.tb-lite *:not(#bkScene *),html.tb-lite *:not(#bkScene *)::before,html.tb-lite *:not(#bkScene *)::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
+html.tb-lite *:not(#bkScene *):not(#tbAuth,#tbAuth *),html.tb-lite *:not(#bkScene *):not(#tbAuth,#tbAuth *)::before,html.tb-lite *:not(#bkScene *):not(#tbAuth,#tbAuth *)::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;will-change:auto!important;text-shadow:none!important}
 html.tb-lite .joy-petals,html.tb-lite #tbRain,html.tb-lite #tbFx,html.tb-lite body[data-aur="on"]::after{display:none!important}
 html.tb-lite *{filter:none!important}
 html.tb-lite .bottom-nav{background:var(--surface)!important;box-shadow:0 -1px 0 var(--border,#ddd)!important}

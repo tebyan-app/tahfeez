@@ -4649,7 +4649,7 @@ function renderNight() {
   P.forEach((p, i) => { sv += i < k ? '<path d="M' + p[0] + ' ' + (p[1] - 7) + 'L' + (p[0] + 2) + ' ' + (p[1] - 2) + 'L' + (p[0] + 7) + ' ' + p[1] + 'L' + (p[0] + 2) + ' ' + (p[1] + 2) + 'L' + p[0] + ' ' + (p[1] + 7) + 'L' + (p[0] - 2) + ' ' + (p[1] + 2) + 'L' + (p[0] - 7) + ' ' + p[1] + 'L' + (p[0] - 2) + ' ' + (p[1] - 2) + 'Z" fill="#ffd54f"/>' : '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.6" fill="#fff" opacity=".3"/>'; });
   sv += '</svg>';
   const grp = Math.floor((STU.k || 0) / 7), names = NIGHT_GRP.slice(0, Math.min(grp, 3)).join('، ');
-  const opts = nightList().map((x, i) => '<option value="' + i + '">' + x + '</option>').join('');
+  const opts = nightList().map((x, i) => '<option value="' + i + '">' + escapeHTML(x) + '</option>').join('');
   return '<div class="px-card" id="nightCard"><b>ليلة النجوم ⭐</b>' + sv + '<div class="px-sub" style="margin:6px 0">نجومك: ' + toArNum(STU.k || 0) + (names ? ' · مجموعات: ' + names : '') + '</div>' + (cur ? '<div style="line-height:1.9">نيّتي اليوم: <b>' + escapeHTML(cur.t || '') + '</b><div class="px-sub">لو حققتها، معلمك هيفتح لك نجمة.</div></div>' : '<select id="nightSel" style="width:100%">' + opts + '</select><button type="button" id="nightOk" style="width:100%;margin-top:6px">هذه نيّتي اليوم</button>') + '</div>';
 }
 function nightBind() { const b = document.getElementById('nightOk'); if (!b) return; b.onclick = () => { safeStorageSet('star:int', JSON.stringify({ d: nightToday(), t: nightList()[+document.getElementById('nightSel').value] })); const c = document.getElementById('nightCard'); c.outerHTML = renderNight(); }; }
