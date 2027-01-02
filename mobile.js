@@ -1,11 +1,6 @@
-/* تحسينات الموبايل: زرار الرجوع، النوافذ من تحت، مفتاح اهتزاز اللمس */
+/* تحسينات الموبايل: زرار الرجوع، النوافذ من تحت */
 (function () {
   'use strict';
-  var KEY = 'tbHap', real = navigator.vibrate && navigator.vibrate.bind(navigator);
-  function hapOn() { try { return localStorage.getItem(KEY) !== '0'; } catch (e) { return true; } }
-  /* يوقف نبضات اللمس القصيرة فقط؛ تنبيهات المواعيد الطويلة تفضل شغالة */
-  if (real) try { navigator.vibrate = function (p) { var t = [].concat(p).reduce(function (a, b) { return a + b; }, 0); return (!hapOn() && t < 100) ? false : real(p); }; } catch (e) {}
-
   var css = document.createElement('style');
   css.textContent = '@media (max-width:640px){'
     + '.water-modal-backdrop,.px-ov,.qb-ov,[data-tbsheet]{align-items:flex-end!important;justify-content:center!important;padding:0!important}'
@@ -92,14 +87,6 @@
       ms.forEach(function (m) { [].forEach.call(m.addedNodes, watch); });
       queue();
     }).observe(document.body, { childList: true });
-    var sh = $('#bnSheet');
-    if (sh && real) {
-      var b = document.createElement('button'); b.type = 'button'; b.id = 'tbHapBtn'; b.className = 'secondary';
-      b.style.cssText = 'width:100%;margin-top:10px';
-      var label = function () { b.textContent = '📳 اهتزاز اللمس: ' + (hapOn() ? 'شغّال' : 'متوقف'); };
-      b.onclick = function () { try { localStorage.setItem(KEY, hapOn() ? '0' : '1'); } catch (e) {} label(); navigator.vibrate(15); };
-      label(); sh.appendChild(b);
-    }
     queue();
   }
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();

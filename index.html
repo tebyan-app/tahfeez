@@ -15,7 +15,7 @@ try{var r=await navigator.serviceWorker.getRegistrations();for(var x of r)await 
 try{for(var k of await caches.keys())if(k.indexOf('tibyan-audio'))await caches.delete(k)}catch(e){}
 location.replace(location.pathname)})()}</script>
 <link rel="preload" href="fonts/ArefRuqaa-Bold.woff" as="font" type="font/woff" crossorigin><script>try{var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,v=localStorage.getItem('tb_lite');if(v==='1'||(v===null&&((m&&m<=4)||(c&&c<=4))))document.documentElement.classList.add('tb-lite')}catch(e){}</script>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><script>try{Object.defineProperty(Navigator.prototype,'vibrate',{configurable:true,value:function(){return false}})}catch(e){}</script>
 <meta name="author" content="Moamen Hasib">
 <meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
 <style id="tb-perf-css">
@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded',function(){
  paint()});
 })();</script>
 <link rel="stylesheet" href="polish.css?v=304">
+<script>try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('quran_platform_')===0&&localStorage.getItem(k)==='kawaii')localStorage.setItem(k,'clouds')})}catch(e){}</script>
 <script src="mobile.js"></script>
 <script src="kawaii.js"></script>
 <script>/* v105: هل هذا مستخدم جديد؟ تُحسب قبل أن يكتب التطبيق أي بيانات */
@@ -1327,7 +1328,7 @@ body.night-mode .jas-ico{display:inline-block;width:24px;height:24px;vertical-al
 .mq-a{cursor:pointer;border-radius:8px;padding:2px 0;-webkit-tap-highlight-color:transparent}
 .mq-a.sel{outline:2px dashed var(--primary);outline-offset:2px}
 .mq-a.play{background:var(--accent-soft)}
-.mq-a.bm::after{content:"🔖";font-size:.6em;margin-inline-start:2px}
+.mq-a.bm{border-bottom:3px solid var(--primary)}
 .mq-basm{text-align:center;margin:4px 0 10px}
 .mushaf-ayahbar{position:sticky;top:58px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding:8px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--primary)}
 .mushaf-ayahbar[hidden]{display:none}
@@ -2706,7 +2707,7 @@ html.tb-lite #tasksZone .tk-row.peek .tk-card{transform:translateX(56px)}
 .tb-hero .tbh-go:focus-visible{outline:3px solid #ffe29a;outline-offset:3px}
 .tb-hero .tbh-chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px;font-weight:700}
 </style>
-<script src="ambience.js" defer></script>
+<script src="ambience.js?v=347" defer></script>
 <link rel="stylesheet" href="balcony.css">
 <script src="balcony.js" defer></script>
 <style>/* أثناء التجهيز: التطبيق ظاهر، والأجزاء اللي لسه فاضية مربعات بتلمع */
@@ -3060,16 +3061,6 @@ if(was)intro();
                 <button type="button" class="secondary" data-mx="rain:auto" role="radio">حسب الطقس</button>
                 <button type="button" class="secondary" data-mx="rain:on" role="radio">دائمًا</button>
                 <button type="button" class="secondary" data-mx="rain:off" role="radio">بدون</button>
-              </div></div>
-            <div class="mx-line"><span class="mx-lbl">ألوان اليوم</span>
-              <div class="mx-btns" role="radiogroup" aria-label="ثيم حسب وقت اليوم">
-                <button type="button" class="secondary" data-mx="auto:off" role="radio">ثابتة</button>
-                <button type="button" class="secondary" data-mx="auto:on" role="radio">حسب الوقت</button>
-              </div></div>
-            <div class="mx-line"><span class="mx-lbl">الشخصيات 🐰</span>
-              <div class="mx-btns" role="radiogroup" aria-label="شخصيات الطلاب">
-                <button type="button" class="secondary" data-mx="chars:auto" role="radio">حسب الثيم</button>
-                <button type="button" class="secondary" data-mx="chars:on" role="radio">دائمًا</button>
               </div></div>
             <small class="mx-hint" id="mxHint"></small>
           </details>
@@ -3710,7 +3701,7 @@ if(was)intro();
 
   <section id="mushafZone" class="panel" role="tabpanel">
     <div class="panel-top">
-      <h2>📖 المصحف الميسّر بالتجويد والحركات</h2>
+      <h2>المصحف الميسّر بالتجويد والحركات</h2>
       <div class="stats" id="statsMushaf"></div>
     </div>
     <div class="mushaf-toolbar">
@@ -3718,11 +3709,11 @@ if(was)intro();
       <input id="mushafPageIn" type="number" min="1" max="604" inputmode="numeric" placeholder="الصفحة" aria-label="رقم الصفحة" style="flex:0 0 80px;min-width:70px">
     </div>
     <div class="mushaf-toolbar mq-row">
-      <button type="button" class="secondary" id="mushafPrevPage">▶ السابقة</button>
-      <button type="button" class="secondary" id="mushafNextPage">التالية ◀</button>
-      <button type="button" id="mushafPlay">▶ استماع</button>
+      <button type="button" class="secondary" id="mushafPrevPage">السابقة</button>
+      <button type="button" class="secondary" id="mushafNextPage">التالية </button>
+      <button type="button" id="mushafPlay">استماع</button>
     </div>
-    <details class="mq-set"><summary id="mushafRecSum">⚙ القارئ والتكرار والسرعة</summary>
+    <details class="mq-set"><summary id="mushafRecSum">القارئ والتكرار والسرعة</summary>
       <div class="mushaf-toolbar">
         <select id="mushafReciter" aria-label="القارئ"></select>
         <select id="mushafRepeat" aria-label="تكرار الآية" style="flex:1 1 120px"><option value="1">بدون تكرار</option><option value="3">تكرار ٣ مرات</option><option value="5">تكرار ٥ مرات</option><option value="10">تكرار ١٠ مرات</option></select>
@@ -3730,25 +3721,25 @@ if(was)intro();
       </div>
       <p class="hint-text" id="mushafDlInfo" style="margin:8px 0 4px"></p>
       <div class="mushaf-toolbar mq-row">
-        <button type="button" class="secondary" id="mushafDlSurah">⬇ تحميل صوت السورة</button>
-        <button type="button" class="secondary" id="mushafDlAll">⬇ تحميل القرآن كاملًا</button>
+        <button type="button" class="secondary" id="mushafDlSurah">تحميل صوت السورة</button>
+        <button type="button" class="secondary" id="mushafDlAll">تحميل القرآن كاملًا</button>
       </div>
       <progress id="mushafDlBar" max="100" value="0" hidden style="width:100%;margin-top:6px"></progress>
       <div class="mushaf-toolbar mq-row">
-        <button type="button" class="secondary" id="mushafDlCancel" hidden>⏹ إيقاف التحميل</button>
-        <button type="button" class="secondary" id="mushafDlClear" hidden>🗑 حذف الصوت المحمّل</button>
+        <button type="button" class="secondary" id="mushafDlCancel" hidden>إيقاف التحميل</button>
+        <button type="button" class="secondary" id="mushafDlClear" hidden>حذف الصوت المحمّل</button>
       </div>
     </details>
-    <details class="mq-set" id="wirdBox"><summary id="wirdSum">📅 الورد اليومي</summary>
+    <details class="mq-set" id="wirdBox"><summary id="wirdSum">الورد اليومي</summary>
       <div class="mushaf-toolbar"><select id="wirdN" aria-label="مقدار الورد"><option value="1">صفحة يوميًا</option><option value="2">صفحتان</option><option value="4">٤ صفحات</option><option value="5">٥ صفحات</option><option value="10">١٠ صفحات</option><option value="20">جزء (٢٠ صفحة)</option></select><button type="button" class="secondary" id="wirdSet">اجعل هذه الصفحة البداية</button></div>
       <p id="wirdTxt" class="hint-text"></p>
-      <div class="mushaf-toolbar mq-row"><button type="button" id="wirdGo">▶ ابدأ الورد</button><button type="button" class="secondary" id="wirdDone">✓ أتممت الورد</button></div>
+      <div class="mushaf-toolbar mq-row"><button type="button" id="wirdGo">ابدأ الورد</button><button type="button" class="secondary" id="wirdDone">✓ أتممت الورد</button></div>
     </details>
     <div class="mushaf-toolbar mq-row">
-      <button type="button" class="secondary" id="mushafGoBookmark">🔖 كمّل من حيث وقفت</button>
-      <button type="button" class="secondary" id="mushafDownload">⬇ تحميل أوفلاين</button>
+      <button type="button" class="secondary" id="mushafGoBookmark">تابع من موضع الوقف</button>
+      <button type="button" class="secondary" id="mushafDownload">تحميل للقراءة دون إنترنت</button>
     </div>
-    <div id="mushafAyahBar" class="mushaf-ayahbar" hidden><b id="mushafAyahLbl"></b><button type="button" id="mushafAyahPlay">▶ شغّل من هنا</button><button type="button" class="secondary" id="mushafAyahMark">🔖 وقفت هنا</button></div>
+    <div id="mushafAyahBar" class="mushaf-ayahbar" hidden><b id="mushafAyahLbl"></b><button type="button" id="mushafAyahPlay">شغّل من هنا</button><button type="button" class="secondary" id="mushafAyahMark">وقفت هنا</button></div>
     <div class="mushaf-legend" aria-label="دليل ألوان التجويد">
       <span class="mushaf-chip"><i class="mushaf-dot" style="background:#16a34a"></i>غنّة</span>
       <span class="mushaf-chip"><i class="mushaf-dot" style="background:#d97706"></i>مدّ</span>
@@ -3937,14 +3928,14 @@ if(was)intro();
   setTimeout(function () { api.migrate().catch(function () {}); }, 4000);
 })();
 </script>
-<script src="app-core.js"></script>
+<script src="app-core.js?v=347"></script>
 <script>
 /* ===== v101: إشعار الحقوق + الصلاة على النبي + حارس السلامة ===== */
 (function () {
   'use strict';
   /* ← غيّر اسم المالك والسنة من هنا فقط */
   /* ← رقم الإصدار واسمه: غيّرهما هنا فقط مع كل تحديث (وغيّر CACHE في sw.js بنفس الرقم) */
-  const VER = 'v340', REL = 'إصلاح ضياع المواعيد';
+  const VER = 'v346', REL = 'البحث في المصحف والقراءة الهادئة';
   const OWNER = 'Moamen Hasib', YEAR = '2026';
   /* شكل خط الاسم: غيّر القيمة دي بس */
   const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
@@ -4053,7 +4044,7 @@ if(was)intro();
     sunset: { h: 22,  s: 72, night: false, name: 'الغروب' },
     night:  { h: 165, s: 60, night: true,  name: 'الليل' }
   };
-  const get = k => { const v = safeStorageGet(K[k]); return (v === 'on' || v === 'off' || v === 'glass' || v === 'flat' || v === 'auto') ? v : DEF[k]; };
+  const get = k => { if (k === 'auto') return 'off'; if (k === 'chars') return 'on'; const v = safeStorageGet(K[k]); return (v === 'on' || v === 'off' || v === 'glass' || v === 'flat' || v === 'auto') ? v : DEF[k]; };
   function phaseNow() {
     const now = new Date(), M = 6e4;
     try {
@@ -4105,7 +4096,7 @@ if(was)intro();
     const b = document.body;
     b.setAttribute('data-surf', get('surf'));
     b.setAttribute('data-aur', get('aur'));
-    b.setAttribute('data-chars', get('chars') === 'on' ? 'on' : 'auto');
+    b.setAttribute('data-chars', 'on');
     b.setAttribute('data-aur-lite', LOW ? '1' : '0');
     b.setAttribute('data-rain', get('rain'));
     if (!document.getElementById('tbRain')) { const rn = document.createElement('div'); rn.id = 'tbRain'; rn.setAttribute('aria-hidden', 'true'); rn.innerHTML = '<i></i><i></i><i></i><i></i>'; b.appendChild(rn); }
@@ -6627,5 +6618,7 @@ window.tbLite=function(on){set(on);save(on?'1':'0')};
 <script src="reminders.js" defer></script>
 <script src="scrollfx.js" defer></script>
 <script src="glass.js" defer></script>
+<script src="fix347.js"></script>
+<script src="adhan-ui.js"></script>
 </body>
 </html>
